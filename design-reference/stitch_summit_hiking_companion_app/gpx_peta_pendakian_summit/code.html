@@ -1,0 +1,485 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPX &amp; Peta Pendakian — SUMMIT</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg-main': '#101713',
+        'bg-secondary': '#151E18',
+        'surface-elevated': '#24342A',
+        'primary-green': '#21B66F',
+        'primary-hover': '#28C97C',
+        'soft-green': '#8BCB9D',
+        'text-primary': '#F0F3EF',
+        'text-secondary': '#A3AEA5',
+        'text-muted': '#78847B',
+        'border-subtle': '#2D3B31',
+        'forest-green': '#21B66F',
+        'sage-green': '#8BCB9D',
+        'warm-cream': '#101713',
+        'soft-white': '#F0F3EF',
+        'earth-orange': '#E6A86B',
+        'charcoal': '#101713',
+        'muted-gray': '#78847B',
+        'primary': '#21B66F',
+        'on-primary': '#071A10',
+        'primary-container': '#183827',
+        'on-primary-container': '#8BCB9D',
+        'secondary': '#8BCB9D',
+        'on-secondary': '#0A1E13',
+        'secondary-container': '#1E3026',
+        'on-secondary-container': '#CFE8D5',
+        'accent': '#E6A86B',
+        'on-accent': '#241404',
+        'accent-container': '#2D2216',
+        'on-accent-container': '#F3C796',
+        'surface': '#101713',
+        'surface-card': '#19231D',
+        'surface-container-low': '#151E18',
+        'surface-container': '#24342A',
+        'on-surface': '#F0F3EF',
+        'on-surface-muted': '#A3AEA5',
+        'outline': '#78847B',
+        'outline-variant': '#2D3B31',
+        'success': '#21B66F',
+        'on-success': '#071A10',
+        'warning': '#E6A86B',
+        'on-warning': '#241404',
+        'error': '#E57373',
+        'on-error': '#260909',
+        'error-container': '#341B1B',
+        'on-error-container': '#F4BABA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '23px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-5xl mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- App Header -->
+    <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur-sm border-b border-outline-variant px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">landscape</span>
+        </span>
+        <span class="font-headline text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">SUMMIT</span>
+      </div>
+
+      <nav aria-label="Navigasi desktop" class="hidden md:flex items-center gap-1 bg-surface-container-low border border-outline-variant rounded-full p-1">
+        <a href="../beranda/Beranda.html" class="rounded-full text-on-surface-muted hover:text-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Beranda</a>
+        <a href="../jelajah/Jelajah.html" class="rounded-full text-on-surface-muted hover:text-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Jelajah</a>
+        <a href="../rencana/Rencana.html" aria-current="page" class="rounded-full bg-primary text-on-primary px-4 py-1.5 font-body text-label-md">Rencana</a>
+        <a href="../jurnal/Jurnal.html" class="rounded-full text-on-surface-muted hover:text-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Jurnal</a>
+        <a href="../profil/Profil.html" class="rounded-full text-on-surface-muted hover:text-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Profil</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi pendakian" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card text-on-surface border border-outline-variant transition-colors duration-state-change hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+        </button>
+        <a href="../profil/Profil.html" aria-label="Profil Pendaki" class="inline-flex items-center justify-center w-10 h-10 rounded-full overflow-hidden border border-outline-variant bg-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSdxmWgkrdDKtFMGuB1IesbdAUegBbF3H9N2QYG0UMq5i-n0Og50UXN8Aqaep13oljkcMz_YrNUdrQEo8BVtI8f6Lo53e5171fXEI9SdSL_0C9yWpt9KYYy1ipXnxhWHESUoj2cveIKH7wCAv332lpcUKfWMwUtF8__iZ2--J9rvztgduJVMEyvcjfJ5nfkpYPHHByPqzHSlD5JPqqMr2a7Y_nG83OnHw-tuCdmbHfZlk4lAgGdQU" alt="Foto profil pendaki" class="w-full h-full object-cover">
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-xl pb-28 flex flex-col gap-section">
+
+      <!-- Page Header -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">GPX &amp; Peta Pendakian</h1>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+            Lihat jalur resmi, elevasi, dan titik pos dari file GPX yang disediakan administrator. Tidak ada unduhan peta luring.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-primary-container text-on-primary-container border border-outline-variant px-4 py-2 font-body text-label-md" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+            <span>GPX Resmi Administrator</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Active Map & Route Info Grid -->
+      <section id="gpx-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left: Interactive GPX Route Map -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Peta Rute GPX</h2>
+            <span id="map-data-badge" class="inline-flex items-center rounded-full bg-accent-container text-on-accent-container px-3 py-1 font-body text-label-md" data-design-text-token="label-md">
+              Data Contoh
+            </span>
+          </div>
+
+          <article class="bg-surface-card border border-outline-variant rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+            <div class="relative h-80 w-full bg-surface-container-low overflow-hidden">
+              <!-- Interactive Dark Topographic SVG GPX Route Map -->
+              <svg id="gpx-map-svg" viewBox="0 0 480 320" class="w-full h-full transition-transform duration-state-change" aria-label="Peta interaktif rute GPX pendakian">
+                <rect width="480" height="320" fill="#151E18"></rect>
+                <!-- Topographic Contours -->
+                <ellipse cx="250" cy="155" rx="205" ry="128" stroke="#24342A" stroke-width="1.5" fill="none"></ellipse>
+                <ellipse cx="250" cy="155" rx="158" ry="96" stroke="#2D3B31" stroke-width="1.2" stroke-dasharray="4 4" fill="none"></ellipse>
+                <ellipse cx="250" cy="155" rx="108" ry="66" stroke="#8BCB9D" stroke-opacity="0.35" stroke-width="1.4" fill="none"></ellipse>
+                <ellipse cx="250" cy="155" rx="56" ry="34" stroke="#21B66F" stroke-width="1.5" fill="#183827"></ellipse>
+
+                <!-- Active GPX Route Polyline -->
+                <path id="map-route-path" d="M90 265 Q135 235 168 205 T215 170 T250 155" stroke="#21B66F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+
+                <!-- Waypoints Group -->
+                <g id="map-waypoints">
+                  <g class="waypoint-marker cursor-pointer" data-wp="Pos 1 Cigarugag (1.450 mdpl)">
+                    <circle cx="135" cy="235" r="5" fill="#E6A86B" stroke="#101713" stroke-width="1.5"></circle>
+                    <text x="145" y="239" font-family="Inter, sans-serif" font-size="11" fill="#F0F3EF">Pos 1</text>
+                  </g>
+                  <g class="waypoint-marker cursor-pointer" data-wp="Sumber Air (1.920 mdpl)">
+                    <circle cx="176" cy="196" r="5" fill="#E6A86B" stroke="#101713" stroke-width="1.5"></circle>
+                    <text x="186" y="200" font-family="Inter, sans-serif" font-size="11" fill="#F0F3EF">Sumber Air</text>
+                  </g>
+                  <g class="waypoint-marker cursor-pointer" data-wp="Pos Tanjakan (2.540 mdpl)">
+                    <circle cx="215" cy="170" r="5" fill="#E6A86B" stroke="#101713" stroke-width="1.5"></circle>
+                    <text x="225" y="174" font-family="Inter, sans-serif" font-size="11" fill="#F0F3EF">Pos 3</text>
+                  </g>
+                </g>
+
+                <!-- Start & End Markers -->
+                <circle id="map-start-dot" cx="90" cy="265" r="6" fill="#F0F3EF" stroke="#21B66F" stroke-width="2.5"></circle>
+                <text id="map-start-label" x="102" y="269" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#F0F3EF">Titik Awal</text>
+
+                <circle id="map-end-dot" cx="250" cy="155" r="7" fill="#21B66F" stroke="#F0F3EF" stroke-width="2"></circle>
+                <text id="map-end-label" x="218" y="138" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="#F0F3EF">Titik Akhir</text>
+              </svg>
+
+              <!-- Map Zoom Controls -->
+              <div class="absolute top-gutter-md right-gutter-md flex flex-col gap-1.5">
+                <button id="zoom-in-btn" type="button" aria-label="Perbesar peta" class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-surface-card/90 backdrop-blur-sm text-on-surface border border-outline-variant hover:bg-surface-container">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+                <button id="zoom-out-btn" type="button" aria-label="Perkecil peta" class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-surface-card/90 backdrop-blur-sm text-on-surface border border-outline-variant hover:bg-surface-container">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                </button>
+                <button id="zoom-reset-btn" type="button" aria-label="Atur ulang posisi peta" class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-surface-card/90 backdrop-blur-sm text-on-surface border border-outline-variant hover:bg-surface-container">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">my_location</span>
+                </button>
+              </div>
+
+              <!-- Compact Bottom Map Info Pill -->
+              <div id="waypoint-pill" class="absolute bottom-gutter-md left-gutter-md right-gutter-md sm:right-auto rounded-full bg-surface-card/90 backdrop-blur-sm border border-outline-variant px-3.5 py-1.5 font-body text-label-md text-on-surface truncate">
+                Waypoint: Pos 1 · Sumber Air · Pos 3
+              </div>
+            </div>
+
+            <!-- Compact Bottom Information Panel -->
+            <div class="p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-sm border-t border-outline-variant bg-surface-card">
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                  Jalur resmi &amp; pos terverifikasi dari administrator.
+                </span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 font-body text-label-md text-primary" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">pin_drop</span>
+                Waypoint Aktif
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Right: Route Information Card -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Informasi Jalur</h2>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+            <div class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline-variant">
+              <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Nama Jalur</span>
+              <h3 id="info-route-name" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Jalur Palutungan (Contoh)</h3>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Jarak Jalur</span>
+                <span id="info-distance" class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">~9,8 km (contoh)</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Estimasi Elevasi</span>
+                <span id="info-elevation" class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">1.120–3.078 mdpl</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+              <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Titik Awal dan Akhir</span>
+              <span id="info-endpoints" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Basecamp Palutungan → Puncak Ciremai</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+              <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Titik Koordinat Tersedia</span>
+              <span id="info-coords" class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">142 titik jalur · 3 waypoint</span>
+            </div>
+          </article>
+        </div>
+
+      </section>
+
+      <!-- Official GPX File List (Read-only for Members) -->
+      <section id="gpx-list-section" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Daftar File GPX Resmi</h2>
+          <span id="gpx-count-label" class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">2 file tersedia</span>
+        </div>
+
+        <div id="gpx-list" class="flex flex-col gap-gutter-md">
+
+          <!-- GPX Item 1 -->
+          <article data-gpx-id="gpx-1" class="gpx-item bg-surface-card border border-primary ring-1 ring-primary rounded-xl p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+            <div class="flex items-center gap-gutter-md">
+              <div class="shrink-0 w-16 h-12 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center p-1.5">
+                <svg viewBox="0 0 60 32" class="w-full h-full text-primary" fill="none" aria-hidden="true">
+                  <path d="M4 26 Q18 22 28 14 T56 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-on-surface break-all" data-design-text-token="headline-sm">Ciremai_Palutungan_Contoh.gpx</h3>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Gunung Ciremai · Disediakan Admin · 13 Des 2026</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" data-action="view" class="inline-flex items-center gap-1.5 rounded-full bg-primary text-on-primary px-5 py-2 font-body text-label-md transition-colors duration-state-change hover:bg-primary-hover">
+                <span data-design-text-token="label-md">Lihat jalur</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- GPX Item 2 -->
+          <article data-gpx-id="gpx-2" class="gpx-item bg-surface-card border border-outline-variant rounded-xl p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+            <div class="flex items-center gap-gutter-md">
+              <div class="shrink-0 w-16 h-12 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center p-1.5">
+                <svg viewBox="0 0 60 32" class="w-full h-full text-primary" fill="none" aria-hidden="true">
+                  <path d="M4 24 L20 20 L36 12 L56 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-on-surface break-all" data-design-text-token="headline-sm">Gede_Cibodas_Contoh.gpx</h3>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Gunung Gede · Disediakan Admin · 02 Des 2026</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" data-action="view" class="inline-flex items-center gap-1.5 rounded-full bg-primary text-on-primary px-5 py-2 font-body text-label-md transition-colors duration-state-change hover:bg-primary-hover">
+                <span data-design-text-token="label-md">Lihat jalur</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Navigasi utama" class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-surface-card border-t border-outline-variant shadow-[0_-4px_20px_rgba(0,0,0,0.32)]">
+      <div class="max-w-5xl mx-auto px-gutter-sm py-gutter-sm grid grid-cols-5 items-center">
+        <a href="../beranda/Beranda.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Beranda</span>
+        </a>
+        <a href="../jelajah/Jelajah.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Jelajah</span>
+        </a>
+        <a href="../rencana/Rencana.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1 text-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 400;">event_note</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Rencana</span>
+        </a>
+        <a href="../jurnal/Jurnal.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">book_2</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Jurnal</span>
+        </a>
+        <a href="../profil/Profil.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Profil</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var gpxRoutes = {
+        'gpx-1': {
+          name: 'Jalur Palutungan (Contoh)',
+          distance: '~9,8 km (contoh)',
+          elevation: '1.120–3.078 mdpl',
+          endpoints: 'Basecamp Palutungan → Puncak Ciremai',
+          coords: '142 titik jalur · 3 waypoint',
+          path: 'M90 265 Q135 235 168 205 T215 170 T250 155',
+          waypoints: 'Waypoint: Pos 1 · Sumber Air · Pos 3',
+          badge: 'Data Contoh'
+        },
+        'gpx-2': {
+          name: 'Jalur Cibodas (Contoh)',
+          distance: '~11,2 km (contoh)',
+          elevation: '1.350–2.958 mdpl',
+          endpoints: 'Gerbang Cibodas → Puncak Gede',
+          coords: '168 titik jalur · 2 waypoint',
+          path: 'M80 250 Q140 215 190 190 T245 145',
+          waypoints: 'Waypoint: Air Terjun Cibeureum · Kandang Badak',
+          badge: 'Data Contoh'
+        }
+      };
+
+      var gpxList = document.getElementById('gpx-list');
+      var infoName = document.getElementById('info-route-name');
+      var infoDist = document.getElementById('info-distance');
+      var infoElev = document.getElementById('info-elevation');
+      var infoEnd = document.getElementById('info-endpoints');
+      var infoCoords = document.getElementById('info-coords');
+      var mapPath = document.getElementById('map-route-path');
+      var waypointPill = document.getElementById('waypoint-pill');
+      var mapBadge = document.getElementById('map-data-badge');
+      var mapSvg = document.getElementById('gpx-map-svg');
+
+      var zoomScale = 1;
+
+      function selectRoute(id) {
+        var data = gpxRoutes[id];
+        if (!data) return;
+        infoName.textContent = data.name;
+        infoDist.textContent = data.distance;
+        infoElev.textContent = data.elevation;
+        infoEnd.textContent = data.endpoints;
+        infoCoords.textContent = data.coords;
+        mapPath.setAttribute('d', data.path);
+        waypointPill.textContent = data.waypoints;
+        mapBadge.textContent = data.badge;
+
+        gpxList.querySelectorAll('.gpx-item').forEach(function (item) {
+          var isCurrent = item.getAttribute('data-gpx-id') === id;
+          if (isCurrent) {
+            item.classList.remove('border-outline-variant');
+            item.classList.add('border-primary', 'ring-1', 'ring-primary');
+          } else {
+            item.classList.remove('border-primary', 'ring-1', 'ring-primary');
+            item.classList.add('border-outline-variant');
+          }
+        });
+      }
+
+      gpxList.querySelectorAll('.gpx-item').forEach(function (item) {
+        var id = item.getAttribute('data-gpx-id');
+        item.querySelector('[data-action="view"]').addEventListener('click', function () {
+          selectRoute(id);
+        });
+      });
+
+      // Map zoom controls
+      document.getElementById('zoom-in-btn').addEventListener('click', function () {
+        zoomScale = Math.min(1.4, zoomScale + 0.15);
+        mapSvg.style.transform = 'scale(' + zoomScale + ')';
+      });
+      document.getElementById('zoom-out-btn').addEventListener('click', function () {
+        zoomScale = Math.max(0.85, zoomScale - 0.15);
+        mapSvg.style.transform = 'scale(' + zoomScale + ')';
+      });
+      document.getElementById('zoom-reset-btn').addEventListener('click', function () {
+        zoomScale = 1;
+        mapSvg.style.transform = 'scale(1)';
+      });
+
+      // Waypoint click feedback
+      document.querySelectorAll('.waypoint-marker').forEach(function (wp) {
+        wp.addEventListener('click', function () {
+          waypointPill.textContent = 'Waypoint dipilih: ' + wp.getAttribute('data-wp');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

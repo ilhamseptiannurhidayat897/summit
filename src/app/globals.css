@@ -1,0 +1,2068 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --forest: #21B66F;
+  --sage: #8BCB9D;
+  --cream: #101713;
+  --white: #F0F3EF;
+  --orange: #E6A86B;
+  --charcoal: #F0F3EF;
+  --muted: #A3AEA5;
+  --border: #2D3B31;
+  --surface-secondary: #151E18;
+  --surface-card: #19231D;
+  --surface-raised: #24342A;
+  --text-muted: #78847B;
+  --font-heading: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-forest: var(--forest);
+  --color-sage: var(--sage);
+  --color-cream: var(--cream);
+  --color-charcoal: var(--charcoal);
+  --font-sans: var(--font-body);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--font-body);
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+.site-shell { max-width: 1440px; margin: 0 auto; padding: 0 6.25%; }
+.site-header { height: 88px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--forest); font: 700 16px var(--font-heading); letter-spacing: .14em; }
+.brand-mark { width: 34px; height: 34px; display: grid; place-items: center; }
+.brand-mark svg { width: 100%; height: 100%; }
+.header-note { color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+.hero { min-height: 610px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 5%; padding: 52px 0 64px; }
+.hero-copy { max-width: 550px; padding: 20px 0; }
+.eyebrow { display: flex; align-items: center; gap: 9px; color: var(--forest); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+h1, h2 { margin: 0; font-family: var(--font-heading); }
+.hero h1 { margin-top: 27px; max-width: 560px; font-size: clamp(42px, 5.5vw, 74px); font-weight: 600; letter-spacing: -.065em; line-height: 1.09; }
+.hero h1 em { color: var(--forest); font-style: normal; }
+.hero-description { max-width: 430px; margin: 26px 0 0; color: var(--muted); font-size: 15px; line-height: 1.85; }
+.access-note { margin-top: 38px; color: var(--forest); font-size: 12px; font-weight: 600; letter-spacing: .025em; }
+.hero-art { position: relative; min-height: 450px; overflow: hidden; border-radius: 3px; background: #e7e8dc; }
+.sun { position: absolute; top: 12%; right: 17%; width: 86px; aspect-ratio: 1; border-radius: 50%; background: var(--orange); opacity: .84; }
+.mountain-lines { position: absolute; inset: auto 0 0; width: 100%; height: 100%; }
+.art-caption { position: absolute; inset: auto 22px 20px; display: flex; justify-content: space-between; color: var(--white); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.intro { display: grid; grid-template-columns: .9fr 1.1fr; gap: 8%; padding: 55px 0 72px; border-top: 1px solid var(--border); }
+.intro-heading .eyebrow { margin: 0 0 19px; }
+.intro h2 { color: var(--forest); font-size: clamp(24px, 3vw, 36px); font-weight: 600; letter-spacing: -.045em; line-height: 1.28; }
+.intro-list { border-top: 1px solid #2D3B31; }
+.intro-item { min-height: 62px; display: grid; grid-template-columns: 48px 1fr 20px; align-items: center; gap: 12px; border-bottom: 1px solid #2D3B31; font-size: 13px; }
+.item-number { color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+.item-arrow { justify-self: end; color: var(--forest); font-size: 16px; }
+.site-footer { min-height: 66px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); color: var(--muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.site-footer span:first-child { color: var(--forest); font-weight: 700; letter-spacing: .14em; }
+
+@media (min-width: 1440px) { .site-shell { padding-left: 90px; padding-right: 90px; } }
+@media (max-width: 760px) {
+  .site-shell { padding: 0 22px; }
+  .site-header { height: 70px; }
+  .header-note { font-size: 10px; }
+  .hero { grid-template-columns: 1fr; gap: 25px; padding: 48px 0 50px; }
+  .hero-copy { padding: 0; }
+  .hero h1 { max-width: 510px; margin-top: 22px; font-size: clamp(42px, 11vw, 58px); }
+  .hero-description { margin-top: 20px; font-size: 14px; }
+  .access-note { margin-top: 26px; }
+  .hero-art { min-height: min(78vw, 390px); }
+  .sun { width: 64px; }
+  .intro { grid-template-columns: 1fr; gap: 28px; padding: 40px 0 52px; }
+  .site-footer { min-height: 58px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Authentication screens */
+.auth-page { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 38px 20px 24px; }
+.auth-brand { align-self: center; margin-bottom: 22px; display: inline-flex; align-items: center; gap: 9px; color: var(--forest); font: 700 14px var(--font-heading); letter-spacing: .15em; }
+.auth-brand span { font-size: 20px; }
+.auth-card { width: min(100%, 440px); padding: 34px; border: 1px solid var(--border); border-radius: 18px; background: var(--white); box-shadow: 0 2px 10px rgb(0 0 0 / 22%); }
+.auth-badge { width: fit-content; margin-bottom: 18px; padding: 6px 11px; display: flex; align-items: center; gap: 7px; border: 1px solid var(--border); border-radius: 999px; background: #24342A; color: var(--forest); font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.auth-badge span { color: var(--sage); font-size: 9px; }
+.auth-card h1 { margin: 0; color: var(--charcoal); font-size: 27px; font-weight: 700; letter-spacing: -.04em; line-height: 1.25; }
+.auth-eyebrow { margin: 0 0 10px; color: var(--forest); font-size: 11px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; }
+.auth-intro { margin: 12px 0 24px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.auth-form { display: flex; flex-direction: column; gap: 10px; }
+.field-label { color: var(--charcoal); font-size: 12px; font-weight: 600; }
+.field-row { display: flex; align-items: center; justify-content: space-between; margin-top: 7px; }
+.auth-input { width: 100%; min-height: 46px; padding: 11px 13px; border: 1px solid var(--border); border-radius: 10px; background: var(--cream); color: var(--charcoal); font: 400 14px var(--font-body); outline: none; transition: border-color 100ms ease-out, box-shadow 100ms ease-out; }
+.auth-input:focus { border-color: var(--forest); box-shadow: 0 0 0 3px rgb(52 75 60 / 12%); }
+.auth-input::placeholder { color: var(--muted); }
+.password-field { position: relative; }
+.password-field .auth-input { padding-right: 92px; }
+.text-button { padding: 0; border: 0; background: transparent; color: var(--forest); font: 600 12px var(--font-body); cursor: pointer; }
+.text-button:hover, .back-link:hover { text-decoration: underline; }
+.password-toggle { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); padding: 5px 0 5px 8px; border: 0; background: transparent; color: var(--muted); font: 500 11px var(--font-body); cursor: pointer; }
+.auth-submit { width: 100%; min-height: 48px; margin-top: 12px; padding: 12px 18px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: var(--forest); color: var(--white); font: 600 13px var(--font-body); text-align: center; cursor: pointer; transition: background-color 100ms ease-out, opacity 100ms ease-out; }
+.auth-submit:hover { background: #28C97C; }
+.auth-submit:disabled { cursor: wait; opacity: .68; }
+.auth-submit-secondary { background: var(--white); border: 1px solid var(--border); color: var(--forest); }
+.auth-submit-secondary:hover { background: #24342A; }
+.auth-submit-link { text-decoration: none; }
+.form-message { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 12px; line-height: 1.6; }
+.form-message-error { border-color: #efc3bd; background: #2a1b1b; color: #8d2d22; }
+.form-message-success { background: #edf6ee; color: var(--forest); }
+.form-message-success a { font-weight: 700; text-decoration: underline; }
+.form-message-info { margin-top: 18px; background: #24342A; color: var(--muted); }
+.membership-note { margin: 20px 0 0; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; line-height: 1.6; text-align: center; }
+.back-link { margin-top: 18px; display: block; color: var(--forest); font-size: 12px; text-align: center; }
+.recovery-back { margin-bottom: 24px; }
+.auth-tagline { margin: 17px 0 0; color: var(--muted); font-size: 10px; letter-spacing: .06em; }
+@media (max-width: 520px) {
+  .auth-page { justify-content: flex-start; padding: 25px 16px; }
+  .auth-brand { margin: 8px 0 22px; }
+  .auth-card { padding: 26px 22px; }
+  .auth-card h1 { font-size: 24px; }
+}
+.home-actions { margin-top: 34px; }
+.home-actions .access-note { margin-top: 15px; }
+.home-primary { min-height: 46px; width: fit-content; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; gap: 18px; border-radius: 999px; background: var(--forest); color: var(--white); font-size: 12px; font-weight: 600; transition: background-color 100ms ease-out; }
+.home-primary:hover { background: #28C97C; }
+
+.admin-page { min-height: 100svh; padding: 0 6.25% 64px; background: var(--cream); }
+.admin-header { min-height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.admin-header .auth-brand { margin: 0; }
+.admin-signout { padding: 10px 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--forest); font: 600 12px var(--font-body); cursor: pointer; }
+.admin-content { width: min(100%, 820px); margin: 56px auto 0; }
+.admin-content h1 { color: var(--charcoal); font-size: clamp(30px, 4vw, 42px); letter-spacing: -.05em; }
+.admin-intro { max-width: 560px; margin: 12px 0 28px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.admin-empty { padding: 52px 24px; border: 1px solid var(--border); border-radius: 18px; background: var(--white); text-align: center; }
+.admin-empty > span { width: 42px; height: 42px; margin: 0 auto 16px; display: grid; place-items: center; border-radius: 50%; background: #24342A; color: var(--forest); font-size: 20px; }
+.admin-empty h2, .member-request h2 { color: var(--charcoal); font: 600 17px var(--font-heading); }
+.admin-empty p { margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.member-requests { margin: 0; padding: 0; display: grid; gap: 12px; list-style: none; }
+.member-request { padding: 20px 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--white); }
+.member-request h2 { margin: 0 0 7px; }
+.member-request p, .member-request time { display: block; margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+.admin-approve { min-height: 42px; padding: 0 17px; border: 0; border-radius: 999px; background: var(--forest); color: white; font: 600 12px var(--font-body); cursor: pointer; }
+.admin-approve:hover { background: #28C97C; }
+@media (max-width: 600px) {
+  .admin-page { padding: 0 20px 40px; }
+  .admin-content { margin-top: 34px; }
+  .member-request { align-items: flex-start; flex-direction: column; }
+  .member-request form, .admin-approve { width: 100%; }
+}
+.catalog-page { min-height: 100svh; padding: 0 6.25% 64px; background: var(--cream); }
+.catalog-header { min-height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.catalog-header .auth-brand { margin: 0; }
+.catalog-content { width: min(100%, 1120px); margin: 48px auto 0; }
+.catalog-content > .auth-eyebrow { margin-bottom: 12px; }
+.catalog-heading-row { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.catalog-heading-row h1 { color: var(--charcoal); font-size: clamp(32px, 4vw, 48px); letter-spacing: -.055em; }
+.catalog-description { max-width: 620px; margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.catalog-count { padding: 8px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--forest); font-size: 11px; white-space: nowrap; }
+.catalog-controls { margin: 28px 0 24px; padding: 18px; display: grid; gap: 9px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.catalog-search-label { color: var(--charcoal); font-size: 12px; font-weight: 600; }
+.catalog-filter-row { display: flex; align-items: center; gap: 10px; }
+.catalog-select { min-height: 40px; padding: 8px 32px 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--white); color: var(--charcoal); font: 400 12px var(--font-body); }
+.mountain-grid { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; list-style: none; }
+.mountain-card { overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: var(--white); transition: transform 120ms ease, box-shadow 120ms ease; }
+.mountain-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgb(0 0 0 / 24%); }
+.mountain-card-link { display: block; height: 100%; }
+.mountain-card-art { min-height: 142px; padding: 15px; display: flex; align-items: flex-start; justify-content: space-between; overflow: hidden; background: linear-gradient(145deg, #dbe5d8, #9aaf9d 56%, #536c59); color: var(--forest); font-size: 9px; font-weight: 600; letter-spacing: .12em; }
+.mountain-card-symbol { align-self: end; margin: 0 4px -17px 0; color: rgb(255 255 255 / 62%); font: 130px/.8 var(--font-heading); }
+.mountain-card-content { padding: 17px 18px 15px; }
+.mountain-location { margin: 0 0 7px; color: var(--muted); font-size: 10px; letter-spacing: .04em; text-transform: uppercase; }
+.mountain-card h2 { color: var(--charcoal); font-size: 19px; font-weight: 600; letter-spacing: -.035em; }
+.mountain-card-footer { margin-top: 18px; padding-top: 12px; display: flex; justify-content: space-between; border-top: 1px solid var(--border); color: var(--forest); font-size: 11px; font-weight: 600; }
+.catalog-empty { margin-top: 24px; padding: 50px 22px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); text-align: center; }
+.catalog-empty-mark { display: block; margin-bottom: 12px; color: var(--sage); font-size: 36px; }
+.catalog-empty h1, .catalog-empty h2 { color: var(--charcoal); font-size: 21px; letter-spacing: -.03em; }
+.catalog-empty p { max-width: 500px; margin: 9px auto 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+@media (max-width: 900px) { .mountain-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) {
+  .catalog-page { padding: 0 18px 40px; }
+  .catalog-content { margin-top: 32px; }
+  .catalog-heading-row { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .catalog-controls { padding: 14px; }
+  .catalog-filter-row { align-items: stretch; flex-direction: column; }
+  .catalog-filter-row .field-label { margin-top: 4px; }
+  .catalog-select { width: 100%; }
+  .mountain-grid { grid-template-columns: 1fr; gap: 12px; }
+  .mountain-card-art { min-height: 118px; }
+}
+.mountain-detail { width: min(100%, 920px); margin: 46px auto 0; }
+.mountain-detail > h1 { color: var(--charcoal); font-size: clamp(38px, 5vw, 58px); letter-spacing: -.06em; line-height: 1.12; }
+.mountain-detail-location { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+.mountain-facts { margin: 28px 0 0; padding: 18px 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.mountain-facts dt, .route-facts dt { color: var(--muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.mountain-facts dd, .route-facts dd { margin: 5px 0 0; color: var(--charcoal); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.mountain-detail-section { margin-top: 38px; }
+.mountain-detail-section > h2, .detail-section-heading h2 { color: var(--forest); font-size: 23px; letter-spacing: -.04em; }
+.mountain-detail-section > p { max-width: 760px; margin: 12px 0 0; color: var(--muted); font-size: 14px; line-height: 1.8; white-space: pre-line; }
+.detail-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+.detail-section-heading .auth-eyebrow { margin-bottom: 7px; }
+.detail-section-heading > span { color: var(--muted); font-size: 11px; }
+.route-list, .source-list { margin: 15px 0 0; padding: 0; display: grid; gap: 12px; list-style: none; }
+.route-item, .source-list > li { padding: 19px 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.route-item h3, .source-list h3 { color: var(--charcoal); font: 600 16px var(--font-heading); }
+.route-item > p, .source-list li p { margin: 9px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; white-space: pre-line; }
+.route-facts { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 12px 30px; }
+.route-facts > div { min-width: 110px; }
+.route-item .route-address { font-size: 11px; }
+.route-item .verified-note, .source-list .verified-note { color: var(--forest); font-size: 10px; }
+.detail-empty { padding: 20px; border: 1px dashed var(--border); border-radius: 12px; }
+.source-list > li { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.source-list > li > div { min-width: 0; }
+.source-link { color: var(--forest); font-size: 11px; font-weight: 600; white-space: nowrap; }
+.source-link:hover { text-decoration: underline; }
+@media (max-width: 620px) {
+  .mountain-detail { margin-top: 32px; }
+  .mountain-facts { grid-template-columns: 1fr; gap: 16px; }
+  .source-list > li { flex-direction: column; }
+}
+
+/* Member app shell: Stitch bottom navigation on mobile, compact header on desktop */
+.member-app { min-height: 100svh; background: var(--cream); }
+.member-header { position: sticky; top: 0; z-index: 20; min-height: 68px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 22px; border-bottom: 1px solid var(--border); background: rgb(245 242 233 / 96%); backdrop-filter: blur(8px); }
+.member-brand { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 9px; color: var(--forest); font: 700 14px var(--font-heading); letter-spacing: .13em; }
+.member-brand-mark { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--forest); color: white; font-size: 15px; }
+.member-desktop-nav { display: flex; align-items: center; gap: 5px; }
+.member-nav-link { padding: 10px 13px; border-radius: 999px; color: var(--muted); font-size: 12px; font-weight: 500; }
+.member-nav-link:hover { background: #24342A; color: var(--charcoal); }
+.member-nav-link.is-active { background: #24342A; color: var(--forest); font-weight: 600; }
+.member-tagline { color: var(--muted); font-size: 10px; letter-spacing: .04em; }
+.member-main { width: min(100%, 1200px); min-height: calc(100svh - 68px); margin: 0 auto; padding: 30px 20px 54px; }
+.member-bottom-nav { display: none; }
+.member-loading { min-height: 100svh; display: grid; place-items: center; color: var(--muted); font-size: 13px; }
+
+.member-greeting { margin-bottom: 28px; }
+.member-greeting h1 { color: var(--charcoal); font-size: clamp(30px, 4vw, 42px); font-weight: 700; letter-spacing: -.05em; line-height: 1.16; }
+.member-greeting > p:last-child { margin: 9px 0 0; color: var(--muted); font-size: 14px; }
+.dashboard-feature-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(280px, 5fr); gap: 18px; }
+.dashboard-panel { min-height: 235px; padding: 22px; display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
+.dashboard-panel .auth-eyebrow { margin-bottom: 12px; }
+.dashboard-panel h2 { color: var(--charcoal); font-size: 20px; letter-spacing: -.035em; }
+.dashboard-panel > p:not(.auth-eyebrow) { max-width: 560px; margin: 9px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.next-hike-panel { min-height: 235px; justify-content: center; background: #24342A; }
+.dashboard-primary-link { margin-top: 20px; min-height: 42px; padding: 0 17px; display: inline-flex; align-items: center; gap: 16px; border-radius: 999px; background: var(--forest); color: white; font-size: 12px; font-weight: 600; }
+.dashboard-primary-link:hover { background: #28C97C; }
+.weather-heading { display: flex; align-items: center; gap: 13px; }
+.weather-heading .auth-eyebrow { margin: 0 0 5px; }
+.weather-mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #24342A; color: var(--forest); font-size: 25px; }
+.weather-source-note { margin-top: auto; padding-top: 17px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.quick-actions { margin-top: 29px; }
+.quick-actions > h2, .dashboard-section-heading h2 { color: var(--charcoal); font-size: 20px; letter-spacing: -.035em; }
+.quick-action-grid { margin-top: 13px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.quick-action-grid a { min-height: 105px; padding: 13px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--charcoal); font-size: 11px; text-align: center; }
+.quick-action-grid a:hover { border-color: var(--forest); }
+.quick-action-grid a > span:first-child { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 50%; background: #24342A; color: var(--forest); font-size: 21px; }
+.dashboard-section { margin-top: 35px; }
+.dashboard-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; }
+.dashboard-section-heading p { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+.dashboard-section-heading > a { color: var(--forest); font-size: 11px; font-weight: 600; white-space: nowrap; }
+.dashboard-mountain-grid { margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; }
+.dashboard-mountain-card { overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); transition: border-color 120ms ease-out; }
+.dashboard-mountain-card:hover { border-color: var(--forest); }
+.dashboard-mountain-card a { display: block; }
+.dashboard-mountain-art { height: 145px; overflow: hidden; background: #24342A; }
+.dashboard-mountain-art svg { width: 100%; height: 100%; display: block; }
+.dashboard-mountain-info { padding: 15px 16px 13px; }
+.dashboard-mountain-info h3 { color: var(--charcoal); font: 600 16px var(--font-heading); }
+.dashboard-mountain-info > p { margin: 5px 0 14px; color: var(--muted); font-size: 11px; }
+.dashboard-mountain-info > div { padding-top: 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; border-top: 1px solid var(--border); }
+.dashboard-mountain-info > div span { color: var(--muted); font-size: 10px; }
+.dashboard-mountain-info > div strong { color: var(--charcoal); font-size: 11px; font-weight: 600; }
+.dashboard-empty { margin: 14px 0 0; padding: 21px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--muted); font-size: 12px; line-height: 1.65; }
+.journal-empty { min-height: 88px; display: flex; align-items: center; gap: 12px; }
+.journal-empty > span { color: var(--sage); font-size: 23px; }
+.journal-empty p { margin: 0; }
+
+.catalog-content { width: 100%; max-width: 1120px; margin: 3px auto 0; }
+.catalog-content > .auth-eyebrow { margin-bottom: 8px; }
+.catalog-heading-row { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.catalog-heading-row h1 { color: var(--charcoal); font-size: clamp(30px, 4vw, 40px); letter-spacing: -.05em; }
+.catalog-description { max-width: 620px; margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+.catalog-count { padding: 7px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--forest); font-size: 10px; white-space: nowrap; }
+.catalog-search-row { margin-top: 20px; display: flex; align-items: center; gap: 10px; }
+.catalog-search-box { min-height: 48px; flex: 1; padding: 0 13px; display: flex; align-items: center; gap: 9px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface); }
+.catalog-search-box > span { color: var(--muted); font-size: 21px; }
+.catalog-search-box input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--charcoal); font: 400 13px var(--font-body); }
+.catalog-search-box input::placeholder { color: var(--muted); }
+.catalog-search-box button { width: 28px; height: 28px; border: 0; border-radius: 50%; background: #24342A; color: var(--muted); font-size: 17px; cursor: pointer; }
+.catalog-sort { min-height: 44px; padding: 0 34px 0 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--charcoal); font: 500 11px var(--font-body); }
+.province-chips { margin-top: 14px; display: flex; align-items: center; gap: 8px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; }
+.province-chips::-webkit-scrollbar { display: none; }
+.province-chip { flex: 0 0 auto; min-height: 36px; padding: 0 15px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--charcoal); font: 500 11px var(--font-body); cursor: pointer; }
+.province-chip.is-active { border-color: var(--forest); background: var(--forest); color: white; }
+.catalog-results-heading { margin-top: 21px; padding-bottom: 11px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.catalog-results-heading > div { display: flex; align-items: baseline; gap: 10px; }
+.catalog-results-heading strong { color: var(--charcoal); font-size: 13px; }
+.catalog-results-heading span { color: var(--muted); font-size: 10px; }
+.mountain-grid { margin: 13px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; }
+.mountain-card { overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); transition: border-color 120ms ease-out; }
+.mountain-card:hover { border-color: var(--forest); }
+.mountain-card-link { display: block; height: 100%; }
+.mountain-card-art { height: 150px; overflow: hidden; background: #24342A; }
+.mountain-card-art svg { width: 100%; height: 100%; display: block; }
+.mountain-card-content { padding: 15px 16px 13px; }
+.mountain-location { margin: 0 0 6px; color: var(--muted); font-size: 10px; }
+.mountain-card h2 { color: var(--charcoal); font-size: 16px; font-weight: 600; letter-spacing: -.03em; }
+.mountain-card-footer { margin-top: 14px; padding-top: 10px; display: flex; justify-content: space-between; border-top: 1px solid var(--border); color: var(--charcoal); font-size: 10px; }
+.mountain-card-footer span:first-child { color: var(--muted); }
+.mountain-card-footer span:last-child { color: var(--forest); font-size: 15px; }
+.catalog-empty { margin-top: 20px; padding: 40px 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); text-align: center; }
+.catalog-empty-mark { display: block; margin-bottom: 10px; color: var(--sage); font-size: 34px; }
+.catalog-empty h1, .catalog-empty h2 { color: var(--charcoal); font-size: 20px; letter-spacing: -.03em; }
+.catalog-empty p { max-width: 500px; margin: 8px auto 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.mountain-back-link { display: inline-block; margin-bottom: 22px; color: var(--forest); font-size: 11px; font-weight: 600; }
+.feature-placeholder { max-width: 680px; margin: 10px auto; padding: 38px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
+.feature-placeholder h1, .profile-content h1 { color: var(--charcoal); font-size: clamp(30px, 4vw, 42px); letter-spacing: -.05em; }
+.feature-placeholder > p:not(.auth-eyebrow) { margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.feature-placeholder-note { margin-top: 22px; padding: 15px; border-radius: 12px; background: #24342A; color: var(--forest); font-size: 12px; }
+.profile-content { max-width: 680px; margin: 4px auto 0; }
+.profile-card { margin-top: 22px; padding: 20px; display: flex; align-items: center; gap: 14px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.profile-avatar { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: #24342A; color: var(--forest); font: 600 20px var(--font-heading); }
+.profile-card h2 { color: var(--charcoal); font: 600 16px var(--font-heading); }
+.profile-card p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+.profile-details { margin: 12px 0 20px; padding: 4px 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.profile-details > div { padding: 13px 0; border-bottom: 1px solid var(--border); }
+.profile-details > div:last-child { border-bottom: 0; }
+.profile-details dt { color: var(--muted); font-size: 10px; }
+.profile-details dd { margin: 5px 0 0; color: var(--charcoal); font-size: 12px; }
+
+@media (max-width: 760px) {
+  .member-header { min-height: 58px; padding: 0 18px; }
+  .member-desktop-nav, .member-tagline { display: none; }
+  .member-main { min-height: calc(100svh - 58px); padding: 26px 20px calc(94px + env(safe-area-inset-bottom)); }
+  .member-bottom-nav { position: fixed; right: 0; bottom: 0; left: 0; z-index: 30; padding: 7px 5px calc(7px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--border); background: var(--surface); box-shadow: 0 -2px 10px rgb(0 0 0 / 22%); }
+  .member-bottom-link { min-width: 0; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--muted); font-size: 9px; }
+  .member-bottom-link.is-active { color: var(--forest); font-weight: 600; }
+  .member-nav-icon { font-size: 20px; line-height: 1.1; }
+  .dashboard-feature-grid { grid-template-columns: 1fr; gap: 12px; }
+  .dashboard-panel { min-height: 175px; padding: 18px; }
+  .next-hike-panel { min-height: 190px; }
+  .weather-source-note { margin-top: 17px; }
+  .quick-actions { margin-top: 25px; }
+  .quick-action-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+  .quick-action-grid a { min-height: 90px; padding: 10px 4px; gap: 7px; font-size: 9px; }
+  .quick-action-grid a > span:first-child { width: 34px; height: 34px; font-size: 18px; }
+  .dashboard-section { margin-top: 29px; }
+  .dashboard-section-heading { align-items: flex-start; }
+  .dashboard-section-heading h2 { font-size: 18px; }
+  .dashboard-section-heading > a { padding-top: 4px; font-size: 10px; }
+  .dashboard-mountain-grid { grid-template-columns: 1fr; gap: 11px; }
+  .dashboard-mountain-card { display: grid; grid-template-columns: 38% 1fr; }
+  .dashboard-mountain-art { height: 100%; min-height: 130px; }
+  .dashboard-mountain-info { padding: 13px 12px; }
+  .catalog-content { margin-top: 0; }
+  .catalog-heading-row { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .catalog-search-row { align-items: stretch; flex-direction: column; }
+  .catalog-sort { width: fit-content; }
+  .mountain-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .mountain-card-art { height: 112px; }
+  .mountain-card-content { padding: 12px 11px 10px; }
+  .mountain-card h2 { font-size: 14px; }
+  .mountain-location { min-height: 24px; font-size: 9px; }
+  .mountain-card-footer { margin-top: 10px; font-size: 9px; }
+  .feature-placeholder { margin: 0; padding: 25px 20px; }
+  .profile-content { margin: 0; }
+}
+@media (min-width: 761px) and (max-width: 1020px) {
+  .member-tagline { display: none; }
+  .member-desktop-nav { gap: 0; }
+  .member-nav-link { padding: 9px 10px; }
+  .dashboard-feature-grid { grid-template-columns: 1fr 1fr; }
+}
+.plans-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: min(100%, 64rem);
+  margin: 0 auto;
+  padding: 1.25rem 1rem 6.5rem;
+  color: var(--charcoal, #101713);
+}
+
+.plans-heading,
+.plans-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.plans-heading h1 {
+  margin: 0.2rem 0 0.4rem;
+  font: 700 clamp(1.8rem, 5vw, 2.5rem)/1.15 var(--font-heading, "Plus Jakarta Sans", sans-serif);
+  letter-spacing: -0.04em;
+}
+
+.plans-heading p:not(.auth-eyebrow),
+.plans-section-heading p:not(.auth-eyebrow) {
+  margin: 0;
+  color: #A3AEA5;
+  line-height: 1.55;
+}
+
+.plans-primary-button,
+.plans-secondary-button {
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid #8BCB9D;
+  border-radius: 999px;
+  padding: 0.75rem 1.25rem;
+  background: #8BCB9D;
+  color: #19231D;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 100ms ease-out, transform 100ms ease-out;
+}
+
+.plans-primary-button:hover,
+.plans-secondary-button:hover { background: #28C97C; }
+.plans-primary-button:active,
+.plans-secondary-button:active { transform: scale(0.98); }
+.plans-primary-button:focus-visible,
+.plans-secondary-button:focus-visible { outline: 2px solid #8BCB9D; outline-offset: 3px; }
+.plans-primary-button:disabled { cursor: wait; opacity: 0.7; }
+
+.plans-setup-notice,
+.plans-feedback,
+.plans-inline-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  border: 1px solid #2D3B31;
+  border-radius: 1rem;
+  padding: 1rem 1.2rem;
+  background: #19231D;
+}
+
+.plans-setup-notice { border-color: #e6c79f; background: var(--surface); }
+.plans-setup-notice h2 { margin: 0 0 0.35rem; font-size: 1rem; }
+.plans-setup-notice p { margin: 0; color: #A3AEA5; line-height: 1.55; }
+.plans-notice-icon { display: grid; width: 2rem; height: 2rem; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #f3e1c9; color: #73522d; font-weight: 700; }
+.plans-feedback { display: block; }
+.plans-feedback-success { border-color: #bdcfbf; background: #edf3ed; color: #294431; }
+.plans-feedback-error { border-color: #e3b8ae; background: #341b1b; color: #e7b1b1; }
+
+.plans-empty-state {
+  display: flex;
+  min-height: 17rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #cbd4c9;
+  border-radius: 1.25rem;
+  padding: 2rem 1.25rem;
+  background: rgba(255, 255, 255, 0.72);
+  text-align: center;
+}
+
+.plans-empty-mark { display: grid; width: 3rem; height: 3rem; margin-bottom: 1.1rem; place-items: center; border-radius: 50%; background: #eaf0e8; color: #8BCB9D; font-size: 1.4rem; }
+.plans-empty-state .auth-eyebrow { margin: 0 0 0.4rem; }
+.plans-empty-state h2 { margin: 0; font: 600 1.3rem/1.3 var(--font-heading, "Plus Jakarta Sans", sans-serif); }
+.plans-empty-state > p:not(.auth-eyebrow) { max-width: 30rem; margin: 0.65rem 0 1.2rem; color: #A3AEA5; line-height: 1.55; }
+.plans-secondary-button { min-height: 2.6rem; padding: 0.65rem 1.1rem; background: #19231D; color: #8BCB9D; }
+.plans-secondary-button:hover { background: #24342A; }
+
+.plans-list { display: grid; gap: 1rem; }
+.plan-card { overflow: hidden; border: 1px solid #2D3B31; border-radius: 1.1rem; background: #19231D; box-shadow: 0 2px 10px rgba(37, 44, 40, 0.04); }
+.plan-card-art { position: relative; display: flex; height: 6.5rem; align-items: flex-end; overflow: hidden; padding: 0 1.25rem; background: linear-gradient(155deg, #dfe9df 0%, #c7d6c9 55%, #a8bcaa 100%); }
+.plan-card-art::before,
+.plan-card-art::after { position: absolute; bottom: -2.3rem; width: 16rem; height: 8rem; border-radius: 50% 50% 0 0; content: ""; }
+.plan-card-art::before { left: -2rem; background: #829c86; transform: rotate(-9deg); }
+.plan-card-art::after { right: -2rem; background: #6b896f; transform: rotate(9deg); }
+.plan-card-art span { position: relative; z-index: 1; margin: 0 0 0.7rem; color: rgba(255,255,255,.88); font-size: 1.3rem; }
+.plan-card-art i,
+.plan-card-art b { position: absolute; z-index: 1; bottom: 1.45rem; width: 0; height: 0; border-right: 2.3rem solid transparent; border-bottom: 2.8rem solid #101713; border-left: 2.3rem solid transparent; opacity: .82; }
+.plan-card-art i { left: 36%; transform: scale(.76); }
+.plan-card-art b { left: 54%; transform: scale(.55); }
+.plan-card-content { display: flex; flex-direction: column; gap: 1rem; padding: 1.2rem; }
+.plan-card-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.plan-card-title-row .auth-eyebrow { margin: 0 0 0.3rem; }
+.plan-card-title-row h2 { margin: 0; font: 650 1.25rem/1.3 var(--font-heading, "Plus Jakarta Sans", sans-serif); }
+.plan-card-location { margin: 0.35rem 0 0; color: #A3AEA5; font-size: 0.92rem; }
+.plan-status-pill { flex: 0 0 auto; border-radius: 999px; padding: 0.4rem 0.7rem; background: #24342A; color: #8BCB9D; font-size: 0.75rem; font-weight: 600; }
+.plan-card-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; border-top: 1px solid #2D3B31; border-bottom: 1px solid #2D3B31; padding: 0.85rem 0; }
+.plan-card-facts div { display: flex; min-width: 0; flex-direction: column; gap: 0.25rem; }
+.plan-card-facts span,
+.plan-code span { color: #737970; font-size: 0.77rem; }
+.plan-card-facts strong { font-size: 0.88rem; line-height: 1.35; }
+.plan-card-notes { margin: 0; color: #78847B; line-height: 1.5; white-space: pre-wrap; }
+.plan-code { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-radius: 0.75rem; padding: 0.75rem 0.9rem; background: #101713; }
+.plan-code strong { color: #8BCB9D; font-family: ui-monospace, monospace; letter-spacing: 0.1em; }
+
+.plans-create-section { display: flex; flex-direction: column; gap: 1.25rem; border: 1px solid #2D3B31; border-radius: 1.1rem; padding: 1.25rem; background: #19231D; box-shadow: 0 2px 10px rgba(37, 44, 40, 0.04); scroll-margin-top: 6rem; }
+.plans-section-heading h2 { margin: 0.2rem 0 0.35rem; font: 650 1.35rem/1.3 var(--font-heading, "Plus Jakarta Sans", sans-serif); }
+.plans-section-heading .auth-eyebrow { margin: 0; }
+.plans-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.plans-field { display: flex; min-width: 0; flex-direction: column; gap: 0.45rem; color: #4e574e; font-size: 0.86rem; font-weight: 600; }
+.plans-field em { color: #858b85; font-size: 0.75rem; font-style: normal; font-weight: 400; }
+.plans-field input,
+.plans-field select,
+.plans-field textarea { width: 100%; min-height: 2.9rem; border: 1px solid #2D3B31; border-radius: 0.65rem; padding: 0.65rem 0.8rem; background: #19231D; color: #101713; font: 400 0.95rem/1.4 Inter, sans-serif; }
+.plans-field textarea { resize: vertical; }
+.plans-field input:focus,
+.plans-field select:focus,
+.plans-field textarea:focus { border-color: #8BCB9D; outline: 2px solid rgba(52, 75, 60, 0.18); }
+.plans-field small { color: #737970; font-size: 0.75rem; font-weight: 400; }
+.plans-field-wide { grid-column: 1 / -1; }
+.plans-form-footer { display: flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid #2D3B31; padding-top: 1rem; }
+.plans-form-footer p { max-width: 29rem; margin: 0; color: #A3AEA5; font-size: 0.82rem; line-height: 1.45; }
+.plans-inline-notice { margin: 0; color: #A3AEA5; }
+.plans-source-note { display: flex; flex-direction: column; gap: 0.3rem; border-radius: 0.9rem; padding: 1rem 1.1rem; background: #24342A; color: #78847B; font-size: 0.86rem; line-height: 1.5; }
+.plans-source-note strong { color: #8BCB9D; }
+
+@media (min-width: 760px) {
+  .plans-page { gap: 1.75rem; padding: 2rem 1.5rem 4rem; }
+  .plans-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plans-create-section { padding: 1.6rem; }
+}
+
+@media (max-width: 560px) {
+  .plans-heading { align-items: stretch; flex-direction: column; }
+  .plans-heading .plans-primary-button { width: 100%; }
+  .plan-card-title-row { flex-direction: column; }
+  .plan-card-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plans-form { grid-template-columns: 1fr; }
+  .plans-field-wide,
+  .plans-form-footer { grid-column: auto; }
+  .plans-form-footer { align-items: stretch; flex-direction: column; }
+  .plans-form-footer .plans-primary-button { width: 100%; }
+}
+
+
+/* Plan join, detail, leader controls, members, and checklist */
+.plan-join-card,
+.plan-detail-hero,
+.plan-panel {
+  border: 1px solid #2D3B31;
+  border-radius: 1.1rem;
+  padding: 1.25rem;
+  background: #19231D;
+  box-shadow: 0 2px 10px rgba(37, 44, 40, 0.04);
+}
+
+.plan-join-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.plan-join-copy .auth-eyebrow {
+  margin: 0 0 0.25rem;
+}
+
+.plan-join-copy h2,
+.plan-panel h2 {
+  margin: 0;
+  font: 650 1.25rem/1.3 var(--font-heading, "Plus Jakarta Sans", sans-serif);
+}
+
+.plan-join-copy p:not(.auth-eyebrow),
+.plan-panel-muted {
+  margin: 0.35rem 0 0;
+  color: #A3AEA5;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.plan-join-message {
+  margin: 0;
+}
+
+.plan-join-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.plan-join-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.9rem;
+  border: 1px solid #2D3B31;
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  background: #19231D;
+  color: #101713;
+  font: 600 0.95rem/1.2 ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.plan-join-input:focus {
+  border-color: #8BCB9D;
+  outline: 2px solid rgba(52, 75, 60, 0.18);
+}
+
+.plan-code-state {
+  color: #2D3B31;
+  font-size: 0.75rem;
+}
+
+.plan-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.25rem;
+}
+
+.plan-detail-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.plan-detail-hero h1 {
+  margin: 0.2rem 0 0;
+  font: 700 clamp(1.7rem, 4vw, 2.25rem)/1.2 var(--font-heading, "Plus Jakarta Sans", sans-serif);
+  letter-spacing: -0.04em;
+}
+
+.plan-mountain-link {
+  color: #8BCB9D;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.plan-progress-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.plan-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #78847B;
+}
+
+.plan-progress-header strong {
+  color: #8BCB9D;
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-progress-track {
+  width: 100%;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: #24342A;
+  overflow: hidden;
+}
+
+.plan-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #8BCB9D;
+  transition: width 150ms ease-out;
+}
+
+.plan-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.plan-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.plan-panel .auth-eyebrow {
+  margin: 0 0 0.2rem;
+}
+
+.plan-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.plan-status-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.plan-status-form .plans-field {
+  flex: 1;
+}
+
+.plan-code-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border: 1px solid #2D3B31;
+  border-radius: 0.9rem;
+  padding: 1rem;
+  background: #101713;
+}
+
+.plan-code-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.plan-code-box-header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.plan-code-box-header span:first-child {
+  color: #A3AEA5;
+  font-size: 0.78rem;
+}
+
+.plan-code-box-header strong {
+  color: #8BCB9D;
+  font: 700 1.15rem/1.2 ui-monospace, monospace;
+  letter-spacing: 0.1em;
+}
+
+.plan-code-hint {
+  margin: 0;
+  color: #78847B;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.plan-code-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.plan-badge-active,
+.plan-badge-muted {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.plan-badge-active {
+  background: #dcf7e3;
+  color: #092013;
+}
+
+.plan-badge-muted {
+  background: #2D3B31;
+  color: #2D3B31;
+}
+
+.plan-leave-form {
+  margin-top: 0.25rem;
+}
+
+.plan-danger-button {
+  border-color: #d99b91;
+  color: #8d2d22;
+}
+
+.plan-danger-button:hover {
+  background: #2a1b1b;
+}
+
+.plan-member-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-member-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #2D3B31;
+}
+
+.plan-member-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.plan-member-item > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.plan-member-item strong {
+  color: #101713;
+  font-size: 0.94rem;
+}
+
+.plan-member-item span {
+  color: #A3AEA5;
+  font-size: 0.8rem;
+}
+
+.plan-member-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.plan-text-danger {
+  border: 0;
+  padding: 0.25rem 0.4rem;
+  background: transparent;
+  color: #ba1a1a;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.plan-text-danger:hover {
+  text-decoration: underline;
+}
+
+.checklist-add-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0.65rem;
+}
+
+.checklist-add-form input,
+.checklist-add-form select {
+  min-height: 2.85rem;
+  border: 1px solid #2D3B31;
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.8rem;
+  background: #19231D;
+  color: #101713;
+  font: 400 0.92rem/1.4 Inter, sans-serif;
+}
+
+.checklist-add-form input:focus,
+.checklist-add-form select:focus {
+  border-color: #8BCB9D;
+  outline: 2px solid rgba(52, 75, 60, 0.18);
+}
+
+.checklist-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.checklist-group h3 {
+  margin: 0 0 0.55rem;
+  color: #8BCB9D;
+  font: 600 0.92rem/1.3 var(--font-heading, "Plus Jakarta Sans", sans-serif);
+}
+
+.checklist-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border: 1px solid #2D3B31;
+  border-radius: 0.7rem;
+  padding: 0.55rem 0.75rem;
+  background: #24342A;
+}
+
+.checklist-item.is-done {
+  background: #f8faf7;
+}
+
+.checklist-toggle-form {
+  flex: 1;
+  min-width: 0;
+}
+
+.checklist-toggle-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #101713;
+  font: 400 0.9rem/1.4 Inter, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.checklist-box {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #8BCB9D;
+  border-radius: 0.3rem;
+  background: #19231D;
+  color: #19231D;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.checklist-item.is-done .checklist-box {
+  background: #8BCB9D;
+}
+
+.checklist-item.is-done .checklist-item-title {
+  color: #A3AEA5;
+  text-decoration: line-through;
+}
+
+@media (max-width: 720px) {
+  .plan-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .checklist-items {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .plan-join-controls,
+  .plan-status-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .checklist-add-form {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-code-actions,
+  .plan-code-actions form,
+  .plan-code-actions button,
+  .plan-card-actions a {
+    width: 100%;
+  }
+}
+
+
+/* Admin navigation and mountain/route catalog management */
+.admin-header {
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.admin-header-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.admin-role-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #24342A;
+  color: var(--forest);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-nav-link {
+  padding: 8px 13px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.admin-nav-link:hover {
+  background: #24342A;
+  color: var(--charcoal);
+}
+
+.admin-nav-link.is-active {
+  background: #24342A;
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.admin-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.admin-mountain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.admin-mountain-row {
+  padding: 1.2rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  border: 1px solid #2D3B31;
+  border-radius: 1rem;
+  background: #19231D;
+}
+
+.admin-mountain-copy {
+  min-width: 0;
+}
+
+.admin-mountain-title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.admin-mountain-copy h2 {
+  color: var(--charcoal);
+  font: 600 1.15rem/1.3 var(--font-heading, "Plus Jakarta Sans", sans-serif);
+}
+
+.admin-mountain-copy p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.admin-slug-text {
+  font-family: ui-monospace, monospace;
+  font-size: 0.78rem;
+}
+
+.admin-mountain-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.admin-route-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.admin-route-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.15rem;
+  border: 1px solid #2D3B31;
+  border-radius: 0.95rem;
+  background: #f9fbf8;
+}
+
+.admin-route-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.admin-route-head h3 {
+  margin: 0;
+  color: var(--charcoal);
+  font: 600 1.05rem/1.3 var(--font-heading, "Plus Jakarta Sans", sans-serif);
+}
+
+.admin-subform {
+  padding-top: 1.15rem;
+  border-top: 1px solid #2D3B31;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.admin-subform h3 {
+  margin: 0;
+  color: var(--forest);
+  font: 600 1.05rem/1.3 var(--font-heading, "Plus Jakarta Sans", sans-serif);
+}
+
+.admin-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--charcoal);
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.admin-checkbox input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #8BCB9D;
+}
+
+.admin-delete-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 680px) {
+  .admin-mountain-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-mountain-actions,
+  .admin-mountain-actions a {
+    width: 100%;
+  }
+}
+
+/* SUMMIT Dark Outdoor Adventure — approved visual system */
+html { background: #101713; color-scheme: dark; }
+body { background: #101713; color: #F0F3EF; }
+::selection { background: #21B66F; color: #F0F3EF; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #8BCB9D;
+  outline-offset: 3px;
+}
+
+.site-shell,
+.admin-page,
+.catalog-page,
+.member-app { background: #101713; color: #F0F3EF; }
+.site-header,
+.admin-header,
+.catalog-header { border-color: #2D3B31; }
+.brand,
+.auth-brand,
+.member-brand { color: #8BCB9D; }
+.header-note,
+.member-tagline { color: #A3AEA5; }
+.hero h1 em { color: #8BCB9D; }
+.hero-description,
+.access-note,
+.intro-list,
+.item-number,
+.site-footer { color: #A3AEA5; }
+.intro { border-color: #2D3B31; }
+.intro h2,
+.item-arrow,
+.site-footer span:first-child { color: #8BCB9D; }
+.intro-item,
+.intro-list { border-color: #2D3B31; }
+.hero-art { min-height: 450px; border: 1px solid #2D3B31; border-radius: 18px; background: radial-gradient(ellipse at 74% 16%, rgb(230 168 107 / 30%), transparent 17%), linear-gradient(160deg, #24342A, #151E18 70%); }
+.sun { background: #E6A86B; opacity: .9; }
+.art-caption { color: #F0F3EF; }
+
+.auth-page { background: radial-gradient(ellipse at top, #1e3026 0%, #101713 52%); }
+.auth-card,
+.admin-empty,
+.member-request,
+.catalog-controls,
+.catalog-search-box,
+.catalog-sort,
+.catalog-count,
+.province-chip,
+.mountain-card,
+.catalog-empty,
+.mountain-facts,
+.route-item,
+.source-list > li,
+.feature-placeholder,
+.profile-card,
+.profile-details,
+.dashboard-panel,
+.quick-action-grid a,
+.dashboard-mountain-card,
+.dashboard-empty,
+.plan-join-card,
+.plan-detail-hero,
+.plan-panel,
+.plan-card,
+.plans-create-section,
+.admin-mountain-row,
+.admin-route-card {
+  border-color: #2D3B31;
+  background: #19231D;
+  color: #F0F3EF;
+  box-shadow: none;
+}
+.auth-card h1,
+.admin-content h1,
+.admin-empty h2,
+.member-request h2,
+.catalog-heading-row h1,
+.catalog-empty h1,
+.catalog-empty h2,
+.mountain-detail > h1,
+.route-item h3,
+.source-list h3,
+.feature-placeholder h1,
+.profile-content h1,
+.profile-card h2,
+.dashboard-panel h2,
+.quick-actions > h2,
+.dashboard-section-heading h2,
+.dashboard-mountain-info h3,
+.plan-card-title-row h2,
+.plan-detail-hero h1,
+.plan-panel h2,
+.plans-heading h1,
+.plans-section-heading h2,
+.admin-mountain-copy h2,
+.admin-route-head h3 { color: #F0F3EF; }
+.auth-eyebrow,
+.eyebrow { color: #8BCB9D; }
+.auth-intro,
+.admin-intro,
+.admin-empty p,
+.member-request p,
+.member-request time,
+.catalog-description,
+.catalog-results-heading span,
+.mountain-location,
+.mountain-detail-location,
+.mountain-detail-section > p,
+.route-item > p,
+.source-list li p,
+.detail-section-heading > span,
+.profile-card p,
+.profile-details dt,
+.dashboard-panel > p:not(.auth-eyebrow),
+.dashboard-section-heading p,
+.dashboard-mountain-info > p,
+.dashboard-mountain-info > div span,
+.plans-heading p:not(.auth-eyebrow),
+.plans-section-heading p:not(.auth-eyebrow),
+.plan-card-location,
+.plan-card-notes,
+.plan-card-facts span,
+.plan-code span,
+.plan-join-copy p:not(.auth-eyebrow),
+.plan-panel-muted,
+.plan-code-hint,
+.plan-member-item span,
+.plans-form-footer p,
+.plans-inline-notice { color: #A3AEA5; }
+.profile-details dd,
+.plan-member-item strong,
+.plan-card-facts strong,
+.mountain-facts dd,
+.route-facts dd,
+.catalog-results-heading strong,
+.dashboard-mountain-info > div strong { color: #F0F3EF; }
+
+.auth-badge,
+.form-message-info,
+.feature-placeholder-note,
+.next-hike-panel,
+.weather-mark,
+.quick-action-grid a > span:first-child,
+.catalog-search-box button,
+.plan-status-pill,
+.plan-progress-track,
+.checklist-item,
+.admin-role-pill,
+.admin-nav-link:hover,
+.admin-nav-link.is-active,
+.member-nav-link:hover,
+.member-nav-link.is-active { border-color: #2D3B31; background: #24342A; color: #8BCB9D; }
+.auth-badge span { color: #21B66F; }
+.auth-input,
+.plans-field input,
+.plans-field select,
+.plans-field textarea,
+.plan-join-input,
+.checklist-add-form input,
+.checklist-add-form select {
+  border-color: #2D3B31;
+  background: #151E18;
+  color: #F0F3EF;
+  color-scheme: dark;
+}
+.auth-input::placeholder,
+.plans-field input::placeholder,
+.plans-field textarea::placeholder,
+.plan-join-input::placeholder { color: #78847B; }
+.auth-input:focus,
+.plans-field input:focus,
+.plans-field select:focus,
+.plans-field textarea:focus,
+.plan-join-input:focus,
+.checklist-add-form input:focus,
+.checklist-add-form select:focus { border-color: #21B66F; outline: 2px solid rgb(33 182 111 / 20%); }
+.text-button,
+.back-link,
+.source-link,
+.mountain-back-link,
+.detail-section-heading > a,
+.dashboard-section-heading > a,
+.plan-mountain-link { color: #8BCB9D; }
+.password-toggle { color: #A3AEA5; }
+.auth-submit,
+.home-primary,
+.admin-approve,
+.plans-primary-button,
+.dashboard-primary-link { border-color: #21B66F; background: #21B66F; color: #F0F3EF; }
+.auth-submit:hover,
+.home-primary:hover,
+.admin-approve:hover,
+.plans-primary-button:hover,
+.dashboard-primary-link:hover { background: #28C97C; color: #F0F3EF; }
+.auth-submit-secondary,
+.plans-secondary-button { border: 1px solid #2D3B31; background: #19231D; color: #8BCB9D; }
+.auth-submit-secondary:hover,
+.plans-secondary-button:hover { background: #24342A; color: #F0F3EF; }
+.form-message { border-color: #2D3B31; }
+.form-message-error,
+.plans-feedback-error { border-color: #603c3c; background: #341b1b; color: #c87575; }
+.form-message-success,
+.plans-feedback-success { border-color: #2d5b40; background: #24342A; color: #8BCB9D; }
+
+.admin-page { padding-bottom: 48px; }
+.admin-header,
+.catalog-header,
+.member-header { border-color: #2D3B31; background: rgb(16 23 19 / 94%); }
+.admin-signout { border-color: #2D3B31; background: #19231D; color: #8BCB9D; }
+.admin-signout:hover { background: #24342A; }
+.admin-empty > span,
+.profile-avatar,
+.plans-empty-mark,
+.plans-notice-icon { background: #24342A; color: #8BCB9D; }
+.member-request form,
+.member-request form button { min-width: 0; }
+
+.member-main { padding-top: 34px; }
+.member-nav-link,
+.member-bottom-link { color: #A3AEA5; }
+.member-nav-link.is-active,
+.member-bottom-link.is-active { color: #8BCB9D; }
+.member-nav-link:hover { color: #F0F3EF; }
+.member-bottom-nav { border-color: #2D3B31; background: rgb(21 30 24 / 96%); box-shadow: 0 -4px 20px rgb(0 0 0 / 28%); backdrop-filter: blur(14px); }
+.dashboard-panel { box-shadow: 0 4px 20px rgb(0 0 0 / 18%); }
+.next-hike-panel { background: linear-gradient(145deg, #24342A, #19231D); }
+.quick-action-grid a { transition: border-color 150ms ease-out, background-color 150ms ease-out; }
+.quick-action-grid a:hover,
+.mountain-card:hover,
+.dashboard-mountain-card:hover { border-color: #21B66F; background: #1d2a22; }
+.dashboard-mountain-art,
+.mountain-card-art { background: #151E18; }
+.dashboard-mountain-info > div,
+.mountain-card-footer,
+.catalog-results-heading { border-color: #2D3B31; }
+.catalog-count { color: #8BCB9D; }
+.catalog-search-box input { color: #F0F3EF; }
+.catalog-search-box input::placeholder { color: #78847B; }
+.catalog-sort { background-color: #19231D; }
+.province-chip.is-active { border-color: #21B66F; background: #21B66F; color: #F0F3EF; }
+.mountain-card-footer span:last-child { color: #8BCB9D; }
+.mountain-facts,
+.route-item,
+.source-list > li,
+.profile-details { background: #19231D; }
+.mountain-detail-section > h2,
+.detail-section-heading h2,
+.route-item .verified-note,
+.source-list .verified-note { color: #8BCB9D; }
+.detail-empty { border-color: #2D3B31; background: #151E18; color: #A3AEA5; }
+.feature-placeholder-note { color: #8BCB9D; }
+
+.plans-page { color: #F0F3EF; }
+.plans-heading p:not(.auth-eyebrow),
+.plans-section-heading p:not(.auth-eyebrow) { color: #A3AEA5; }
+.plans-setup-notice { border-color: #59432b; background: #2d2216; color: #f3c796; }
+.plans-setup-notice p { color: #d0bda5; }
+.plans-notice-icon { background: #49351f; color: #E6A86B; }
+.plans-inline-notice { border-color: #2D3B31; background: #151E18; color: #A3AEA5; }
+.plans-empty-state { border-color: #2D3B31; background: #151E18; }
+.plans-empty-state > p:not(.auth-eyebrow) { color: #A3AEA5; }
+.plan-card { box-shadow: 0 4px 20px rgb(0 0 0 / 22%); }
+.plan-card-art { background: radial-gradient(ellipse at 78% 14%, rgb(230 168 107 / 24%), transparent 20%), linear-gradient(155deg, #24342A, #151E18 78%); }
+.plan-card-art::before { background: #1e4933; }
+.plan-card-art::after { background: #153724; }
+.plan-card-art i,
+.plan-card-art b { border-bottom-color: #8BCB9D; }
+.plan-status-pill { background: #24342A; color: #8BCB9D; }
+.plan-card-facts,
+.plans-form-footer { border-color: #2D3B31; }
+.plan-code,
+.plan-code-box { border: 1px solid #2D3B31; background: #151E18; }
+.plan-code strong,
+.plan-code-box-header strong { color: #8BCB9D; }
+.plan-code-box-header span:first-child,
+.plan-code-state,
+.plan-code-hint { color: #A3AEA5; }
+.plan-progress-header { color: #A3AEA5; }
+.plan-progress-header strong { color: #8BCB9D; }
+.plan-progress-fill { background: #21B66F; color: #F0F3EF; }
+.plan-progress-track { background: #24342A; }
+.plan-badge-active { background: #24342A; color: #8BCB9D; }
+.plan-badge-muted { background: #24342A; color: #A3AEA5; }
+.plan-danger-button { border-color: #603c3c; color: #c87575; }
+.plan-danger-button:hover { background: #341b1b; }
+.plan-member-item { border-color: #2D3B31; }
+.checklist-item { border-color: #2D3B31; background: #151E18; }
+.checklist-item.is-done { background: #19231D; }
+.checklist-toggle-btn { color: #F0F3EF; }
+.checklist-box { border-color: #8BCB9D; background: #101713; }
+.checklist-item.is-done .checklist-box { border-color: #21B66F; background: #21B66F; color: #F0F3EF; }
+.checklist-item.is-done .checklist-item-title { color: #78847B; }
+
+.admin-content { width: min(100%, 1120px); }
+.admin-shell { min-height: 100svh; display: grid; grid-template-columns: 248px minmax(0, 1fr); background: #101713; }
+.admin-sidebar { position: sticky; top: 0; display: flex; height: 100svh; flex-direction: column; gap: 1rem; border-right: 1px solid #2D3B31; padding: 1.5rem 1rem; background: #151E18; }
+.admin-brand { display: flex; align-items: center; gap: 0.75rem; padding: 0.25rem 0.35rem 1.35rem; color: #8BCB9D; font: 700 0.9rem/1 var(--font-heading); letter-spacing: 0.13em; }
+.admin-brand .member-brand-mark { width: 2.25rem; height: 2.25rem; background: #21B66F; color: #F0F3EF; }
+.admin-sidebar-label { margin: 0.15rem 0 0; padding: 0 0.65rem; color: #78847B; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.admin-sidebar .admin-nav { display: flex; align-items: stretch; flex-direction: column; gap: 0.35rem; }
+.admin-sidebar .admin-nav-link { min-height: 2.75rem; display: flex; align-items: center; border: 1px solid transparent; border-radius: 0.7rem; padding: 0.65rem 0.8rem; font-size: 0.82rem; }
+.admin-sidebar .admin-nav-link.is-active { border-color: #2D3B31; background: #24342A; color: #8BCB9D; }
+.admin-sidebar-foot { display: flex; flex-direction: column; gap: 0.55rem; margin-top: auto; border-top: 1px solid #2D3B31; padding: 1rem 0.4rem 0; color: #78847B; font-size: 0.72rem; }
+.admin-role-pill { width: fit-content; background: #24342A; color: #8BCB9D; }
+.admin-workspace { min-width: 0; }
+.admin-workspace > .admin-header { min-height: 4.5rem; padding: 0 2rem; }
+.admin-header-context { display: flex; flex-direction: column; gap: 0.15rem; }
+.admin-header-kicker { color: #78847B; font-size: 0.68rem; letter-spacing: 0.07em; text-transform: uppercase; }
+.admin-header-context strong { color: #F0F3EF; font: 600 0.93rem var(--font-heading); }
+.admin-shell .admin-content { width: min(100%, 1120px); margin: 2rem auto; padding: 0 2rem 2rem; }
+.member-nav-icon svg { width: 22px; height: 22px; display: block; }
+.member-bottom-link.is-active .member-nav-icon svg { stroke-width: 2; }
+.member-desktop-nav .member-nav-link.is-active { background: #24342A; }
+.member-brand-mark { background: #21B66F; color: #F0F3EF; }
+.admin-nav-link { color: #A3AEA5; }
+.admin-nav-link:hover,
+.admin-nav-link.is-active { background: #24342A; color: #8BCB9D; }
+.admin-mountain-row,
+.admin-route-card { box-shadow: none; }
+.admin-route-head h3,
+.admin-subform h3 { color: #8BCB9D; }
+.admin-subform { border-color: #2D3B31; }
+.admin-checkbox { color: #A3AEA5; }
+.admin-checkbox input { accent-color: #21B66F; }
+.plan-text-danger { color: #c87575; }
+
+@media (max-width: 760px) {
+  .site-shell { padding-right: 20px; padding-left: 20px; }
+  .hero-art { min-height: min(76vw, 390px); border-radius: 16px; }
+  .member-header { min-height: 60px; padding: 0 18px; }
+  .member-main { padding: 24px 18px calc(98px + env(safe-area-inset-bottom)); }
+  .member-bottom-nav { padding-right: 9px; padding-left: 9px; }
+  .member-bottom-link { min-height: 52px; font-size: 10px; }
+  .dashboard-feature-grid { gap: 14px; }
+  .dashboard-panel { border-radius: 16px; }
+  .quick-action-grid { gap: 9px; }
+  .quick-action-grid a { border-radius: 14px; }
+  .mountain-grid { gap: 12px; }
+  .mountain-card { border-radius: 14px; }
+  .mountain-card-art { height: 122px; }
+  .plans-page { padding: 1rem 0 1rem; }
+  .plans-create-section { padding: 1rem; }
+  .plan-card-content { padding: 1rem; }
+  .admin-page { padding-right: 18px; padding-left: 18px; }
+  .admin-shell { display: flex; flex-direction: column; }
+  .admin-sidebar { position: sticky; z-index: 25; height: auto; gap: 0.45rem; border-right: 0; border-bottom: 1px solid #2D3B31; padding: 0.7rem 1rem; }
+  .admin-brand { padding: 0.1rem 0.25rem 0.5rem; }
+  .admin-sidebar-label,
+  .admin-sidebar-foot { display: none; }
+  .admin-sidebar .admin-nav { flex-direction: row; gap: 0.25rem; overflow-x: auto; scrollbar-width: none; }
+  .admin-sidebar .admin-nav::-webkit-scrollbar { display: none; }
+  .admin-sidebar .admin-nav-link { min-height: 2.45rem; flex: 0 0 auto; padding: 0.55rem 0.75rem; white-space: nowrap; }
+  .admin-workspace > .admin-header { min-height: 3.9rem; padding: 0 1rem; }
+  .admin-shell .admin-content { margin: 1.4rem auto; padding: 0 1rem 2rem; }
+  .admin-signout { padding: 0.6rem 0.85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
+
+/* SUMMIT Near-Black Outdoor Premium — latest owner-approved visual direction */
+:root {
+  --background: #101713;
+  --background-secondary: #151E18;
+  --surface: #19231D;
+  --surface-elevated: #24342A;
+  --primary: #21B66F;
+  --primary-hover: #28C97C;
+  --primary-soft: #8BCB9D;
+  --text-primary: #F0F3EF;
+  --text-secondary: #A3AEA5;
+  --text-muted: #78847B;
+  --border: #2D3B31;
+  --warning: #E6A86B;
+  --error: #E57373;
+  --on-primary: #071A10;
+
+  --forest: var(--primary);
+  --sage: var(--primary-soft);
+  --cream: var(--background);
+  --white: var(--surface);
+  --orange: var(--warning);
+  --charcoal: var(--text-primary);
+  --muted: var(--text-secondary);
+  --surface-secondary: var(--background-secondary);
+  --surface-card: var(--surface);
+  --surface-raised: var(--surface-elevated);
+  color-scheme: dark;
+}
+
+body,
+.member-app,
+.catalog-page,
+.admin-page,
+.admin-shell,
+.plans-page { background: var(--background); color: var(--text-primary); }
+
+.member-header,
+.member-bottom-nav,
+.admin-sidebar { background: rgb(17 22 19 / 96%); border-color: var(--border); }
+.member-brand,
+.admin-brand,
+.member-nav-link.is-active,
+.member-bottom-link.is-active,
+.admin-route-head h3,
+.admin-subform h3 { color: var(--primary-soft); }
+.member-brand-mark,
+.admin-brand .member-brand-mark { background: var(--primary); color: var(--text-primary); }
+.member-nav-link { color: var(--text-secondary); }
+.member-nav-link:hover,
+.member-nav-link.is-active,
+.member-desktop-nav .member-nav-link.is-active,
+.admin-sidebar .admin-nav-link.is-active,
+.admin-nav-link:hover,
+.admin-nav-link.is-active { background: var(--surface-elevated); color: var(--primary-soft); }
+.admin-sidebar { background: var(--background-secondary); border-color: var(--border); }
+.admin-sidebar .admin-nav-link.is-active { border-color: var(--border); }
+.admin-header-context strong,
+.member-greeting h1,
+.dashboard-panel h2,
+.quick-actions > h2,
+.dashboard-section-heading h2,
+.dashboard-mountain-info h3,
+.catalog-heading-row h1,
+.catalog-results-heading strong,
+.mountain-card h2,
+.mountain-detail > h1,
+.mountain-detail-section > h2,
+.detail-section-heading h2,
+.route-item h3,
+.source-list h3,
+.profile-content h1,
+.feature-placeholder h1,
+.admin-content h1,
+.admin-empty h2,
+.member-request h2 { color: var(--text-primary); }
+
+.auth-eyebrow,
+.dashboard-section-heading > a,
+.mountain-back-link,
+.mountain-card-footer span:last-child,
+.source-link,
+.verified-note,
+.route-item .verified-note { color: var(--primary-soft); }
+.hero h1 em { color: var(--primary-soft); }
+.hero-art { background: radial-gradient(ellipse at 72% 20%, rgb(214 164 95 / 12%), transparent 18%), linear-gradient(145deg, #24342A, #151E18); }
+.sun { background: var(--warning); }
+.intro-list,
+.intro-item { border-color: var(--border); }
+.item-arrow { color: var(--primary-soft); }
+.home-primary,
+.auth-submit,
+.admin-approve,
+.dashboard-primary-link,
+.province-chip.is-active { background: var(--primary); color: var(--text-primary); }
+.home-primary:hover,
+.auth-submit:hover,
+.admin-approve:hover,
+.dashboard-primary-link:hover { background: var(--primary-hover); }
+.home-primary,
+.auth-submit,
+.admin-approve,
+.dashboard-primary-link,
+.province-chip.is-active { color: var(--on-primary); }
+
+.auth-card,
+.admin-empty,
+.member-request,
+.dashboard-panel,
+.quick-action-grid a,
+.dashboard-mountain-card,
+.catalog-controls,
+.catalog-search-box,
+.catalog-sort,
+.province-chip,
+.catalog-count,
+.catalog-empty,
+.mountain-facts,
+.route-item,
+.source-list > li,
+.profile-card,
+.profile-details,
+.feature-placeholder,
+.dashboard-empty { background: var(--surface); border-color: var(--border); color: var(--text-primary); }
+.next-hike-panel { background: var(--surface-elevated); }
+.auth-input,
+.catalog-search-box input,
+.catalog-sort,
+.catalog-select,
+.field-label,
+.profile-details dd,
+.mountain-facts dd,
+.route-facts dd { background-color: var(--background-secondary); color: var(--text-primary); }
+.auth-input:focus { border-color: var(--primary-soft); box-shadow: 0 0 0 3px rgb(71 123 91 / 20%); }
+.auth-badge,
+.weather-mark,
+.quick-action-grid a > span:first-child,
+.profile-avatar,
+.feature-placeholder-note,
+.form-message-info { background: var(--surface-elevated); color: var(--primary-soft); }
+.form-message-error { border-color: #603c3c; background: #2a1b1b; color: #e7b1b1; }
+.form-message-success { background: #24342A; color: var(--primary-soft); }
+.form-message { border-color: var(--border); }
+.catalog-search-box button { background: var(--surface-elevated); color: var(--text-secondary); }
+.province-chip { color: var(--text-secondary); }
+.province-chip.is-active { border-color: var(--primary); }
+
+.member-main { width: min(100%, 1320px); padding-top: clamp(28px, 4vw, 54px); }
+.member-greeting { margin-bottom: clamp(26px, 4vw, 44px); }
+.member-greeting .auth-eyebrow { letter-spacing: .14em; }
+.member-greeting h1 { font-size: clamp(34px, 5vw, 60px); letter-spacing: -.055em; }
+.member-greeting > p:last-child { color: var(--text-secondary); font-size: 15px; }
+.dashboard-feature-grid { gap: 20px; }
+.dashboard-panel { min-height: 260px; padding: clamp(22px, 3vw, 34px); border-radius: 20px; box-shadow: 0 14px 36px rgb(0 0 0 / 18%); }
+.next-hike-panel { position: relative; overflow: hidden; justify-content: flex-end; background: radial-gradient(ellipse at 84% 0%, rgb(131 169 140 / 10%), transparent 48%), var(--surface); }
+.next-hike-panel::after { position: absolute; top: 0; right: 0; width: 38%; height: 100%; background: linear-gradient(140deg, transparent 10%, rgb(32 41 35 / 55%)); content: ""; pointer-events: none; }
+.dashboard-panel > * { position: relative; z-index: 1; }
+.dashboard-panel h2 { max-width: 680px; font-size: clamp(24px, 3vw, 34px); }
+.dashboard-panel > p:not(.auth-eyebrow) { color: var(--text-secondary); font-size: 14px; }
+.weather-panel { background: var(--surface); }
+.weather-source-note { color: var(--text-muted); }
+.quick-actions { margin-top: clamp(34px, 5vw, 54px); }
+.quick-actions > h2,
+.dashboard-section-heading h2 { font-size: 22px; }
+.quick-action-grid { gap: 10px; }
+.quick-action-grid a { min-height: 84px; flex-direction: row; justify-content: flex-start; gap: 13px; padding: 14px 17px; border-radius: 13px; color: var(--text-secondary); text-align: left; }
+.quick-action-grid a > span:first-child { width: 36px; height: 36px; flex: 0 0 36px; background: var(--surface-elevated); color: var(--primary-soft); }
+.quick-action-grid a:hover,
+.dashboard-mountain-card:hover,
+.mountain-card:hover { transform: translateY(-2px); border-color: #52675a; background-color: var(--surface-elevated); }
+.dashboard-section { margin-top: clamp(38px, 5vw, 58px); }
+.dashboard-mountain-grid { gap: 18px; }
+.dashboard-mountain-card,
+.mountain-card { border-radius: 17px; box-shadow: 0 10px 26px rgb(0 0 0 / 20%); }
+.dashboard-mountain-art,
+.mountain-card-art { position: relative; height: 210px; overflow: hidden; background: radial-gradient(ellipse at 70% 10%, rgb(214 164 95 / 13%), transparent 26%), linear-gradient(150deg, #24342A 0%, #151E18 100%); }
+.dashboard-mountain-art::after,
+.mountain-card-art::after,
+.mountain-detail-cover::after { position: absolute; inset: 30% 0 0; background: linear-gradient(180deg, transparent, rgb(11 13 12 / 78%)); content: ""; pointer-events: none; }
+.dashboard-mountain-art svg,
+.dashboard-mountain-art img,
+.mountain-card-art svg,
+.mountain-card-art img,
+.mountain-detail-cover svg,
+.mountain-detail-cover img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.mountain-photo-label { position: absolute; z-index: 2; bottom: 13px; left: 15px; color: #d2dbd3; font-size: 10px; letter-spacing: .11em; text-transform: uppercase; }
+.mountain-card-image-link,
+.dashboard-mountain-image-link { position: absolute; inset: 0; display: block; color: inherit; }
+.mountain-photo-credit { position: absolute; z-index: 3; right: 10px; bottom: 9px; max-width: calc(100% - 24px); overflow: hidden; padding: 5px 8px; border: 1px solid rgb(232 236 232 / 20%); border-radius: 999px; background: rgb(11 13 12 / 78%); color: #F0F3EF; font-size: 9px; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; backdrop-filter: blur(8px); }
+.mountain-photo-credit:hover { background: #24342A; color: #fff; }
+.mountain-photo-credit:focus-visible { outline: 2px solid var(--primary-soft); outline-offset: 2px; }
+.mountain-detail-cover > .mountain-photo-credit { top: 14px; right: 14px; bottom: auto; }
+.dashboard-mountain-info { padding: 17px 18px; }
+.dashboard-mountain-info > p { color: var(--text-secondary); }
+.dashboard-mountain-info > div { border-color: var(--border); }
+.dashboard-mountain-info > div span,
+.mountain-card-footer span:first-child { color: var(--text-muted); }
+.dashboard-mountain-info > div strong { color: var(--text-secondary); }
+.journal-empty > span { color: var(--primary-soft); }
+
+.catalog-content { max-width: 1280px; }
+.catalog-content > .auth-eyebrow { margin-bottom: 10px; }
+.catalog-heading-row h1 { font-size: clamp(36px, 5vw, 54px); }
+.catalog-description { color: var(--text-secondary); }
+.catalog-search-row { margin-top: 28px; }
+.catalog-search-box { border-radius: 12px; }
+.catalog-search-box input::placeholder { color: var(--text-muted); }
+.catalog-results-heading { margin-top: 26px; border-color: var(--border); }
+.mountain-grid { gap: 18px; }
+.mountain-card-art { height: 230px; }
+.mountain-card-content { padding: 18px; }
+.mountain-location { color: var(--text-muted); letter-spacing: .08em; text-transform: uppercase; }
+.mountain-card-footer { border-color: var(--border); }
+.mountain-back-link { margin-bottom: 15px; }
+.mountain-detail { max-width: 1120px; margin-top: 22px; }
+.mountain-detail-cover { position: relative; height: clamp(260px, 43vw, 470px); overflow: hidden; margin-bottom: 30px; border: 1px solid var(--border); border-radius: 20px; background: radial-gradient(ellipse at 65% 14%, rgb(214 164 95 / 12%), transparent 24%), linear-gradient(150deg, #24342A, #151E18 70%); }
+.mountain-detail-cover > svg,
+.mountain-detail-cover > img { width: 100%; height: 100%; object-fit: cover; }
+.mountain-detail > h1 { font-size: clamp(42px, 6vw, 68px); }
+.mountain-detail-location { color: var(--text-secondary); }
+.mountain-facts { max-width: 650px; grid-template-columns: repeat(2, minmax(0, 1fr)); background: transparent; padding: 18px 0; border-width: 1px 0; border-radius: 0; }
+.mountain-facts dd,
+.route-facts dd { background: transparent; }
+.mountain-detail-section > h2,
+.detail-section-heading h2 { color: var(--text-primary); }
+.mountain-detail-section > p,
+.route-item > p,
+.source-list li p { color: var(--text-secondary); }
+.route-item,
+.source-list > li { background: var(--surface); }
+.detail-empty { border-color: var(--border); color: var(--text-secondary); }
+.source-link { white-space: normal; }
+
+.admin-shell { background: var(--background); }
+.admin-workspace > .admin-header { border-color: var(--border); }
+.admin-shell .admin-content { color: var(--text-primary); }
+.admin-intro,
+.admin-empty p,
+.member-request p,
+.member-request time { color: var(--text-secondary); }
+.admin-signout { border-color: var(--border); background: var(--surface); color: var(--text-secondary); }
+.admin-checkbox { color: var(--text-secondary); }
+.admin-checkbox input { accent-color: var(--primary); }
+.plan-card-art { background: radial-gradient(ellipse at 78% 12%, rgb(214 164 95 / 14%), transparent 23%), linear-gradient(155deg, var(--surface-elevated), var(--background-secondary) 78%); }
+.plan-card-art::before { background: #26342c; }
+.plan-card-art::after { background: #19231D; }
+.plan-status-pill,
+.plan-badge-active { background: #25362b; color: var(--primary-soft); }
+.plan-progress-fill { background: var(--primary); color: var(--text-primary); }
+.plan-progress-track { background: var(--surface-elevated); }
+.checklist-item.is-done .checklist-box { border-color: var(--primary); background: var(--primary); color: var(--text-primary); }
+.checklist-item.is-done .checklist-item-title { color: var(--text-muted); }
+
+/* Owner-approved visual refinement: editorial outdoor catalog and clear image fallbacks. */
+.member-app { min-height: 100svh; }
+.member-header { height: 72px; padding-inline: clamp(18px, 4vw, 52px); }
+.member-main { width: min(100%, 1240px); padding-inline: clamp(18px, 3.5vw, 42px); padding-bottom: 64px; }
+.member-greeting { max-width: 780px; }
+.member-greeting h1 { max-width: 720px; font-size: clamp(36px, 5vw, 58px); line-height: 1.08; }
+.dashboard-feature-grid { grid-template-columns: minmax(0, 1.3fr) minmax(270px, .9fr); align-items: stretch; gap: 16px; }
+.dashboard-panel { border-radius: 18px; box-shadow: none; }
+.next-hike-panel { min-height: 286px; justify-content: flex-end; background: radial-gradient(ellipse at 85% 14%, rgb(214 164 95 / 10%), transparent 24%), linear-gradient(145deg, #24342A, #151a17 72%); }
+.next-hike-panel::after { width: 46%; background: linear-gradient(135deg, transparent, rgb(11 13 12 / 48%)); }
+.weather-panel { min-height: 286px; }
+.weather-source-note { margin-top: auto; padding-top: 26px; }
+.quick-actions { margin-top: 36px; }
+.quick-actions > h2, .dashboard-section-heading h2 { font-size: 21px; letter-spacing: -.035em; }
+.quick-action-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.quick-action-grid a { min-height: 76px; border-radius: 14px; }
+.dashboard-section { margin-top: 44px; }
+.dashboard-mountain-grid { gap: 14px; }
+.dashboard-mountain-card, .mountain-card { border-radius: 16px; box-shadow: none; transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease; }
+.dashboard-mountain-art, .mountain-card-art { height: 220px; background-color: var(--surface-elevated); }
+.dashboard-mountain-info { padding: 15px 16px 17px; }
+.dashboard-mountain-info h3, .mountain-card h2 { font-size: 18px; }
+.dashboard-mountain-info > p { margin-bottom: 12px; }
+.dashboard-mountain-info > div strong { color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.mountain-card-art { height: auto; aspect-ratio: 1.35; }
+.mountain-card-content { padding: 17px 18px 18px; }
+.mountain-location { min-height: 30px; margin-bottom: 7px; }
+.mountain-card-footer { margin-top: 15px; padding-top: 13px; }
+.mountain-card-footer span:first-child { color: var(--text-secondary); }
+.catalog-heading-row { align-items: center; }
+.catalog-search-row { max-width: 860px; }
+.province-chips { gap: 8px; }
+.province-chip { min-height: 36px; padding-inline: 14px; }
+.mountain-detail { max-width: 1120px; }
+.mountain-detail-cover { margin-bottom: 25px; }
+.mountain-detail-cover-copy { position: absolute; z-index: 2; inset: auto 0 0; padding: 30px clamp(18px, 4vw, 38px) 27px; background: linear-gradient(180deg, transparent, rgb(11 13 12 / 84%)); }
+.mountain-detail-cover-copy .mountain-photo-label { position: static; display: block; margin-bottom: 9px; letter-spacing: .09em; }
+.mountain-detail-cover-copy h1 { max-width: 760px; color: var(--text-primary); font-size: clamp(34px, 6vw, 64px); letter-spacing: -.05em; line-height: 1.05; }
+.mountain-detail-cover-copy p { margin: 8px 0 0; color: #d5ddd6; font-size: 14px; }
+.mountain-detail > .auth-eyebrow { margin-top: 27px; }
+.mountain-facts { max-width: 740px; }
+.mountain-detail-section { margin-top: 34px; }
+.route-list, .source-list { gap: 12px; }
+.route-item, .source-list > li { border-radius: 15px; }
+.detail-empty { background: var(--background-secondary); }
+
+@media (max-width: 760px) {
+  .member-header { height: 62px; padding-inline: 16px; }
+  .member-main { padding-inline: 18px; padding-bottom: 94px; }
+  .member-greeting h1 { font-size: clamp(34px, 9vw, 48px); }
+  .dashboard-feature-grid { grid-template-columns: 1fr; gap: 12px; }
+  .dashboard-panel { min-height: 220px; padding: 22px; }
+  .next-hike-panel { min-height: 240px; }
+  .weather-panel { min-height: 200px; }
+  .quick-actions { margin-top: 30px; }
+  .quick-action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .quick-action-grid a { min-height: 68px; padding: 10px 12px; font-size: 11px; }
+  .dashboard-section { margin-top: 36px; }
+  .dashboard-mountain-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-mountain-art { height: auto; aspect-ratio: 1.1; }
+  .dashboard-mountain-info { padding: 13px; }
+  .dashboard-mountain-info h3, .mountain-card h2 { font-size: 15px; }
+  .dashboard-mountain-info > div { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .catalog-heading-row { align-items: flex-start; }
+  .catalog-search-row { align-items: stretch; flex-direction: column; }
+  .catalog-sort { min-height: 42px; align-self: flex-start; }
+  .mountain-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+  .mountain-card-content { padding: 13px; }
+  .mountain-location { min-height: unset; font-size: 9px; }
+  .mountain-card-footer { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .mountain-detail-cover { height: 330px; margin-bottom: 20px; }
+  .mountain-detail-cover-copy { padding: 28px 20px 22px; }
+  .mountain-facts { grid-template-columns: 1fr 1fr; }
+  .member-bottom-nav { padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 420px) {
+  .member-main { padding-inline: 14px; }
+  .dashboard-mountain-grid, .mountain-grid { grid-template-columns: 1fr; }
+  .dashboard-mountain-art { aspect-ratio: 1.6; }
+  .mountain-card-art { aspect-ratio: 1.55; }
+  .mountain-detail-cover { height: 290px; }
+  .catalog-heading-row { flex-direction: column; }
+}
+
+.journal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.journal-card { overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.journal-card > a { display: block; height: 100%; }
+.journal-card-photo, .journal-card-art { height: 180px; overflow: hidden; background: linear-gradient(145deg, var(--surface-elevated), var(--background-secondary)); }
+.journal-card-photo img, .journal-detail-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.journal-card-art { display: grid; place-items: center; color: var(--primary-soft); font-size: 42px; }
+.journal-card-copy { padding: 18px; }
+.journal-card-copy h2 { font-size: 21px; }
+.journal-card-copy > p:not(.auth-eyebrow), .journal-body { color: var(--text-secondary); line-height: 1.7; overflow-wrap: anywhere; }
+.journal-card-copy > span { color: var(--primary-soft); font-size: 13px; font-weight: 600; }
+.journal-detail-photo { height: clamp(200px, 38vw, 420px); margin: 24px 0; overflow: hidden; border-radius: 18px; }
+.journal-body { margin-top: 24px; white-space: pre-wrap; }
+.plan-card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 900px) { .journal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .journal-grid { grid-template-columns: 1fr; } }
+
+/* Shared finish for planner, profile, feature placeholders, and admin workspaces. */
+.plans-page { width: min(100%, 1200px); margin-inline: auto; }
+.plans-heading { align-items: center; margin-bottom: clamp(24px, 4vw, 40px); }
+.plans-heading h1, .profile-content h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.1; }
+.plans-heading p:not(.auth-eyebrow) { color: var(--text-secondary); }
+.plans-setup-notice, .plans-feedback, .plans-inline-notice { border-radius: 14px; }
+.plans-setup-notice { border-color: rgb(214 164 95 / 32%); background: #211d17; }
+.plans-setup-notice h2 { color: var(--text-primary); }
+.plans-setup-notice p { color: var(--text-secondary); }
+.plans-feedback-success { border-color: rgb(131 169 140 / 30%); background: #19231d; color: var(--primary-soft); }
+.plans-feedback-error { border-color: rgb(200 117 117 / 35%); background: #281b1b; color: #e1a0a0; }
+.plans-empty-state { border: 1px solid var(--border); border-radius: 18px; background: linear-gradient(145deg, var(--surface), var(--background-secondary)); }
+.plans-empty-state h2 { color: var(--text-primary); }
+.plans-empty-mark { background: var(--surface-elevated); color: var(--primary-soft); }
+.plan-card { border-color: var(--border); border-radius: 17px; background: var(--surface); box-shadow: none; }
+.plan-card-art { background: radial-gradient(ellipse at 78% 15%, rgb(214 164 95 / 12%), transparent 24%), linear-gradient(145deg, #24342A, #151a17); }
+.plan-card-art::before { background: #24342A; }
+.plan-card-art::after { background: #151a17; }
+.plan-card-art i, .plan-card-art b { border-bottom-color: #69756c; }
+.plan-card-facts { border-color: var(--border); }
+.plan-card-facts span, .plan-code span { color: var(--text-muted); }
+.plan-card-notes { color: var(--text-secondary); }
+.plans-create-section { border-color: var(--border); border-radius: 17px; background: var(--surface); box-shadow: none; }
+.plans-section-heading h2 { color: var(--text-primary); }
+.plans-section-heading p:not(.auth-eyebrow) { color: var(--text-secondary); }
+.plans-field { color: var(--text-secondary); }
+.plans-field em, .plans-field small { color: var(--text-muted); }
+.plans-form-footer { border-color: var(--border); }
+.plans-source-note { border: 1px solid var(--border); background: var(--background-secondary); color: var(--text-secondary); }
+.plans-source-note strong { color: var(--text-primary); }
+.feature-placeholder { position: relative; min-height: 310px; overflow: hidden; padding: clamp(24px, 5vw, 44px); background: radial-gradient(ellipse at 92% 4%, rgb(214 164 95 / 8%), transparent 30%), linear-gradient(145deg, var(--surface), var(--background-secondary)); }
+.feature-placeholder h1 { position: relative; z-index: 1; font-size: clamp(34px, 5vw, 52px); }
+.feature-placeholder > p:not(.auth-eyebrow) { position: relative; z-index: 1; max-width: 580px; font-size: 15px; }
+.feature-placeholder-note { position: relative; z-index: 1; display: inline-flex; border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text-secondary); }
+.profile-content { max-width: 760px; }
+.profile-card { min-height: 104px; border-radius: 16px; background: linear-gradient(120deg, var(--surface), var(--background-secondary)); }
+.profile-avatar { width: 58px; height: 58px; background: var(--surface-elevated); color: var(--primary-soft); }
+.profile-card h2 { color: var(--text-primary); font-size: 18px; }
+.profile-card p { color: var(--text-secondary); }
+.profile-details { padding: 4px 20px; border-radius: 15px; background: var(--surface); }
+.profile-details > div { padding: 15px 0; border-color: var(--border); }
+.profile-details dt { color: var(--text-muted); font-size: 11px; }
+.profile-details dd { margin-top: 6px; padding: 0; background: transparent; color: var(--text-primary); font-size: 14px; }
+.profile-content form { margin-top: 20px; }
+.admin-shell { grid-template-columns: 238px minmax(0, 1fr); }
+.admin-sidebar { border-color: var(--border); background: var(--background-secondary); }
+.admin-workspace > .admin-header { min-height: 68px; border-bottom: 1px solid var(--border); background: rgb(17 22 19 / 96%); }
+.admin-shell .admin-content { width: min(100%, 1220px); padding-inline: clamp(18px, 3vw, 36px); }
+.admin-content h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.12; }
+.admin-intro { max-width: 700px; color: var(--text-secondary); }
+.member-requests { gap: 10px; }
+.member-request { border-radius: 15px; background: var(--surface); }
+.admin-empty { border-radius: 16px; background: linear-gradient(145deg, var(--surface), var(--background-secondary)); }
+.admin-mountain-row, .admin-route-card { border-color: var(--border); border-radius: 15px; background: var(--surface); }
+.admin-mountain-copy h2, .admin-route-head h3, .admin-subform h3 { color: var(--text-primary); }
+.admin-mountain-copy p, .admin-route-head p { color: var(--text-secondary); }
+.admin-subform { border-color: var(--border); }
+.admin-checkbox { color: var(--text-secondary); }
+
+@media (max-width: 760px) {
+  .plans-heading { align-items: flex-start; flex-direction: column; }
+  .plans-form { grid-template-columns: 1fr; }
+  .plans-form-footer { align-items: stretch; flex-direction: column; }
+  .plan-card-facts { grid-template-columns: 1fr 1fr; }
+  .plan-card-title-row { flex-direction: column; }
+  .feature-placeholder { min-height: 270px; }
+  .profile-card { padding: 17px; }
+  .admin-shell { grid-template-columns: 1fr; }
+  .admin-sidebar { position: static; height: auto; gap: 10px; border-right: 0; border-bottom: 1px solid var(--border); padding: 12px 16px; }
+  .admin-brand { padding: 0 4px; }
+  .admin-sidebar-label, .admin-sidebar-foot { display: none; }
+  .admin-sidebar .admin-nav { flex-direction: row; overflow-x: auto; }
+  .admin-sidebar .admin-nav-link { min-height: 40px; flex: 0 0 auto; padding: 8px 12px; }
+  .admin-workspace > .admin-header { min-height: 58px; padding-inline: 16px; }
+  .admin-shell .admin-content { margin-top: 22px; padding-inline: 16px; }
+  .member-request { align-items: flex-start; flex-direction: column; }
+}
+
+/* Stitch visual pass: scenic entry points, clear image hierarchy, and responsive spacing. */
+.member-header {
+  background: rgb(16 23 19 / 94%);
+  backdrop-filter: blur(14px);
+}
+.member-main { width: min(100%, 1200px); }
+.member-bottom-nav {
+  background: rgb(21 30 24 / 96%);
+  box-shadow: 0 -8px 24px rgb(0 0 0 / 24%);
+  backdrop-filter: blur(16px);
+}
+.next-hike-panel {
+  background: linear-gradient(140deg, var(--surface-elevated), var(--surface) 72%);
+}
+.next-hike-panel::after {
+  width: 100%;
+  background: linear-gradient(90deg, rgb(16 23 19 / 82%), rgb(16 23 19 / 56%) 58%, rgb(16 23 19 / 35%));
+}
+.dashboard-hero-image {
+  position: absolute !important;
+  z-index: 0 !important;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.dashboard-hero-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 48%;
+}
+.next-hike-panel .auth-eyebrow,
+.next-hike-panel h2,
+.next-hike-panel > p:not(.auth-eyebrow) { color: var(--text-primary); }
+.next-hike-panel > p:not(.auth-eyebrow) { color: var(--text-secondary); }
+.dashboard-hero-image ~ .mountain-photo-credit { top: auto; right: 12px; bottom: 12px; }
+.dashboard-feature-grid,
+.dashboard-mountain-grid,
+.mountain-grid { min-width: 0; }
+.dashboard-panel,
+.mountain-card,
+.dashboard-mountain-card,
+.route-item,
+.source-list > li,
+.plans-create-section,
+.plan-card,
+.profile-card,
+.profile-details,
+.feature-placeholder,
+.admin-empty,
+.member-request { box-shadow: none; }
+.mountain-card.is-featured { grid-column: 1 / -1; }
+.mountain-card.is-featured .mountain-card-link { position: relative; min-height: 320px; }
+.mountain-card.is-featured .mountain-card-art { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+.mountain-card.is-featured .mountain-photo-label { display: none; }
+.mountain-card.is-featured .mountain-card-content {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  padding: 30px clamp(18px, 4vw, 34px) 26px;
+  background: linear-gradient(180deg, transparent, rgb(16 23 19 / 92%));
+}
+.mountain-card.is-featured .mountain-location { color: var(--text-secondary); }
+.mountain-card.is-featured h2 { color: var(--text-primary); font-size: clamp(23px, 3vw, 34px); }
+.mountain-card.is-featured .mountain-card-footer { max-width: 260px; border-color: rgb(240 243 239 / 24%); color: var(--text-primary); }
+.mountain-card.is-featured .mountain-card-footer span:first-child { color: var(--text-secondary); }
+.mountain-card.is-featured .mountain-photo-credit { top: 12px; right: 12px; bottom: auto; }
+.catalog-search-box:focus-within,
+.catalog-sort:focus-visible,
+.province-chip:focus-visible,
+.member-bottom-link:focus-visible,
+.member-nav-link:focus-visible,
+.quick-action-grid a:focus-visible,
+.dashboard-primary-link:focus-visible,
+.plans-primary-button:focus-visible,
+.plans-secondary-button:focus-visible {
+  outline: 2px solid var(--primary-soft);
+  outline-offset: 3px;
+}
+.auth-submit-secondary { color: var(--text-primary); }
+.form-message-error { color: #F4BABA; }
+.form-message-success { color: var(--primary-soft); }
+.plans-field input,
+.plans-field select,
+.plans-field textarea { color: var(--text-primary); background: var(--background-secondary); }
+.plans-field input::placeholder,
+.plans-field textarea::placeholder { color: var(--text-muted); }
+.plan-join-input,
+.checklist-add-form input,
+.checklist-add-form select { color: var(--text-primary); background: var(--background-secondary); }
+.plan-member-item strong,
+.checklist-toggle-btn { color: var(--text-primary); }
+.plans-primary-button { color: var(--on-primary); }
+.plans-notice-icon { background: rgb(230 168 107 / 14%); color: var(--warning); }
+.feature-placeholder { background-image: radial-gradient(ellipse at 90% 0%, rgb(139 203 157 / 9%), transparent 34%), repeating-linear-gradient(145deg, transparent 0 26px, rgb(139 203 157 / 3%) 27px 28px), linear-gradient(145deg, var(--surface), var(--background-secondary)); }
+
+@media (max-width: 760px) {
+  .member-header { min-height: 62px; }
+  .member-main { padding-top: 25px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .next-hike-panel { min-height: 240px; }
+  .mountain-card.is-featured .mountain-card-link { min-height: 300px; }
+  .mountain-card.is-featured .mountain-card-art { height: 100%; }
+  .mountain-card.is-featured .mountain-card-content { padding: 24px 20px 21px; }
+}
+
+@media (max-width: 420px) {
+  .member-main { padding-inline: 16px; }
+  .member-brand-mark { width: 30px; height: 30px; }
+  .member-bottom-nav { padding-right: 5px; padding-left: 5px; }
+  .member-bottom-link { font-size: 9px; }
+  .mountain-card.is-featured .mountain-card-link { min-height: 270px; }
+  .mountain-card.is-featured .mountain-card-content { padding-inline: 17px; }
+  .mountain-card.is-featured .mountain-card-footer { flex-direction: row; align-items: baseline; }
+}
+

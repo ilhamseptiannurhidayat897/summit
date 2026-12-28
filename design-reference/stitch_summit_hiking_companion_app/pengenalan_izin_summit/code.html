@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengenalan &amp; Izin — SUMMIT</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg-main': '#101713',
+        'bg-secondary': '#151E18',
+        'surface-elevated': '#24342A',
+        'primary-green': '#21B66F',
+        'primary-hover': '#28C97C',
+        'soft-green': '#8BCB9D',
+        'text-primary': '#F0F3EF',
+        'text-secondary': '#A3AEA5',
+        'text-muted': '#78847B',
+        'border-subtle': '#2D3B31',
+        'forest-green': '#21B66F',
+        'sage-green': '#8BCB9D',
+        'warm-cream': '#101713',
+        'soft-white': '#F0F3EF',
+        'earth-orange': '#E6A86B',
+        'charcoal': '#101713',
+        'muted-gray': '#78847B',
+        'primary': '#21B66F',
+        'on-primary': '#071A10',
+        'primary-container': '#183827',
+        'on-primary-container': '#8BCB9D',
+        'secondary': '#8BCB9D',
+        'on-secondary': '#0A1E13',
+        'secondary-container': '#1E3026',
+        'on-secondary-container': '#CFE8D5',
+        'accent': '#E6A86B',
+        'on-accent': '#241404',
+        'accent-container': '#2D2216',
+        'on-accent-container': '#F3C796',
+        'surface': '#101713',
+        'surface-card': '#19231D',
+        'surface-container-low': '#151E18',
+        'surface-container': '#24342A',
+        'on-surface': '#F0F3EF',
+        'on-surface-muted': '#A3AEA5',
+        'outline': '#78847B',
+        'outline-variant': '#2D3B31',
+        'success': '#21B66F',
+        'on-success': '#071A10',
+        'warning': '#E6A86B',
+        'on-warning': '#241404',
+        'error': '#E57373',
+        'on-error': '#260909',
+        'error-container': '#341B1B',
+        'on-error-container': '#F4BABA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '23px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr;
+      vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-3xl mx-auto px-page-margin py-gutter-xl justify-between gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-xs">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">landscape</span>
+        </span>
+        <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">SUMMIT</span>
+      </div>
+
+      <button id="skip-onboarding-btn" type="button" class="rounded-full bg-surface-card text-on-surface-muted border border-outline-variant px-4 py-1.5 font-body text-label-md hover:text-on-surface transition-colors duration-state-change">
+        <span data-design-text-token="label-md">Lewati</span>
+      </button>
+    </header>
+
+    <!-- Onboarding Slides & Permission Step -->
+    <main class="flex-1 flex flex-col justify-center gap-gutter-xl">
+
+      <!-- Onboarding Sequence Card -->
+      <section id="onboarding-card" aria-label="Pengenalan fitur SUMMIT" class="bg-surface-card border border-outline-variant rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.28)] flex flex-col">
+        <!-- Slide Visual -->
+        <div class="relative h-64 sm:h-80 bg-surface-container-low flex items-center justify-center overflow-hidden">
+          <img id="slide-image" src="https://lh3.googleusercontent.com/aida/ALJJyrDo8Nnp61L8Jp_0B6AjTe-_nKTf2Z1d8l9oXcom4frTmE5MFpHHhwnZQzITPfZFtcuOLo_aD3GIrllvcS7Nfh4Ndi0rPQwzsoiUVD26ekhH-F-Gx5DOLwUQwyxacrG_zXrSmjfLMMDlX_Pv_YH29T-bLt4WhillmdhKXyV8K1rOXHgiyOca3gHUZGSNbWNT9rcM0RrXdfhuL-bhhbloEh74GeZrrK8Nu4f_wi_p13WrgDd5yxA" alt="Pemandangan gunung Indonesia" class="w-full h-full object-cover">
+
+          <!-- Trail Map SVG Illustration for Slide 3 (GPX & Peta) -->
+          <div id="slide-gpx-illustration" hidden class="w-full h-full bg-surface-container-low flex items-center justify-center p-gutter-xl">
+            <svg width="260" height="170" viewBox="0 0 260 170" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="8" y="8" width="244" height="154" rx="14" fill="#151E18" stroke="#2D3B31" stroke-width="1.5"></rect>
+              <path d="M24 126C62 114 82 72 118 76C154 80 168 42 224 38" stroke="#8BCB9D" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="5 5"></path>
+              <path d="M36 132C68 118 96 98 124 88C152 78 176 58 214 44" stroke="#21B66F" stroke-width="3" stroke-linecap="round"></path>
+              <circle cx="36" cy="132" r="6" fill="#F0F3EF" stroke="#21B66F" stroke-width="2"></circle>
+              <circle cx="124" cy="88" r="5" fill="#E6A86B"></circle>
+              <circle cx="214" cy="44" r="6" fill="#21B66F" stroke="#F0F3EF" stroke-width="2"></circle>
+              <rect x="148" y="114" width="88" height="32" rx="8" fill="#19231D" stroke="#2D3B31"></rect>
+              <text x="160" y="134" fill="#F0F3EF" font-family="Inter, sans-serif" font-size="11" font-weight="600">jalur.gpx</text>
+            </svg>
+          </div>
+
+          <span id="slide-step-pill" class="absolute top-gutter-md left-gutter-md inline-flex items-center rounded-full bg-surface-card text-on-surface border border-outline-variant px-3 py-1 font-body text-label-sm tabular-nums" data-design-text-token="label-sm">
+            1 dari 4
+          </span>
+        </div>
+
+        <!-- Slide Content -->
+        <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 id="slide-title" class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Temukan Gunung Favoritmu
+            </h1>
+            <p id="slide-desc" class="font-body text-body-lg text-on-surface-muted text-pretty" data-design-text-token="body-lg">
+              Jelajahi informasi gunung dan jalur pendakian.
+            </p>
+          </div>
+
+          <!-- Progress Indicators -->
+          <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm">
+            <div class="flex items-center gap-gutter-xs" role="tablist" aria-label="Langkah pengenalan">
+              <button type="button" data-slide="0" aria-label="Langkah 1" class="slide-dot h-2.5 w-7 rounded-full bg-primary transition-colors duration-state-change"></button>
+              <button type="button" data-slide="1" aria-label="Langkah 2" class="slide-dot h-2.5 w-2.5 rounded-full bg-surface-container transition-colors duration-state-change"></button>
+              <button type="button" data-slide="2" aria-label="Langkah 3" class="slide-dot h-2.5 w-2.5 rounded-full bg-surface-container transition-colors duration-state-change"></button>
+              <button type="button" data-slide="3" aria-label="Langkah 4" class="slide-dot h-2.5 w-2.5 rounded-full bg-surface-container transition-colors duration-state-change"></button>
+            </div>
+
+            <button id="next-slide-btn" type="button" class="inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3 font-body text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+              <span id="next-slide-label" data-design-text-token="label-lg">Lanjut</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Optional Permission Requests Card -->
+      <section id="permissions-card" hidden aria-labelledby="perm-heading" class="bg-surface-card border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="inline-flex items-center gap-1 self-start rounded-full bg-surface-container-low text-primary border border-outline-variant px-2.5 py-0.5 font-body text-label-sm" data-design-text-token="label-sm">
+            <span>Opsional</span>
+          </span>
+          <h2 id="perm-heading" class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Atur Izin Pendukung
+          </h2>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+            Izin ini bersifat opsional dan dapat Anda ubah kapan saja di menu Profil.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Notification Permission -->
+          <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex items-start justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-[22px] text-primary shrink-0 mt-0.5" aria-hidden="true">notifications_active</span>
+              <div class="flex flex-col gap-1">
+                <span class="font-body text-title-md text-on-surface" data-design-text-token="title-md">Notifikasi Cuaca &amp; Jadwal</span>
+                <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+                  Digunakan untuk mengingatkan jadwal keberangkatan, checklist perlengkapan, dan peringatan cuaca gunung.
+                </p>
+              </div>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Izinkan notifikasi cuaca dan jadwal pendakian" class="perm-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-outline-variant bg-primary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span class="pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-surface-card transition-transform duration-state-change"></span>
+            </button>
+          </div>
+
+          <!-- Location Permission -->
+          <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex items-start justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-[22px] text-primary shrink-0 mt-0.5" aria-hidden="true">my_location</span>
+              <div class="flex flex-col gap-1">
+                <span class="font-body text-title-md text-on-surface" data-design-text-token="title-md">Akses Lokasi</span>
+                <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+                  Hanya digunakan saat Anda membuka peta GPX untuk menandai posisi Anda di sepanjang jalur yang diunggah.
+                </p>
+              </div>
+            </div>
+            <button type="button" role="switch" aria-checked="false" aria-label="Izinkan akses lokasi untuk peta GPX" class="perm-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-outline-variant bg-surface-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span class="pointer-events-none inline-block h-5 w-5 translate-x-0 rounded-full bg-surface-card transition-transform duration-state-change"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-end gap-gutter-sm pt-gutter-sm">
+          <a href="../beranda/Beranda.html" class="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-surface-card text-on-surface border border-outline-variant px-5 py-3 font-body text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Lewati untuk Sekarang</span>
+          </a>
+          <a href="../beranda/Beranda.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3 font-body text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Mulai Menggunakan SUMMIT</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="text-center">
+      <p class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">
+        SUMMIT · Your Journey, Better Prepared.
+      </p>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="93dad2216916ddd3===../../images/gunung_prau.jpg|||56c0f61f462459fc===../../images/hero_merbabu.jpg|||c765c8edfc777ec9===../../images/journal_hiking.jpg">
+    (function () {
+      var slides = [
+        {
+          title: 'Temukan Gunung Favoritmu',
+          desc: 'Jelajahi informasi gunung dan jalur pendakian.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDo8Nnp61L8Jp_0B6AjTe-_nKTf2Z1d8l9oXcom4frTmE5MFpHHhwnZQzITPfZFtcuOLo_aD3GIrllvcS7Nfh4Ndi0rPQwzsoiUVD26ekhH-F-Gx5DOLwUQwyxacrG_zXrSmjfLMMDlX_Pv_YH29T-bLt4WhillmdhKXyV8K1rOXHgiyOca3gHUZGSNbWNT9rcM0RrXdfhuL-bhhbloEh74GeZrrK8Nu4f_wi_p13WrgDd5yxA',
+          svg: false
+        },
+        {
+          title: 'Persiapkan Perjalanan',
+          desc: 'Atur jadwal, anggota, perlengkapan, dan rencana pendakian.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDnPhTZsAMMi9njnsPZdSQK06buiGQ21Y8Pf7kiPB84LVu-58nJKDbqL8G8AzxyXI7kyv171Rs_YMFXGRiJEqVk-sN1Kqj8307ae_G_4EIVOg6AERy0P9IjbNDx2XYc8B08Uun2VR8Wvy6DMvh5_5CoJXg2KO45fA7GJwhqTZSbwqiHqkAZj-WeOU9OWyiA1DPdfrxsglkNos78YPjmwvcLEmk7cO-LfCIYcdLF0T6ukLWfdH8',
+          svg: false
+        },
+        {
+          title: 'Gunakan Jalur GPX Milikmu',
+          desc: 'Unggah file GPX sendiri untuk menampilkan jalur pendakian pada peta.',
+          img: '',
+          svg: true
+        },
+        {
+          title: 'Abadikan Setiap Perjalanan',
+          desc: 'Simpan cerita, foto, dan pengalaman pendakianmu.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDEcpx8SmXtfyVXCRefVbp_5dnWem9ZWFesp0zngDFk-1NXbg2a3YsioObiGUcsbx6o326HQs4M4Mv92omOuPE0L9TJV8Ww-zWenJgQm3Erjp-FDVEg6uci40nrVhETcPtqAI6EGw3ktoB3lsIZpjicAY48QX868OCdRgwtlUOUxINWTOzy6Rn71b09lblnvqR5ygICn_SAw_iA_XhBuQtj3dOtI2c0qaeIggyrPFXgP8LhwSzLUVw_',
+          svg: false
+        }
+      ];
+
+      var current = 0;
+      var slideImg = document.getElementById('slide-image');
+      var slideSvg = document.getElementById('slide-gpx-illustration');
+      var slideTitle = document.getElementById('slide-title');
+      var slideDesc = document.getElementById('slide-desc');
+      var slidePill = document.getElementById('slide-step-pill');
+      var nextLabel = document.getElementById('next-slide-label');
+      var dots = document.querySelectorAll('.slide-dot');
+      var onboardingCard = document.getElementById('onboarding-card');
+      var permissionsCard = document.getElementById('permissions-card');
+      var skipBtn = document.getElementById('skip-onboarding-btn');
+
+      function renderSlide(idx) {
+        current = idx;
+        var s = slides[idx];
+        slideTitle.textContent = s.title;
+        slideDesc.textContent = s.desc;
+        slidePill.textContent = (idx + 1) + ' dari ' + slides.length;
+        nextLabel.textContent = idx === slides.length - 1 ? 'Mulai Menggunakan SUMMIT' : 'Lanjut';
+
+        if (s.svg) {
+          slideImg.hidden = true;
+          slideSvg.hidden = false;
+        } else {
+          slideSvg.hidden = true;
+          slideImg.hidden = false;
+          slideImg.src = s.img;
+        }
+
+        dots.forEach(function (d, i) {
+          d.className = i === idx
+            ? 'slide-dot h-2.5 w-7 rounded-full bg-primary transition-colors duration-state-change'
+            : 'slide-dot h-2.5 w-2.5 rounded-full bg-surface-container transition-colors duration-state-change';
+        });
+      }
+
+      function showPermissions() {
+        onboardingCard.hidden = true;
+        skipBtn.hidden = true;
+        permissionsCard.hidden = false;
+      }
+
+      document.getElementById('next-slide-btn').addEventListener('click', function () {
+        if (current < slides.length - 1) {
+          renderSlide(current + 1);
+        } else {
+          showPermissions();
+        }
+      });
+
+      skipBtn.addEventListener('click', showPermissions);
+
+      dots.forEach(function (d) {
+        d.addEventListener('click', function () {
+          renderSlide(parseInt(d.getAttribute('data-slide'), 10));
+        });
+      });
+
+      document.querySelectorAll('.perm-switch').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var checked = btn.getAttribute('aria-checked') === 'true';
+          var next = !checked;
+          btn.setAttribute('aria-checked', next ? 'true' : 'false');
+          btn.classList.toggle('bg-primary', next);
+          btn.classList.toggle('bg-surface-container', !next);
+          var knob = btn.querySelector('span');
+          knob.classList.toggle('translate-x-5', next);
+          knob.classList.toggle('translate-x-0', !next);
+        });
+      });
+
+      renderSlide(0);
+    })();
+  </script>
+
+
+</body></html>

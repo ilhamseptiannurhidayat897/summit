@@ -1,0 +1,912 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Administrator — SUMMIT</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg-main': '#101713',
+        'bg-secondary': '#151E18',
+        'surface-elevated': '#24342A',
+        'primary-green': '#21B66F',
+        'primary-hover': '#28C97C',
+        'soft-green': '#8BCB9D',
+        'text-primary': '#F0F3EF',
+        'text-secondary': '#A3AEA5',
+        'text-muted': '#78847B',
+        'border-subtle': '#2D3B31',
+        'forest-green': '#21B66F',
+        'sage-green': '#8BCB9D',
+        'warm-cream': '#101713',
+        'soft-white': '#F0F3EF',
+        'earth-orange': '#E6A86B',
+        'charcoal': '#101713',
+        'muted-gray': '#78847B',
+        'primary': '#21B66F',
+        'on-primary': '#071A10',
+        'primary-container': '#183827',
+        'on-primary-container': '#8BCB9D',
+        'secondary': '#8BCB9D',
+        'on-secondary': '#0A1E13',
+        'secondary-container': '#1E3026',
+        'on-secondary-container': '#CFE8D5',
+        'accent': '#E6A86B',
+        'on-accent': '#241404',
+        'accent-container': '#2D2216',
+        'on-accent-container': '#F3C796',
+        'surface': '#101713',
+        'surface-card': '#19231D',
+        'surface-container-low': '#151E18',
+        'surface-container': '#24342A',
+        'on-surface': '#F0F3EF',
+        'on-surface-muted': '#A3AEA5',
+        'outline': '#78847B',
+        'outline-variant': '#2D3B31',
+        'success': '#21B66F',
+        'on-success': '#071A10',
+        'warning': '#E6A86B',
+        'on-warning': '#241404',
+        'error': '#E57373',
+        'on-error': '#260909',
+        'error-container': '#341B1B',
+        'on-error-container': '#F4BABA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '23px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr;
+      vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Sidebar / Mobile Top Navigation -->
+    <aside class="lg:w-64 shrink-0 bg-surface-card border-b lg:border-b-0 lg:border-r border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand & Access Badge -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">SUMMIT</span>
+              <span class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Panel Administrator</span>
+            </div>
+          </div>
+          <span class="inline-flex items-center rounded-full bg-accent-container text-on-accent-container px-2.5 py-0.5 font-body text-label-sm" data-design-text-token="label-sm">Admin</span>
+        </div>
+
+        <!-- 8-Item Admin Navigation -->
+        <nav aria-label="Navigasi Administrator" class="flex lg:flex-col gap-1 overflow-x-auto pb-1 lg:pb-0">
+          <button type="button" data-admin-tab="dashboard" class="admin-nav-btn shrink-0 flex items-center gap-gutter-sm rounded-lg px-3 py-2.5 font-body text-label-lg bg-primary-container text-on-primary-container text-left">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" data-admin-tab="mountains" class="admin-nav-btn shrink-0 flex items-center gap-gutter-sm rounded-lg px-3 py-2.5 font-body text-label-lg text-on-surface-muted hover:bg-surface-container-low text-left">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">landscape</span>
+            <span>Data Gunung</span>
+          </button>
+          <button type="button" data-admin-tab="routes" class="admin-nav-btn shrink-0 flex items-center gap-gutter-sm rounded-lg px-3 py-2.5 font-body text-label-lg text-on-surface-muted hover:bg-surface-container-low text-left">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span>
+            <span>Jalur Pendakian</span>
+          </button>
+          <button type="button" data-admin-tab="members" class="admin-nav-btn shrink-0 flex items-center gap-gutter-sm rounded-lg px-3 py-2.5 font-body text-label-lg text-on-surface-muted hover:bg-surface-container-low text-left">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span>Anggota</span>
+          </button>
+          <button type="button" data-admin-tab="invitations" class="admin-nav-btn shrink-0 flex items-center gap-gutter-sm rounded-lg px-3 py-2.5 font-body text-label-lg text-on-surface-muted hover:bg-surface-container-low text-left">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">confirmation_number</span>
+            <span>Undangan</span>
+          </button>
+          <button type="button" data-admin-tab="gpx" class="admin-nav-btn shrink-0 flex items-center gap-gutter-sm rounded-lg px-3 py-2.5 font-body text-label-lg text-on-surface-muted hover:bg-surface-container-low text-left">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+            <span>File GPX</span>
+          </button>
+          <button type="button" data-admin-tab="announcements" class="admin-nav-btn shrink-0 flex items-center gap-gutter-sm rounded-lg px-3 py-2.5 font-body text-label-lg text-on-surface-muted hover:bg-surface-container-low text-left">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+            <span>Pengumuman</span>
+          </button>
+          <button type="button" data-admin-tab="settings" class="admin-nav-btn shrink-0 flex items-center gap-gutter-sm rounded-lg px-3 py-2.5 font-body text-label-lg text-on-surface-muted hover:bg-surface-container-low text-left">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span>Pengaturan</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Admin Profile & Logout Controls -->
+      <div class="hidden lg:flex flex-col gap-gutter-md border-t border-outline-variant pt-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSdxmWgkrdDKtFMGuB1IesbdAUegBbF3H9N2QYG0UMq5i-n0Og50UXN8Aqaep13oljkcMz_YrNUdrQEo8BVtI8f6Lo53e5171fXEI9SdSL_0C9yWpt9KYYy1ipXnxhWHESUoj2cveIKH7wCAv332lpcUKfWMwUtF8__iZ2--J9rvztgduJVMEyvcjfJ5nfkpYPHHByPqzHSlD5JPqqMr2a7Y_nG83OnHw-tuCdmbHfZlk4lAgGdQU" alt="Foto Administrator SUMMIT" class="w-9 h-9 rounded-full object-cover border border-outline-variant">
+          <div class="flex flex-col min-w-0">
+            <span class="font-body text-label-md text-on-surface truncate" data-design-text-token="label-md">Admin Utama</span>
+            <span class="font-body text-label-sm text-on-surface-muted truncate" data-design-text-token="label-sm">admin@summit.id</span>
+          </div>
+        </div>
+        <button id="admin-logout-btn" type="button" class="w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-surface border border-outline-variant px-3 py-2 font-body text-label-md text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Admin Workspace -->
+    <main class="flex-1 px-page-margin lg:px-8 py-gutter-xl flex flex-col gap-gutter-xl max-w-6xl">
+
+      <!-- Global Feedback Banners (Loading, Success, Error) -->
+      <div id="admin-loading" hidden aria-live="polite" class="rounded-xl bg-surface-card border border-outline-variant p-gutter-md flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">sync</span>
+        <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Memproses perubahan data administrator...</span>
+      </div>
+
+      <div id="admin-toast" hidden aria-live="polite" class="rounded-xl bg-primary-container text-on-primary-container border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          <span id="admin-toast-text" class="font-body text-body-sm" data-design-text-token="body-sm"></span>
+        </div>
+        <button id="dismiss-admin-toast" type="button" aria-label="Tutup pemberitahuan" class="hover:opacity-80">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="admin-error" hidden aria-live="assertive" class="rounded-xl bg-error text-on-error p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+          <span id="admin-error-text" class="font-body text-body-sm" data-design-text-token="body-sm"></span>
+        </div>
+        <button id="dismiss-admin-error" type="button" aria-label="Tutup pesan error" class="hover:opacity-80">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Reusable Confirmation Dialog -->
+      <div id="admin-confirm-box" hidden role="alertdialog" aria-labelledby="confirm-title" class="rounded-xl bg-surface-card border border-error p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+        <div class="flex flex-col gap-0.5">
+          <h2 id="confirm-title" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Konfirmasi Tindakan</h2>
+          <p id="confirm-desc" class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm"></p>
+        </div>
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <button id="confirm-cancel-btn" type="button" class="rounded-full bg-surface border border-outline-variant px-4 py-2 font-body text-label-md text-on-surface hover:bg-surface-container-low">Batal</button>
+          <button id="confirm-accept-btn" type="button" class="rounded-full bg-error text-on-error px-4 py-2 font-body text-label-md hover:opacity-90">Ya, Lanjutkan</button>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 1: DASHBOARD ==================== -->
+      <section id="tab-dashboard" class="admin-panel flex flex-col gap-gutter-xl">
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Ringkasan Administrator</h1>
+              <span class="inline-flex items-center rounded-full bg-accent-container text-on-accent-container px-2.5 py-0.5 font-body text-label-sm" data-design-text-token="label-sm">Data Contoh</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+              Panel kendali privat SUMMIT — Your Journey, Better Prepared.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-card border border-outline-variant px-3.5 py-1.5 font-body text-label-md text-primary shrink-0" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+            <span>Akses Khusus Administrator</span>
+          </span>
+        </header>
+
+        <!-- 5 KPI Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-gutter-md">
+          <div class="bg-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-1">
+            <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Total anggota</span>
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">48</span>
+          </div>
+          <div class="bg-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-1">
+            <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Menunggu persetujuan</span>
+            <span class="font-headline text-headline-lg text-warning tabular-nums" data-design-text-token="headline-lg">2</span>
+          </div>
+          <div class="bg-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-1">
+            <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Gunung terdaftar</span>
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">18</span>
+          </div>
+          <div class="bg-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-1">
+            <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Jalur resmi</span>
+            <span class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">42</span>
+          </div>
+          <div class="bg-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-1 col-span-2 md:col-span-1">
+            <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">File GPX diunggah</span>
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">27</span>
+          </div>
+        </div>
+
+        <!-- Chart & Recent Activity Grid -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl">
+          <!-- Activity Chart -->
+          <article class="xl:col-span-5 bg-surface-card border border-outline-variant rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Tren Aktivitas Bulanan</h2>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Pendaftaran anggota &amp; unggahan GPX (Contoh)</p>
+              </div>
+              <span class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Jul–Des 2026</span>
+            </div>
+
+            <div class="h-44 flex items-end justify-between gap-gutter-sm pt-gutter-md border-b border-outline-variant pb-2">
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full max-w-8 rounded-t-md bg-secondary h-16"></div>
+                <span class="font-body text-label-sm text-on-surface-muted">Jul</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full max-w-8 rounded-t-md bg-secondary h-20"></div>
+                <span class="font-body text-label-sm text-on-surface-muted">Agu</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full max-w-8 rounded-t-md bg-primary h-28"></div>
+                <span class="font-body text-label-sm text-on-surface-muted">Sep</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full max-w-8 rounded-t-md bg-secondary h-24"></div>
+                <span class="font-body text-label-sm text-on-surface-muted">Okt</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full max-w-8 rounded-t-md bg-primary h-32"></div>
+                <span class="font-body text-label-sm text-on-surface-muted">Nov</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-1">
+                <div class="w-full max-w-8 rounded-t-md bg-accent h-36"></div>
+                <span class="font-body text-label-sm text-on-surface-muted">Des</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Recent Activity Table -->
+          <article class="xl:col-span-7 bg-surface-card border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Aktivitas Terbaru</h2>
+              <span class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Log Sistem (Contoh)</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant text-on-surface-muted font-body text-label-sm">
+                    <th class="py-2 pr-3 font-medium">Waktu</th>
+                    <th class="py-2 pr-3 font-medium">Pengguna</th>
+                    <th class="py-2 pr-3 font-medium">Aktivitas</th>
+                    <th class="py-2 font-medium">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant font-body text-body-sm">
+                  <tr>
+                    <td class="py-2.5 pr-3 text-on-surface-muted tabular-nums">13 Des, 08:05</td>
+                    <td class="py-2.5 pr-3 text-on-surface">@nadia_k</td>
+                    <td class="py-2.5 pr-3 text-on-surface">Daftar dengan kode SUMMIT-2026</td>
+                    <td class="py-2.5"><span class="rounded-full bg-accent-container text-on-accent-container px-2.5 py-0.5 text-label-sm">Menunggu</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-3 text-on-surface-muted tabular-nums">13 Des, 07:40</td>
+                    <td class="py-2.5 pr-3 text-on-surface">@rakapratama</td>
+                    <td class="py-2.5 pr-3 text-on-surface">Unggah file GPX Palutungan</td>
+                    <td class="py-2.5"><span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 text-label-sm">Tervalidasi</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 pr-3 text-on-surface-muted tabular-nums">12 Des, 19:15</td>
+                    <td class="py-2.5 pr-3 text-on-surface">Admin Utama</td>
+                    <td class="py-2.5 pr-3 text-on-surface">Verifikasi jalur Gunung Ciremai</td>
+                    <td class="py-2.5"><span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 text-label-sm">Terbit</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: MOUNTAIN MANAGEMENT ==================== -->
+      <section id="tab-mountains" hidden class="admin-panel flex flex-col gap-gutter-lg">
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Data Gunung</h1>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Kelola database gunung, sumber informasi, dan status verifikasi.</p>
+          </div>
+          <button id="toggle-add-mountain-btn" type="button" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary text-on-primary px-5 py-2.5 font-body text-label-lg hover:bg-primary-hover">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Tambah Gunung</span>
+          </button>
+        </header>
+
+        <!-- Search & Filters -->
+        <div class="bg-surface-card border border-outline-variant rounded-xl p-gutter-md grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+          <input id="mtn-search" type="search" placeholder="Cari nama gunung atau kabupaten..." class="rounded-full border border-outline-variant bg-surface px-4 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <select id="mtn-filter-prov" aria-label="Filter provinsi" class="rounded-full border border-outline-variant bg-surface px-4 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="all">Semua Provinsi</option>
+            <option value="Jawa Barat">Jawa Barat</option>
+            <option value="Jawa Tengah">Jawa Tengah</option>
+          </select>
+          <select id="mtn-filter-status" aria-label="Filter status verifikasi" class="rounded-full border border-outline-variant bg-surface px-4 py-2 font-body text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="all">Semua Status</option>
+            <option value="Terverifikasi">Terverifikasi</option>
+            <option value="Perlu Verifikasi">Perlu Verifikasi</option>
+          </select>
+        </div>
+
+        <!-- Add/Edit Mountain Form -->
+        <form id="mountain-form" hidden class="bg-surface-card border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 id="mountain-form-title" class="font-headline text-headline-md text-on-surface">Tambah Gunung Baru</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <input id="mtn-name" type="text" required placeholder="Nama gunung" class="rounded-md border border-outline-variant bg-surface px-3.5 py-2 font-body text-body-sm">
+            <input id="mtn-prov" type="text" required placeholder="Provinsi" class="rounded-md border border-outline-variant bg-surface px-3.5 py-2 font-body text-body-sm">
+            <input id="mtn-kab" type="text" required placeholder="Kabupaten" class="rounded-md border border-outline-variant bg-surface px-3.5 py-2 font-body text-body-sm">
+            <input id="mtn-mdpl" type="text" required placeholder="Ketinggian MDPL (mis. 3.078)" class="rounded-md border border-outline-variant bg-surface px-3.5 py-2 font-body text-body-sm tabular-nums">
+            <input id="mtn-coord" type="text" placeholder="Koordinat (mis. -6.892, 108.407)" class="rounded-md border border-outline-variant bg-surface px-3.5 py-2 font-body text-body-sm tabular-nums">
+            <input id="mtn-photo" type="text" value="../../images/gunung_ciremai.jpg" placeholder="Path foto utama" class="rounded-md border border-outline-variant bg-surface px-3.5 py-2 font-body text-body-sm">
+            <input id="mtn-source" type="text" required placeholder="Sumber informasi resmi" class="rounded-md border border-outline-variant bg-surface px-3.5 py-2 font-body text-body-sm">
+            <input id="mtn-verif-date" type="date" value="2026-12-13" class="rounded-md border border-outline-variant bg-surface px-3.5 py-2 font-body text-body-sm tabular-nums">
+            <select id="mtn-pub-status" class="rounded-md border border-outline-variant bg-surface px-3.5 py-2 font-body text-body-sm">
+              <option value="Terbit">Status Publikasi: Terbit</option>
+              <option value="Draft">Status Publikasi: Draft</option>
+            </select>
+            <textarea id="mtn-desc" rows="2" placeholder="Deskripsi singkat gunung" class="md:col-span-2 rounded-md border border-outline-variant bg-surface px-3.5 py-2 font-body text-body-sm"></textarea>
+          </div>
+          <div class="flex justify-end gap-gutter-sm">
+            <button id="cancel-mountain-btn" type="button" class="rounded-full border border-outline-variant px-4 py-2 font-body text-label-md">Batal</button>
+            <button type="submit" class="rounded-full bg-primary text-on-primary px-5 py-2 font-body text-label-md">Simpan Gunung</button>
+          </div>
+        </form>
+
+        <!-- Mountain List -->
+        <div id="mountain-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+      </section>
+
+      <!-- ==================== TAB 3: OFFICIAL HIKING ROUTES ==================== -->
+      <section id="tab-routes" hidden class="admin-panel flex flex-col gap-gutter-lg">
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-on-surface">Jalur Pendakian Resmi</h1>
+            <p class="font-body text-body-md text-on-surface-muted">Kelola basecamp, pos/checkpoint, file GPX referensi, dan sumber resmi jalur.</p>
+          </div>
+          <button type="button" data-admin-toast="Form tambah jalur pendakian resmi dibuka (Simulasi)." class="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary text-on-primary px-5 py-2.5 font-body text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Tambah Jalur Resmi</span>
+          </button>
+        </header>
+
+        <div class="bg-surface-card border border-outline-variant rounded-xl divide-y divide-outline-variant">
+          <div class="p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <h2 class="font-headline text-headline-sm text-on-surface">Jalur Palutungan — Gunung Ciremai</h2>
+                <span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-body text-label-sm">Buka</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Basecamp Palutungan · ~9,8 km · 7–8 jam · Elevasi +1.978 m (Contoh)</p>
+              <p class="font-body text-label-sm text-primary">Sumber: BTNGC · Verifikasi 13 Des 2026 · Pos: Cigowong, Sanghiang Ropoh, Pasanggrahan</p>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" data-admin-toast="Editor jalur Palutungan dibuka." class="rounded-full border border-outline-variant px-3.5 py-1.5 font-body text-label-md hover:bg-surface-container-low">Edit</button>
+              <button type="button" data-confirm-msg="Hapus jalur resmi Palutungan dari database?" class="rounded-full border border-outline-variant text-error px-3.5 py-1.5 font-body text-label-md hover:bg-surface-container-low">Hapus</button>
+            </div>
+          </div>
+
+          <div class="p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <h2 class="font-headline text-headline-sm text-on-surface">Jalur Patak Banteng — Gunung Prau</h2>
+                <span class="rounded-full bg-accent-container text-on-accent-container px-2.5 py-0.5 font-body text-label-sm">Perlu Verifikasi</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Basecamp Patak Banteng · ~4,2 km · 3–4 jam · Elevasi +850 m (Contoh)</p>
+              <p class="font-body text-label-sm text-on-surface-muted">Sumber: Pengelola Basecamp Patak Banteng · Verifikasi terakhir 10 Des 2026</p>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" data-admin-toast="Editor jalur Patak Banteng dibuka." class="rounded-full border border-outline-variant px-3.5 py-1.5 font-body text-label-md hover:bg-surface-container-low">Edit</button>
+              <button type="button" data-confirm-msg="Hapus jalur resmi Patak Banteng dari database?" class="rounded-full border border-outline-variant text-error px-3.5 py-1.5 font-body text-label-md hover:bg-surface-container-low">Hapus</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: MEMBER MANAGEMENT ==================== -->
+      <section id="tab-members" hidden class="admin-panel flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-on-surface">Manajemen Anggota</h1>
+          <p class="font-body text-body-md text-on-surface-muted">Setujui pendaftaran undangan, kelola detail anggota, tangguhkan, atau aktifkan kembali akun.</p>
+        </header>
+
+        <div class="bg-surface-card border border-outline-variant rounded-xl p-gutter-md flex flex-col sm:flex-row gap-gutter-sm">
+          <input id="member-search" type="search" placeholder="Cari nama, username, atau email..." class="flex-1 rounded-full border border-outline-variant bg-surface px-4 py-2 font-body text-body-sm focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <select id="member-filter" aria-label="Filter status anggota" class="rounded-full border border-outline-variant bg-surface px-4 py-2 font-body text-body-sm focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="all">Semua Status</option>
+            <option value="Menunggu">Menunggu Persetujuan</option>
+            <option value="Aktif">Aktif</option>
+            <option value="Ditangguhkan">Ditangguhkan</option>
+          </select>
+        </div>
+
+        <div id="member-list" class="bg-surface-card border border-outline-variant rounded-xl divide-y divide-outline-variant"></div>
+      </section>
+
+      <!-- ==================== TAB 5: INVITATION MANAGEMENT ==================== -->
+      <section id="tab-invitations" hidden class="admin-panel flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-on-surface">Manajemen Undangan</h1>
+          <p class="font-body text-body-md text-on-surface-muted">Buat kode undangan privat, atur masa berlaku, batas penggunaan, dan pantau riwayat pemakaian.</p>
+        </header>
+
+        <form id="invite-create-form" class="bg-surface-card border border-outline-variant rounded-xl p-gutter-lg grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-end">
+          <div class="flex flex-col gap-1">
+            <label for="inv-expiry" class="font-body text-label-md text-on-surface">Tanggal kedaluwarsa</label>
+            <input id="inv-expiry" type="date" value="2026-12-31" class="rounded-md border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm tabular-nums">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="inv-limit" class="font-body text-label-md text-on-surface">Batas penggunaan</label>
+            <input id="inv-limit" type="number" min="1" max="50" value="5" class="rounded-md border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm tabular-nums">
+          </div>
+          <button type="submit" class="rounded-full bg-primary text-on-primary px-5 py-2.5 font-body text-label-lg hover:bg-primary-hover">Buat Kode Undangan</button>
+        </form>
+
+        <div id="invite-list" class="bg-surface-card border border-outline-variant rounded-xl divide-y divide-outline-variant"></div>
+      </section>
+
+      <!-- ==================== TAB 6: GPX MANAGEMENT ==================== -->
+      <section id="tab-gpx" hidden class="admin-panel flex flex-col gap-gutter-lg">
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-on-surface">Manajemen File GPX</h1>
+            <p class="font-body text-body-md text-on-surface-muted">Kelola file GPX referensi resmi dan file GPX unggahan administrator. SUMMIT tidak menyediakan unduhan peta offline.</p>
+          </div>
+          <label for="admin-gpx-upload" class="cursor-pointer inline-flex items-center justify-center gap-1.5 rounded-full bg-primary text-on-primary px-5 py-2.5 font-body text-label-lg hover:bg-primary-hover">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span>Upload File GPX</span>
+          </label>
+          <input id="admin-gpx-upload" type="file" accept=".gpx" class="sr-only">
+        </header>
+
+        <div class="bg-surface-card border border-outline-variant rounded-xl divide-y divide-outline-variant">
+          <div class="p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-body text-title-md text-on-surface">ciremai-palutungan-referensi.gpx</span>
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums">Gunung Ciremai · 9,8 km · 4 Waypoints · Referensi Resmi</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-admin-toast="Menampilkan jalur referensi Palutungan pada pratinjau peta." class="rounded-full border border-outline-variant px-3.5 py-1.5 font-body text-label-md">Lihat Jalur di Peta</button>
+              <button type="button" data-confirm-msg="Hapus file GPX referensi ini?" class="rounded-full border border-outline-variant text-error px-3.5 py-1.5 font-body text-label-md">Hapus File GPX</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 7: ANNOUNCEMENTS ==================== -->
+      <section id="tab-announcements" hidden class="admin-panel flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-on-surface">Pengumuman</h1>
+          <p class="font-body text-body-md text-on-surface-muted">Terbitkan informasi akses gunung, penutupan jalur, peringatan cuaca, dan keselamatan.</p>
+        </header>
+
+        <form id="announcement-form" class="bg-surface-card border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <input id="ann-title" type="text" required placeholder="Judul pengumuman" class="rounded-md border border-outline-variant bg-surface px-3.5 py-2 font-body text-body-sm">
+            <select id="ann-category" class="rounded-md border border-outline-variant bg-surface px-3.5 py-2 font-body text-body-sm">
+              <option value="Akses Gunung">Akses Gunung</option>
+              <option value="Penutupan Jalur">Penutupan Jalur</option>
+              <option value="Peringatan Keselamatan">Peringatan Keselamatan</option>
+              <option value="Peringatan Cuaca">Peringatan Cuaca</option>
+              <option value="Pengumuman Aplikasi">Pengumuman Aplikasi Penting</option>
+            </select>
+          </div>
+          <textarea id="ann-body" rows="2" required placeholder="Isi pengumuman untuk anggota SUMMIT..." class="rounded-md border border-outline-variant bg-surface px-3.5 py-2 font-body text-body-sm"></textarea>
+          <div class="flex justify-end gap-gutter-sm">
+            <button id="ann-draft-btn" type="button" class="rounded-full border border-outline-variant px-4 py-2 font-body text-label-md">Simpan Draft</button>
+            <button type="submit" class="rounded-full bg-primary text-on-primary px-5 py-2 font-body text-label-md">Terbitkan Pengumuman</button>
+          </div>
+        </form>
+
+        <div id="announcement-list" class="bg-surface-card border border-outline-variant rounded-xl divide-y divide-outline-variant"></div>
+      </section>
+
+      <!-- ==================== TAB 8: ADMIN SETTINGS & ACCESS CONTROL ==================== -->
+      <section id="tab-settings" hidden class="admin-panel flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-on-surface">Pengaturan &amp; Kontrol Akses</h1>
+          <p class="font-body text-body-md text-on-surface-muted">Kebijakan akses administrator dan keamanan panel pengelola SUMMIT.</p>
+        </header>
+
+        <div class="bg-surface-card border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-primary text-[22px] mt-0.5" aria-hidden="true">shield_lock</span>
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-headline-sm text-on-surface">Isolasi Peran Administrator</h2>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty">
+                Halaman ini hanya dapat diakses oleh akun administrator terotorisasi. Anggota biasa tidak memiliki akses untuk melihat panel admin ataupun mengubah data gunung dan jalur resmi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var navBtns = document.querySelectorAll('.admin-nav-btn');
+      var panels = document.querySelectorAll('.admin-panel');
+      var toast = document.getElementById('admin-toast');
+      var toastText = document.getElementById('admin-toast-text');
+      var errorBox = document.getElementById('admin-error');
+      var errorText = document.getElementById('admin-error-text');
+      var confirmBox = document.getElementById('admin-confirm-box');
+      var confirmDesc = document.getElementById('confirm-desc');
+      var pendingConfirmAction = null;
+
+      function showToast(msg) {
+        errorBox.hidden = true;
+        toastText.textContent = msg;
+        toast.hidden = false;
+      }
+
+      function askConfirm(msg, onConfirm) {
+        confirmDesc.textContent = msg;
+        pendingConfirmAction = onConfirm;
+        confirmBox.hidden = false;
+        confirmBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      document.getElementById('dismiss-admin-toast').addEventListener('click', function () { toast.hidden = true; });
+      document.getElementById('dismiss-admin-error').addEventListener('click', function () { errorBox.hidden = true; });
+      document.getElementById('confirm-cancel-btn').addEventListener('click', function () { confirmBox.hidden = true; pendingConfirmAction = null; });
+      document.getElementById('confirm-accept-btn').addEventListener('click', function () {
+        confirmBox.hidden = true;
+        if (pendingConfirmAction) pendingConfirmAction();
+        pendingConfirmAction = null;
+      });
+
+      navBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-admin-tab');
+          navBtns.forEach(function (b) {
+            b.className = 'admin-nav-btn shrink-0 flex items-center gap-gutter-sm rounded-lg px-3 py-2.5 font-body text-label-lg text-on-surface-muted hover:bg-surface-container-low text-left';
+          });
+          btn.className = 'admin-nav-btn shrink-0 flex items-center gap-gutter-sm rounded-lg px-3 py-2.5 font-body text-label-lg bg-primary-container text-on-primary-container text-left';
+          panels.forEach(function (p) { p.hidden = p.id !== 'tab-' + target; });
+        });
+      });
+
+      document.getElementById('admin-logout-btn').addEventListener('click', function () {
+        askConfirm('Keluar dari sesi Administrator SUMMIT?', function () {
+          showToast('Sesi administrator berakhir (Simulasi).');
+        });
+      });
+
+      // Mountains Data & Render
+      var mountains = [
+        { id: 1, name: 'Gunung Ciremai', prov: 'Jawa Barat', kab: 'Kuningan & Majalengka', mdpl: '3.078', status: 'Terverifikasi', source: 'BTNGC', date: '2026-12-13', pub: 'Terbit' },
+        { id: 2, name: 'Gunung Prau', prov: 'Jawa Tengah', kab: 'Wonosobo', mdpl: '2.590', status: 'Perlu Verifikasi', source: 'Estimasi Basecamp', date: '2026-12-10', pub: 'Terbit' }
+      ];
+
+      function renderMountains() {
+        var q = document.getElementById('mtn-search').value.trim().toLowerCase();
+        var prov = document.getElementById('mtn-filter-prov').value;
+        var st = document.getElementById('mtn-filter-status').value;
+        var wrap = document.getElementById('mountain-list');
+        wrap.innerHTML = '';
+
+        var filtered = mountains.filter(function (m) {
+          return (!q || m.name.toLowerCase().indexOf(q) !== -1 || m.kab.toLowerCase().indexOf(q) !== -1)
+            && (prov === 'all' || m.prov === prov)
+            && (st === 'all' || m.status === st);
+        });
+
+        if (!filtered.length) {
+          wrap.innerHTML = '<div class="md:col-span-2 bg-surface-card border border-outline-variant rounded-xl p-gutter-xl text-center font-body text-body-sm text-on-surface-muted">Tidak ada data gunung yang sesuai filter.</div>';
+          return;
+        }
+
+        filtered.forEach(function (m) {
+          var card = document.createElement('article');
+          card.className = 'bg-surface-card border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-sm';
+          card.innerHTML =
+            '<div class="flex items-start justify-between gap-gutter-sm">' +
+              '<div><h3 class="font-headline text-headline-sm text-on-surface">' + m.name + '</h3>' +
+              '<p class="font-body text-body-sm text-on-surface-muted">' + m.kab + ', ' + m.prov + ' · ' + m.mdpl + ' MDPL</p></div>' +
+              '<span class="rounded-full px-2.5 py-0.5 font-body text-label-sm ' + (m.status === 'Terverifikasi' ? 'bg-primary-container text-on-primary-container' : 'bg-accent-container text-on-accent-container') + '">' + m.status + '</span>' +
+            '</div>' +
+            '<p class="font-body text-label-sm text-on-surface-muted tabular-nums">Sumber: ' + m.source + ' · Verifikasi ' + m.date + ' · ' + m.pub + '</p>' +
+            '<div class="flex justify-end gap-gutter-xs pt-gutter-xs border-t border-outline-variant">' +
+              '<button type="button" data-admin-toast="Membuka editor ' + m.name + '." class="rounded-full border border-outline-variant px-3 py-1 font-body text-label-md">Edit</button>' +
+              '<button type="button" data-del-mtn="' + m.id + '" class="rounded-full border border-outline-variant text-error px-3 py-1 font-body text-label-md">Hapus</button>' +
+            '</div>';
+          wrap.appendChild(card);
+        });
+      }
+
+      document.getElementById('toggle-add-mountain-btn').addEventListener('click', function () {
+        document.getElementById('mountain-form').hidden = false;
+      });
+      document.getElementById('cancel-mountain-btn').addEventListener('click', function () {
+        document.getElementById('mountain-form').hidden = true;
+      });
+      document.getElementById('mountain-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        mountains.unshift({
+          id: Date.now(),
+          name: document.getElementById('mtn-name').value.trim(),
+          prov: document.getElementById('mtn-prov').value.trim(),
+          kab: document.getElementById('mtn-kab').value.trim(),
+          mdpl: document.getElementById('mtn-mdpl').value.trim(),
+          status: 'Perlu Verifikasi',
+          source: document.getElementById('mtn-source').value.trim(),
+          date: document.getElementById('mtn-verif-date').value,
+          pub: document.getElementById('mtn-pub-status').value
+        });
+        document.getElementById('mountain-form').hidden = true;
+        document.getElementById('mountain-form').reset();
+        renderMountains();
+        showToast('Data gunung baru berhasil ditambahkan.');
+      });
+      document.getElementById('mtn-search').addEventListener('input', renderMountains);
+      document.getElementById('mtn-filter-prov').addEventListener('change', renderMountains);
+      document.getElementById('mtn-filter-status').addEventListener('change', renderMountains);
+
+      // Members Data & Render
+      var members = [
+        { id: 1, name: 'Nadia Kusuma', user: '@nadia_k', email: 'nadia@email.com', status: 'Menunggu' },
+        { id: 2, name: 'Raka Pratama', user: '@rakapratama', email: 'raka.pratama@summit.id', status: 'Aktif' },
+        { id: 3, name: 'Bagas Wijaya', user: '@bagasw', email: 'bagas.wijaya@summit.id', status: 'Ditangguhkan' }
+      ];
+
+      function renderMembers() {
+        var q = document.getElementById('member-search').value.trim().toLowerCase();
+        var f = document.getElementById('member-filter').value;
+        var wrap = document.getElementById('member-list');
+        wrap.innerHTML = '';
+
+        members.filter(function (m) {
+          return (!q || m.name.toLowerCase().indexOf(q) !== -1 || m.user.toLowerCase().indexOf(q) !== -1) && (f === 'all' || m.status === f);
+        }).forEach(function (m) {
+          var row = document.createElement('div');
+          row.className = 'p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md';
+          var actions = m.status === 'Menunggu'
+            ? '<button type="button" data-m-act="approve" data-m-id="' + m.id + '" class="rounded-full bg-primary text-on-primary px-3.5 py-1.5 font-body text-label-md">Setujui</button>' +
+              '<button type="button" data-m-act="reject" data-m-id="' + m.id + '" class="rounded-full border border-outline-variant text-error px-3.5 py-1.5 font-body text-label-md">Tolak</button>'
+            : m.status === 'Aktif'
+            ? '<button type="button" data-m-act="suspend" data-m-id="' + m.id + '" class="rounded-full border border-outline-variant text-error px-3.5 py-1.5 font-body text-label-md">Tangguhkan</button>'
+            : '<button type="button" data-m-act="reactivate" data-m-id="' + m.id + '" class="rounded-full bg-primary text-on-primary px-3.5 py-1.5 font-body text-label-md">Aktifkan Kembali</button>';
+
+          row.innerHTML =
+            '<div class="flex flex-col"><span class="font-body text-title-md text-on-surface">' + m.name + ' (' + m.user + ')</span>' +
+            '<span class="font-body text-body-sm text-on-surface-muted">' + m.email + ' · Status: ' + m.status + '</span></div>' +
+            '<div class="flex items-center gap-gutter-xs">' + actions + '</div>';
+          wrap.appendChild(row);
+        });
+      }
+      document.getElementById('member-search').addEventListener('input', renderMembers);
+      document.getElementById('member-filter').addEventListener('change', renderMembers);
+
+      // Invitations Data & Render
+      var invites = [
+        { code: 'SUMMIT-2026', exp: '2026-12-31', used: 3, limit: 5, status: 'Aktif' },
+        { code: 'CIREMAI-09', exp: '2026-12-25', used: 1, limit: 2, status: 'Aktif' }
+      ];
+
+      function renderInvites() {
+        var wrap = document.getElementById('invite-list');
+        wrap.innerHTML = '';
+        invites.forEach(function (inv, idx) {
+          var row = document.createElement('div');
+          row.className = 'p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm';
+          row.innerHTML =
+            '<div class="flex flex-col"><span class="font-body text-title-md text-on-surface tabular-nums">' + inv.code + '</span>' +
+            '<span class="font-body text-body-sm text-on-surface-muted tabular-nums">Kedaluwarsa: ' + inv.exp + ' · Pemakaian: ' + inv.used + '/' + inv.limit + ' · ' + inv.status + '</span></div>' +
+            (inv.status === 'Aktif'
+              ? '<button type="button" data-revoke-inv="' + idx + '" class="rounded-full border border-outline-variant text-error px-3.5 py-1.5 font-body text-label-md self-start sm:self-center">Cabut Undangan</button>'
+              : '<span class="font-body text-label-sm text-on-surface-muted">Dicabut</span>');
+          wrap.appendChild(row);
+        });
+      }
+
+      document.getElementById('invite-create-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var code = 'SUMMIT-' + Math.floor(1000 + Math.random() * 9000);
+        invites.unshift({
+          code: code,
+          exp: document.getElementById('inv-expiry').value,
+          used: 0,
+          limit: parseInt(document.getElementById('inv-limit').value, 10) || 1,
+          status: 'Aktif'
+        });
+        renderInvites();
+        showToast('Kode undangan ' + code + ' berhasil dibuat.');
+      });
+
+      // Announcements Data & Render
+      var announcements = [
+        { title: 'Pembaruan Musim Hujan Desember 2026', cat: 'Peringatan Cuaca', body: 'Periksa status resmi basecamp sebelum keberangkatan dan bawa perlengkapan tahan air.', status: 'Terbit' }
+      ];
+
+      function renderAnnouncements() {
+        var wrap = document.getElementById('announcement-list');
+        wrap.innerHTML = '';
+        announcements.forEach(function (a, idx) {
+          var row = document.createElement('div');
+          row.className = 'p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md';
+          row.innerHTML =
+            '<div class="flex flex-col gap-0.5"><span class="font-body text-label-sm text-primary">' + a.cat + ' · ' + a.status + '</span>' +
+            '<span class="font-body text-title-md text-on-surface">' + a.title + '</span>' +
+            '<p class="font-body text-body-sm text-on-surface-muted">' + a.body + '</p></div>' +
+            '<button type="button" data-archive-ann="' + idx + '" class="rounded-full border border-outline-variant px-3.5 py-1.5 font-body text-label-md shrink-0">' + (a.status === 'Diarsipkan' ? 'Terbitkan' : 'Arsipkan') + '</button>';
+          wrap.appendChild(row);
+        });
+      }
+
+      document.getElementById('announcement-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        announcements.unshift({
+          title: document.getElementById('ann-title').value.trim(),
+          cat: document.getElementById('ann-category').value,
+          body: document.getElementById('ann-body').value.trim(),
+          status: 'Terbit'
+        });
+        document.getElementById('announcement-form').reset();
+        renderAnnouncements();
+        showToast('Pengumuman berhasil diterbitkan.');
+      });
+
+      document.getElementById('ann-draft-btn').addEventListener('click', function () {
+        var t = document.getElementById('ann-title').value.trim();
+        if (!t) return;
+        announcements.unshift({
+          title: t,
+          cat: document.getElementById('ann-category').value,
+          body: document.getElementById('ann-body').value.trim() || 'Draft pengumuman.',
+          status: 'Draft'
+        });
+        document.getElementById('announcement-form').reset();
+        renderAnnouncements();
+        showToast('Pengumuman disimpan sebagai draft.');
+      });
+
+      document.getElementById('admin-gpx-upload').addEventListener('change', function (e) {
+        if (e.target.files && e.target.files[0]) {
+          showToast('File GPX ' + e.target.files[0].name + ' berhasil diunggah untuk referensi.');
+        }
+      });
+
+      // Delegated clicks
+      document.addEventListener('click', function (e) {
+        var toastBtn = e.target.closest('[data-admin-toast]');
+        if (toastBtn) { showToast(toastBtn.getAttribute('data-admin-toast')); return; }
+
+        var confirmBtn = e.target.closest('[data-confirm-msg]');
+        if (confirmBtn) {
+          askConfirm(confirmBtn.getAttribute('data-confirm-msg'), function () {
+            showToast('Item berhasil dihapus.');
+          });
+          return;
+        }
+
+        var delMtn = e.target.closest('[data-del-mtn]');
+        if (delMtn) {
+          var id = parseInt(delMtn.getAttribute('data-del-mtn'), 10);
+          askConfirm('Hapus data gunung ini dari database SUMMIT?', function () {
+            mountains = mountains.filter(function (m) { return m.id !== id; });
+            renderMountains();
+            showToast('Data gunung berhasil dihapus.');
+          });
+          return;
+        }
+
+        var mAct = e.target.closest('[data-m-act]');
+        if (mAct) {
+          var act = mAct.getAttribute('data-m-act');
+          var mId = parseInt(mAct.getAttribute('data-m-id'), 10);
+          var target = members.find(function (m) { return m.id === mId; });
+          if (!target) return;
+          if (act === 'approve') { target.status = 'Aktif'; renderMembers(); showToast('Pendaftaran ' + target.name + ' disetujui.'); }
+          else if (act === 'reactivate') { target.status = 'Aktif'; renderMembers(); showToast('Akun ' + target.name + ' diaktifkan kembali.'); }
+          else if (act === 'reject') {
+            askConfirm('Tolak pendaftaran ' + target.name + '?', function () {
+              members = members.filter(function (m) { return m.id !== mId; });
+              renderMembers();
+              showToast('Pendaftaran ditolak.');
+            });
+          } else if (act === 'suspend') {
+            askConfirm('Tangguhkan akun ' + target.name + '?', function () {
+              target.status = 'Ditangguhkan';
+              renderMembers();
+              showToast('Akun ' + target.name + ' ditangguhkan.');
+            });
+          }
+          return;
+        }
+
+        var revInv = e.target.closest('[data-revoke-inv]');
+        if (revInv) {
+          var idx = parseInt(revInv.getAttribute('data-revoke-inv'), 10);
+          askConfirm('Cabut kode undangan ' + invites[idx].code + '?', function () {
+            invites[idx].status = 'Dicabut';
+            renderInvites();
+            showToast('Kode undangan dicabut.');
+          });
+          return;
+        }
+
+        var archAnn = e.target.closest('[data-archive-ann]');
+        if (archAnn) {
+          var aIdx = parseInt(archAnn.getAttribute('data-archive-ann'), 10);
+          announcements[aIdx].status = announcements[aIdx].status === 'Diarsipkan' ? 'Terbit' : 'Diarsipkan';
+          renderAnnouncements();
+          showToast('Status pengumuman diperbarui.');
+        }
+      });
+
+      renderMountains();
+      renderMembers();
+      renderInvites();
+      renderAnnouncements();
+    })();
+  </script>
+
+
+</body></html>

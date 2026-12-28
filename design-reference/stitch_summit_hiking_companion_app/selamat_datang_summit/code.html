@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Datang — SUMMIT</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg-main': '#101713',
+        'bg-secondary': '#151E18',
+        'surface-elevated': '#24342A',
+        'primary-green': '#21B66F',
+        'primary-hover': '#28C97C',
+        'soft-green': '#8BCB9D',
+        'text-primary': '#F0F3EF',
+        'text-secondary': '#A3AEA5',
+        'text-muted': '#78847B',
+        'border-subtle': '#2D3B31',
+        'forest-green': '#21B66F',
+        'sage-green': '#8BCB9D',
+        'warm-cream': '#101713',
+        'soft-white': '#F0F3EF',
+        'earth-orange': '#E6A86B',
+        'charcoal': '#101713',
+        'muted-gray': '#78847B',
+        'primary': '#21B66F',
+        'on-primary': '#071A10',
+        'primary-container': '#183827',
+        'on-primary-container': '#8BCB9D',
+        'secondary': '#8BCB9D',
+        'on-secondary': '#0A1E13',
+        'secondary-container': '#1E3026',
+        'on-secondary-container': '#CFE8D5',
+        'accent': '#E6A86B',
+        'on-accent': '#241404',
+        'accent-container': '#2D2216',
+        'on-accent-container': '#F3C796',
+        'surface': '#101713',
+        'surface-card': '#19231D',
+        'surface-container-low': '#151E18',
+        'surface-container': '#24342A',
+        'on-surface': '#F0F3EF',
+        'on-surface-muted': '#A3AEA5',
+        'outline': '#78847B',
+        'outline-variant': '#2D3B31',
+        'success': '#21B66F',
+        'on-success': '#071A10',
+        'warning': '#E6A86B',
+        'on-warning': '#241404',
+        'error': '#E57373',
+        'on-error': '#260909',
+        'error-container': '#341B1B',
+        'on-error-container': '#F4BABA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '23px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr;
+      vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-5xl mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Splash Screen Section (Full-bleed Mountain Landscape Opening) -->
+    <section id="splash-view" aria-label="Layar Pembuka SUMMIT" class="relative min-h-[884px] flex flex-col justify-between overflow-hidden bg-surface text-on-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnPhTZsAMMi9njnsPZdSQK06buiGQ21Y8Pf7kiPB84LVu-58nJKDbqL8G8AzxyXI7kyv171Rs_YMFXGRiJEqVk-sN1Kqj8307ae_G_4EIVOg6AERy0P9IjbNDx2XYc8B08Uun2VR8Wvy6DMvh5_5CoJXg2KO45fA7GJwhqTZSbwqiHqkAZj-WeOU9OWyiA1DPdfrxsglkNos78YPjmwvcLEmk7cO-LfCIYcdLF0T6ukLWfdH8" alt="Lanskap pegunungan Indonesia saat matahari terbit" class="absolute inset-0 w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-b from-bg-main/65 via-bg-main/55 to-bg-main/90"></div>
+
+      <!-- Top Tagline -->
+      <div class="relative z-10 px-page-margin pt-12 flex items-center justify-between">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-card/90 backdrop-blur-sm text-on-surface border border-outline-variant px-3 py-1 font-body text-label-sm" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">lock</span>
+          <span>Akses Terbatas</span>
+        </span>
+        <button id="skip-splash-btn" type="button" class="rounded-full bg-surface-card/90 backdrop-blur-sm text-on-surface border border-outline-variant px-3.5 py-1.5 font-body text-label-md hover:bg-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Lanjut</span>
+        </button>
+      </div>
+
+      <!-- Center Brand Identity -->
+      <div class="relative z-10 px-page-margin flex flex-col items-center text-center gap-gutter-md">
+        <span class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-surface-card/90 backdrop-blur-sm text-primary border border-outline-variant shadow-[0_4px_20px_rgba(0,0,0,0.35)]">
+          <span class="material-symbols-outlined text-[32px]" aria-hidden="true">landscape</span>
+        </span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg tracking-tight text-on-surface" data-design-text-token="display-lg-mobile">SUMMIT</h1>
+          <p class="font-body text-body-lg text-on-surface-muted" data-design-text-token="body-lg">Your Journey, Better Prepared.</p>
+        </div>
+      </div>
+
+      <!-- Minimal Loading Indicator & Welcome Transition -->
+      <div class="relative z-10 px-page-margin pb-12 flex flex-col items-center gap-gutter-md">
+        <div class="w-40 h-1 rounded-full bg-on-surface/20 overflow-hidden" role="progressbar" aria-label="Memuat aplikasi SUMMIT" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70">
+          <div class="w-2/3 h-full rounded-full bg-primary"></div>
+        </div>
+        <span class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Menyiapkan ruang pendakian privat...</span>
+      </div>
+    </section>
+
+    <!-- Welcome Screen Section -->
+    <main id="welcome-view" class="flex-1 px-page-margin py-gutter-xl flex flex-col justify-center gap-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+        <!-- Editorial Mountain Card -->
+        <div class="lg:col-span-6 relative rounded-xl overflow-hidden border border-outline-variant bg-surface-container-low min-h-72 lg:min-h-96">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2lmwMTx7y3Bpsxi_VnHilQVcOXLEXokCNkTGZ9OORGK_L81ACDwSjDFKUgEUND2yQfWzrqmLlIIBsrRO9en2skoQFjcEabJzQ-f0AheOTq-vBH8L-hEx49Cw0EHNrbdgTLbzDD-76FURB_MixuEJkwwm8aTi34VlqDhaqg4AXj9y5q113Bz2IMX7OPoBlbGpBWaQO3FzKaRv1ufcpl0GXhjcEtgd4rzc2RlZlWh-PE9Dvaoelac4l" alt="Gunung Ciremai di pagi hari" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-bg-main/85 via-transparent to-transparent"></div>
+          <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md rounded-lg bg-surface-card/90 backdrop-blur-sm border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-body text-label-md text-primary" data-design-text-token="label-md">Gunung Ciremai · 3.078 MDPL</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Kuningan &amp; Majalengka, Jawa Barat</span>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0" aria-hidden="true">explore</span>
+          </div>
+        </div>
+
+        <!-- Welcome Copy & Actions -->
+        <div class="lg:col-span-6 bg-surface-card border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-xl shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">landscape</span>
+              </span>
+              <div class="flex flex-col">
+                <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">SUMMIT</span>
+                <span class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Your Journey, Better Prepared.</span>
+              </div>
+            </div>
+            <button id="replay-splash-btn" type="button" class="rounded-full bg-surface-container-low text-on-surface-muted border border-outline-variant px-3 py-1 font-body text-label-sm hover:text-on-surface">
+              <span data-design-text-token="label-sm">Lihat Splash</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Selamat Datang di SUMMIT
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-muted text-pretty" data-design-text-token="body-lg">
+              Rencanakan pendakian, jelajahi gunung, dan simpan setiap perjalananmu.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="../auth-login/Masuk.html" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3.5 font-body text-label-lg transition-colors duration-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span data-design-text-token="label-lg">Masuk</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="../auth-register/DaftarUndangan.html" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-surface-card text-on-surface border border-outline-variant px-6 py-3.5 font-body text-label-lg transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">confirmation_number</span>
+              <span data-design-text-token="label-lg">Daftar dengan Undangan</span>
+            </a>
+          </div>
+
+          <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+            <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+              SUMMIT merupakan platform pendakian dengan akses terbatas. Pendaftaran akun baru hanya tersedia melalui kode undangan resmi.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var splash = document.getElementById('splash-view');
+      var welcome = document.getElementById('welcome-view');
+
+      document.getElementById('skip-splash-btn').addEventListener('click', function () {
+        welcome.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('replay-splash-btn').addEventListener('click', function () {
+        splash.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    })();
+  </script>
+
+
+</body></html>

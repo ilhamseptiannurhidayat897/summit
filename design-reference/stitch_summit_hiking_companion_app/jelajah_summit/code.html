@@ -1,0 +1,738 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jelajah — SUMMIT</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg-main': '#101713',
+        'bg-secondary': '#151E18',
+        'surface-elevated': '#24342A',
+        'primary-green': '#21B66F',
+        'primary-hover': '#28C97C',
+        'soft-green': '#8BCB9D',
+        'text-primary': '#F0F3EF',
+        'text-secondary': '#A3AEA5',
+        'text-muted': '#78847B',
+        'border-subtle': '#2D3B31',
+        'forest-green': '#21B66F',
+        'sage-green': '#8BCB9D',
+        'warm-cream': '#101713',
+        'soft-white': '#F0F3EF',
+        'earth-orange': '#E6A86B',
+        'charcoal': '#101713',
+        'muted-gray': '#78847B',
+        'primary': '#21B66F',
+        'on-primary': '#071A10',
+        'primary-container': '#183827',
+        'on-primary-container': '#8BCB9D',
+        'secondary': '#8BCB9D',
+        'on-secondary': '#0A1E13',
+        'secondary-container': '#1E3026',
+        'on-secondary-container': '#CFE8D5',
+        'accent': '#E6A86B',
+        'on-accent': '#241404',
+        'accent-container': '#2D2216',
+        'on-accent-container': '#F3C796',
+        'surface': '#101713',
+        'surface-card': '#19231D',
+        'surface-container-low': '#151E18',
+        'surface-container': '#24342A',
+        'on-surface': '#F0F3EF',
+        'on-surface-muted': '#A3AEA5',
+        'outline': '#78847B',
+        'outline-variant': '#2D3B31',
+        'success': '#21B66F',
+        'on-success': '#071A10',
+        'warning': '#E6A86B',
+        'on-warning': '#241404',
+        'error': '#E57373',
+        'on-error': '#260909',
+        'error-container': '#341B1B',
+        'on-error-container': '#F4BABA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '23px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-5xl mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- App Header (Shell Parity with Beranda) -->
+    <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur-sm border-b border-outline-variant px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">landscape</span>
+        </span>
+        <span class="font-headline text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">SUMMIT</span>
+      </div>
+
+      <nav aria-label="Navigasi desktop" class="hidden md:flex items-center gap-1 bg-surface-container-low border border-outline-variant rounded-full p-1">
+        <a href="../beranda/Beranda.html" class="rounded-full text-on-surface-muted hover:text-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Beranda</a>
+        <a href="#explore" aria-current="page" class="rounded-full bg-primary text-on-primary px-4 py-1.5 font-body text-label-md">Jelajah</a>
+        <a href="../rencana/Rencana.html" class="rounded-full text-on-surface-muted hover:text-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Rencana</a>
+        <a href="../jurnal/Jurnal.html" class="rounded-full text-on-surface-muted hover:text-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Jurnal</a>
+        <a href="../profil/Profil.html" class="rounded-full text-on-surface-muted hover:text-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Profil</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi cuaca dan jalur" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+        </button>
+        <a href="../profil/Profil.html" aria-label="Profil Pendaki" class="inline-flex items-center justify-center w-10 h-10 rounded-full overflow-hidden border border-outline-variant bg-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSdxmWgkrdDKtFMGuB1IesbdAUegBbF3H9N2QYG0UMq5i-n0Og50UXN8Aqaep13oljkcMz_YrNUdrQEo8BVtI8f6Lo53e5171fXEI9SdSL_0C9yWpt9KYYy1ipXnxhWHESUoj2cveIKH7wCAv332lpcUKfWMwUtF8__iZ2--J9rvztgduJVMEyvcjfJ5nfkpYPHHByPqzHSlD5JPqqMr2a7Y_nG83OnHw-tuCdmbHfZlk4lAgGdQU" alt="Foto profil pendaki" class="w-full h-full object-cover">
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-xl pb-28 flex flex-col gap-section">
+
+      <!-- Editorial Page Header -->
+      <section class="flex flex-col gap-gutter-xs">
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Jelajahi Gunung</h1>
+        <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Temukan tujuan pendakian berikutnya.</p>
+      </section>
+
+      <!-- Search & Filter Section -->
+      <section aria-label="Pencarian dan filter gunung" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="mountain-search" type="search" placeholder="Cari nama gunung atau lokasi..." aria-label="Cari nama gunung, provinsi, atau kabupaten" class="w-full rounded-xl bg-surface-card border border-outline-variant pl-11 pr-10 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <button id="clear-search-btn" type="button" aria-label="Hapus pencarian" hidden class="absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-7 h-7 rounded-full text-on-surface-muted hover:bg-surface-container-low hover:text-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <!-- Advanced Filter Button -->
+          <!-- COMPONENT: button-icon -->
+          <button id="open-filter-sheet" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka filter lanjutan" class="shrink-0 inline-flex items-center justify-center w-12 h-12 rounded-xl bg-surface-card text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+          </button>
+        </div>
+
+        <!-- Horizontal Scrollable Province Filter Chips -->
+        <div class="no-scrollbar overflow-x-auto flex items-center gap-gutter-sm pb-1" role="group" aria-label="Filter wilayah">
+          <!-- COMPONENT: chip-filter-selected -->
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" data-province="Semua" class="province-chip shrink-0 inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-4 py-2 font-body text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md">Semua</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" data-province="Jawa Barat" class="province-chip shrink-0 inline-flex items-center justify-center rounded-full bg-surface-card border border-outline-variant text-on-surface px-4 py-2 font-body text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md">Jawa Barat</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" data-province="Jawa Tengah" class="province-chip shrink-0 inline-flex items-center justify-center rounded-full bg-surface-card border border-outline-variant text-on-surface px-4 py-2 font-body text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md">Jawa Tengah</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" data-province="Jawa Timur" class="province-chip shrink-0 inline-flex items-center justify-center rounded-full bg-surface-card border border-outline-variant text-on-surface px-4 py-2 font-body text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md">Jawa Timur</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" data-province="DI Yogyakarta" class="province-chip shrink-0 inline-flex items-center justify-center rounded-full bg-surface-card border border-outline-variant text-on-surface px-4 py-2 font-body text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md">DI Yogyakarta</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" data-province="Sumatra" class="province-chip shrink-0 inline-flex items-center justify-center rounded-full bg-surface-card border border-outline-variant text-on-surface px-4 py-2 font-body text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md">Sumatra</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" data-province="Bali &amp; Nusa Tenggara" class="province-chip shrink-0 inline-flex items-center justify-center rounded-full bg-surface-card border border-outline-variant text-on-surface px-4 py-2 font-body text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md">Bali &amp; Nusa Tenggara</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Featured Mountain Section -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pilihan untukmu</h2>
+
+        <!-- COMPONENT: card-interactive -->
+        <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="relative min-h-72 bg-surface-card border border-outline-variant rounded-xl overflow-hidden flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2lmwMTx7y3Bpsxi_VnHilQVcOXLEXokCNkTGZ9OORGK_L81ACDwSjDFKUgEUND2yQfWzrqmLlIIBsrRO9en2skoQFjcEabJzQ-f0AheOTq-vBH8L-hEx49Cw0EHNrbdgTLbzDD-76FURB_MixuEJkwwm8aTi34VlqDhaqg4AXj9y5q113Bz2IMX7OPoBlbGpBWaQO3FzKaRv1ufcpl0GXhjcEtgd4rzc2RlZlWh-PE9Dvaoelac4l" alt="Gunung Ciremai di Kuningan, Jawa Barat saat pagi hari" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-bg-main/95 via-bg-main/55 to-bg-main/25" aria-hidden="true"></div>
+
+          <div class="relative z-10 p-gutter-xl flex items-center justify-between gap-gutter-sm">
+            <span class="inline-flex items-center rounded-full bg-surface-card/90 text-on-surface border border-outline-variant px-3 py-1 font-body text-label-md tabular-nums" data-design-text-token="label-md">
+              3.078 mdpl
+            </span>
+            <button type="button" aria-label="Simpan Gunung Ciremai ke favorit" aria-pressed="true" class="fav-btn inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card/90 text-primary border border-outline-variant transition-colors duration-state-change hover:bg-surface-container">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 300;">favorite</span>
+            </button>
+          </div>
+
+          <div class="relative z-10 p-gutter-xl flex items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Gunung Ciremai</h3>
+              <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Kuningan, Jawa Barat</p>
+            </div>
+            <a href="../detail-gunung/DetailGunung.html" aria-label="Lihat detail Gunung Ciremai" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary text-on-primary transition-colors duration-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Mountain Collection Section -->
+      <section class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Jelajahi destinasi</h2>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Temukan gunung berdasarkan wilayah.</p>
+        </div>
+
+        <!-- Results & Sorting Header -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-sm border-b border-outline-variant">
+          <div class="flex items-baseline gap-gutter-sm">
+            <span class="font-body text-title-md text-on-surface" data-design-text-token="title-md">Gunung ditemukan</span>
+            <span id="results-count" class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">6 destinasi</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <label for="sort-select" class="sr-only">Urutkan gunung</label>
+            <select id="sort-select" class="rounded-full bg-surface-card border border-outline-variant pl-3.5 pr-8 py-1.5 font-body text-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="popular">Paling populer</option>
+              <option value="elevation">Ketinggian tertinggi</option>
+              <option value="az">A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Mountain Grid (2-col mobile, 3-col desktop) -->
+        <div id="mountain-grid" class="grid grid-cols-2 md:grid-cols-3 gap-gutter-md md:gap-gutter-lg items-stretch">
+
+          <!-- 1. Gunung Ciremai -->
+          <!-- COMPONENT: card-interactive -->
+          <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-name="Gunung Ciremai" data-regency="Kuningan" data-province="Jawa Barat" data-elevation="3078" data-difficulty="Menengah" data-route="Via Palutungan" data-popular="1" class="mountain-card bg-surface-card border border-outline-variant rounded-lg overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:border-primary cursor-pointer">
+            <div class="relative h-32 sm:h-40 w-full bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2lmwMTx7y3Bpsxi_VnHilQVcOXLEXokCNkTGZ9OORGK_L81ACDwSjDFKUgEUND2yQfWzrqmLlIIBsrRO9en2skoQFjcEabJzQ-f0AheOTq-vBH8L-hEx49Cw0EHNrbdgTLbzDD-76FURB_MixuEJkwwm8aTi34VlqDhaqg4AXj9y5q113Bz2IMX7OPoBlbGpBWaQO3FzKaRv1ufcpl0GXhjcEtgd4rzc2RlZlWh-PE9Dvaoelac4l" alt="Gunung Ciremai, Kuningan, Jawa Barat" class="w-full h-full object-cover">
+              <button type="button" aria-label="Favoritkan Gunung Ciremai" aria-pressed="true" class="fav-btn absolute top-2 right-2 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-card text-primary border border-outline-variant transition-colors duration-state-change hover:bg-surface-container-low">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 300;">favorite</span>
+              </button>
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Gunung Ciremai</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Kuningan, Jawa Barat</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-1">
+                <span class="font-body text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">3.078 MDPL</span>
+                <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">arrow_forward</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Gunung Papandayan -->
+          <!-- COMPONENT: card-interactive -->
+          <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-name="Gunung Papandayan" data-regency="Garut" data-province="Jawa Barat" data-elevation="2665" data-difficulty="Pemula" data-route="Via Camp David" data-popular="2" class="mountain-card bg-surface-card border border-outline-variant rounded-lg overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:border-primary cursor-pointer">
+            <div class="relative h-32 sm:h-40 w-full bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDatw7-rrXNrnWWYYBSCKnUKjZgKsxVsbkF4jx-lJuV400jyJbG1VU8UynNhK4DAl2yIBjzC8vYoomuEUJ8sgWDJChwq_QPkzmNp6kKl66JPvaGaUK03NL5S74x6ZP-M2o6283UlTnHRjQG8Rss31eHgnIkHUORzgTUkpQ9THptEJwoLBud9qBW_IdUMMpT0KkrtMkxfOqrUNFlKdhPiXXb4XkSJYz4_BcbcU0XP3Wr1I1tUsCjOd5putE" alt="Gunung Papandayan, Garut, Jawa Barat" class="w-full h-full object-cover">
+              <button type="button" aria-label="Favoritkan Gunung Papandayan" aria-pressed="false" class="fav-btn absolute top-2 right-2 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-card text-on-surface-muted border border-outline-variant transition-colors duration-state-change hover:bg-surface-container-low">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">favorite</span>
+              </button>
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Gunung Papandayan</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Garut, Jawa Barat</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-1">
+                <span class="font-body text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">2.665 MDPL</span>
+                <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">arrow_forward</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Gunung Gede -->
+          <!-- COMPONENT: card-interactive -->
+          <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-name="Gunung Gede" data-regency="Cianjur" data-province="Jawa Barat" data-elevation="2958" data-difficulty="Menengah" data-route="Via Cibodas" data-popular="3" class="mountain-card bg-surface-card border border-outline-variant rounded-lg overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:border-primary cursor-pointer">
+            <div class="relative h-32 sm:h-40 w-full bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3uxUraAJX8l3NZXkAjnrcN6N3K-pEcmoGoH7D8dEY24m1srt_GEezSCGi2S9rxh6WU5iRExa8RG5kIVemd_FhISRNhW-D2CT3sMHtAHrTFdUuMlKmSH4GbzBUUWdSKVooyV712nte-wAzvO_nqmdWqjyr65zAou_KaT7nXK2BuT-y4TSk1pzEv16ZiqyqCddMzGhEFUXb46POZRQjEzEqKGgkpxN6_cOYuAR2Z8V3ZyvBqRM" alt="Gunung Gede, Cianjur, Jawa Barat" class="w-full h-full object-cover">
+              <button type="button" aria-label="Favoritkan Gunung Gede" aria-pressed="false" class="fav-btn absolute top-2 right-2 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-card text-on-surface-muted border border-outline-variant transition-colors duration-state-change hover:bg-surface-container-low">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">favorite</span>
+              </button>
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Gunung Gede</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Cianjur, Jawa Barat</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-1">
+                <span class="font-body text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">2.958 MDPL</span>
+                <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">arrow_forward</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Gunung Prau -->
+          <!-- COMPONENT: card-interactive -->
+          <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-name="Gunung Prau" data-regency="Wonosobo" data-province="Jawa Tengah" data-elevation="2590" data-difficulty="Pemula" data-route="Via Patak Banteng" data-popular="4" class="mountain-card bg-surface-card border border-outline-variant rounded-lg overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:border-primary cursor-pointer">
+            <div class="relative h-32 sm:h-40 w-full bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDo8Nnp61L8Jp_0B6AjTe-_nKTf2Z1d8l9oXcom4frTmE5MFpHHhwnZQzITPfZFtcuOLo_aD3GIrllvcS7Nfh4Ndi0rPQwzsoiUVD26ekhH-F-Gx5DOLwUQwyxacrG_zXrSmjfLMMDlX_Pv_YH29T-bLt4WhillmdhKXyV8K1rOXHgiyOca3gHUZGSNbWNT9rcM0RrXdfhuL-bhhbloEh74GeZrrK8Nu4f_wi_p13WrgDd5yxA" alt="Gunung Prau, Wonosobo, Jawa Tengah" class="w-full h-full object-cover">
+              <button type="button" aria-label="Favoritkan Gunung Prau" aria-pressed="false" class="fav-btn absolute top-2 right-2 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-card text-on-surface-muted border border-outline-variant transition-colors duration-state-change hover:bg-surface-container-low">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">favorite</span>
+              </button>
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Gunung Prau</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Wonosobo, Jawa Tengah</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-1">
+                <span class="font-body text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">2.590 MDPL</span>
+                <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">arrow_forward</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Gunung Sindoro -->
+          <!-- COMPONENT: card-interactive -->
+          <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-name="Gunung Sindoro" data-regency="Wonosobo" data-province="Jawa Tengah" data-elevation="3153" data-difficulty="Sulit" data-route="Via Kledung" data-popular="5" class="mountain-card bg-surface-card border border-outline-variant rounded-lg overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:border-primary cursor-pointer">
+            <div class="relative h-32 sm:h-40 w-full bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAo9P3C1XKhDt6fLDyqHNBCl2SPRyJIm-8VO5JIxHZS-X7S_YbO1np7R77-lhCkk5N8CHrqe5fmIqUGIaO45PHuj1nhcaoUIEIH3AhgQDjMIq196Wx5vYcHQULlWRSuUqoLUB8XYQtFmZ7HsZU-qoP1osmvooSiuk83zIYa5h1LwmPxE-8DtV5FeViMjSd6YvJacM-eFzCdX87ZOMGDNkuPMHZv8quGoBC8us2tQZVIcZKq1a0u5X5R" alt="Gunung Sindoro, Wonosobo, Jawa Tengah" class="w-full h-full object-cover">
+              <button type="button" aria-label="Favoritkan Gunung Sindoro" aria-pressed="false" class="fav-btn absolute top-2 right-2 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-card text-on-surface-muted border border-outline-variant transition-colors duration-state-change hover:bg-surface-container-low">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">favorite</span>
+              </button>
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Gunung Sindoro</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Wonosobo, Jawa Tengah</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-1">
+                <span class="font-body text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">3.153 MDPL</span>
+                <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">arrow_forward</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Gunung Lawu -->
+          <!-- COMPONENT: card-interactive -->
+          <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-name="Gunung Lawu" data-regency="Karanganyar" data-province="Jawa Tengah" data-elevation="3265" data-difficulty="Menengah" data-route="Via Cemoro Sewu" data-popular="6" class="mountain-card bg-surface-card border border-outline-variant rounded-lg overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:border-primary cursor-pointer">
+            <div class="relative h-32 sm:h-40 w-full bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBDdmhbooepMrl2TsAy033OieaJl1p-uclOKlYkiN2BMeoCPtk7hx-kgkiV_6-Wf7uCTvw9YXTq3lpdHwQZWyV7i64pRN5SV8TlTc2eKwpWPj9rRgdvMoSBLpm8HV0RquenJNGzfjCsMiYpz0DKprxtIUoWNYCFZKwjgbvn2EW-OoGpgV04wQo7jNMG2aU1ZSnwS5JDtsK3GXRuBsGOMacxB0dsOeORfCPc5Lt9rwhcJeVS_Q" alt="Gunung Lawu, Karanganyar, Jawa Tengah" class="w-full h-full object-cover">
+              <button type="button" aria-label="Favoritkan Gunung Lawu" aria-pressed="false" class="fav-btn absolute top-2 right-2 inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-card text-on-surface-muted border border-outline-variant transition-colors duration-state-change hover:bg-surface-container-low">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">favorite</span>
+              </button>
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Gunung Lawu</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Karanganyar, Jawa Tengah</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-1">
+                <span class="font-body text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">3.265 MDPL</span>
+                <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">arrow_forward</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Empty Search / Filter State -->
+        <div id="empty-state" hidden class="bg-surface-card border border-outline-variant rounded-xl p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-container-low text-on-surface-muted">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">landscape</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Gunung tidak ditemukan</h3>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Coba kata kunci atau filter lainnya.</p>
+          </div>
+          <button id="empty-reset-btn" type="button" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2.5 font-body text-label-lg transition-colors duration-state-change hover:bg-primary-hover">
+            <span data-design-text-token="label-lg">Reset Filter</span>
+          </button>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Shell Parity with Beranda, Explore Active) -->
+    <nav aria-label="Navigasi utama" class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-surface-card border-t border-outline-variant shadow-[0_-4px_20px_rgba(0,0,0,0.32)]">
+      <div class="max-w-5xl mx-auto px-gutter-sm py-gutter-sm grid grid-cols-5 items-center">
+        <a href="../beranda/Beranda.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Beranda</span>
+        </a>
+        <a href="#explore" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1 text-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 400;">explore</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Jelajah</span>
+        </a>
+        <a href="../rencana/Rencana.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">event_note</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Rencana</span>
+        </a>
+        <a href="../jurnal/Jurnal.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">book_2</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Jurnal</span>
+        </a>
+        <a href="../profil/Profil.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Profil</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- Filter Bottom Sheet Modal -->
+  <div id="filter-sheet-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="filter-sheet-title" class="fixed inset-0 z-40 bg-[#101713]/75 backdrop-blur-sm flex items-end md:items-center justify-center p-0 md:p-gutter-xl">
+    <div class="w-full max-w-lg bg-surface-card border border-outline-variant rounded-t-xl md:rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-outline-variant">
+        <h2 id="filter-sheet-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Filter Gunung</h2>
+        <button id="close-filter-sheet" type="button" aria-label="Tutup filter" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="filter-province" class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Provinsi</label>
+          <select id="filter-province" class="rounded-lg bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="Semua">Semua Provinsi</option>
+            <option value="Jawa Barat">Jawa Barat</option>
+            <option value="Jawa Tengah">Jawa Tengah</option>
+            <option value="Jawa Timur">Jawa Timur</option>
+            <option value="DI Yogyakarta">DI Yogyakarta</option>
+            <option value="Sumatra">Sumatra</option>
+            <option value="Bali &amp; Nusa Tenggara">Bali &amp; Nusa Tenggara</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="filter-regency" class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Kabupaten / Kota</label>
+          <input id="filter-regency" type="text" placeholder="Contoh: Wonosobo" class="rounded-lg bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="filter-min-elev" class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Ketinggian Minimum (mdpl)</label>
+          <input id="filter-min-elev" type="number" placeholder="1500" class="rounded-lg bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="filter-max-elev" class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Ketinggian Maksimum (mdpl)</label>
+          <input id="filter-max-elev" type="number" placeholder="3800" class="rounded-lg bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="filter-difficulty" class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Tingkat Kesulitan</label>
+          <select id="filter-difficulty" class="rounded-lg bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="Semua">Semua Tingkat</option>
+            <option value="Pemula">Pemula</option>
+            <option value="Menengah">Menengah</option>
+            <option value="Sulit">Sulit</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="filter-route" class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Jalur Pendakian</label>
+          <select id="filter-route" class="rounded-lg bg-surface border border-outline-variant px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="Semua">Semua Jalur Tersedia</option>
+            <option value="Via Palutungan">Via Palutungan</option>
+            <option value="Via Camp David">Via Camp David</option>
+            <option value="Via Cibodas">Via Cibodas</option>
+            <option value="Via Patak Banteng">Via Patak Banteng</option>
+            <option value="Via Kledung">Via Kledung</option>
+            <option value="Via Cemoro Sewu">Via Cemoro Sewu</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+        <button id="sheet-reset-btn" type="button" class="inline-flex items-center justify-center rounded-full bg-surface-card text-primary border border-outline-variant px-5 py-2.5 font-body text-label-lg hover:bg-surface-container-low">
+          <span data-design-text-token="label-lg">Reset Filter</span>
+        </button>
+        <button id="sheet-apply-btn" type="button" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-6 py-2.5 font-body text-label-lg hover:bg-primary-hover">
+          <span data-design-text-token="label-lg">Terapkan Filter</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById('mountain-search');
+      var clearBtn = document.getElementById('clear-search-btn');
+      var provinceChips = document.querySelectorAll('.province-chip');
+      var sortSelect = document.getElementById('sort-select');
+      var grid = document.getElementById('mountain-grid');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.mountain-card'));
+      var resultsCount = document.getElementById('results-count');
+      var emptyState = document.getElementById('empty-state');
+      var emptyResetBtn = document.getElementById('empty-reset-btn');
+
+      var openSheetBtn = document.getElementById('open-filter-sheet');
+      var closeSheetBtn = document.getElementById('close-filter-sheet');
+      var sheetBackdrop = document.getElementById('filter-sheet-backdrop');
+      var sheetResetBtn = document.getElementById('sheet-reset-btn');
+      var sheetApplyBtn = document.getElementById('sheet-apply-btn');
+
+      var filterProvinceSelect = document.getElementById('filter-province');
+      var filterRegencyInput = document.getElementById('filter-regency');
+      var filterMinElev = document.getElementById('filter-min-elev');
+      var filterMaxElev = document.getElementById('filter-max-elev');
+      var filterDifficulty = document.getElementById('filter-difficulty');
+      var filterRoute = document.getElementById('filter-route');
+
+      var state = {
+        query: '',
+        province: 'Semua',
+        regency: '',
+        minElev: 0,
+        maxElev: 9999,
+        difficulty: 'Semua',
+        route: 'Semua',
+        sort: 'popular'
+      };
+
+      function syncProvinceChips() {
+        provinceChips.forEach(function (chip) {
+          var isSelected = chip.getAttribute('data-province') === state.province;
+          chip.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            chip.classList.remove('bg-surface-card', 'border', 'border-outline-variant', 'text-on-surface', 'hover:bg-surface-container-low');
+            chip.classList.add('bg-primary', 'text-on-primary');
+          } else {
+            chip.classList.remove('bg-primary', 'text-on-primary');
+            chip.classList.add('bg-surface-card', 'border', 'border-outline-variant', 'text-on-surface', 'hover:bg-surface-container-low');
+          }
+        });
+      }
+
+      function applyFiltersAndSort() {
+        var visibleCount = 0;
+
+        cards.forEach(function (card) {
+          var name = (card.getAttribute('data-name') || '').toLowerCase();
+          var regency = (card.getAttribute('data-regency') || '').toLowerCase();
+          var province = card.getAttribute('data-province') || '';
+          var elev = parseInt(card.getAttribute('data-elevation') || '0', 10);
+          var difficulty = card.getAttribute('data-difficulty') || '';
+          var route = card.getAttribute('data-route') || '';
+
+          var matchesQuery = !state.query ||
+            name.indexOf(state.query) !== -1 ||
+            regency.indexOf(state.query) !== -1 ||
+            province.toLowerCase().indexOf(state.query) !== -1;
+
+          var matchesProvince = state.province === 'Semua' || province === state.province;
+          var matchesRegency = !state.regency || regency.indexOf(state.regency.toLowerCase()) !== -1;
+          var matchesElev = elev >= state.minElev && elev <= state.maxElev;
+          var matchesDifficulty = state.difficulty === 'Semua' || difficulty === state.difficulty;
+          var matchesRoute = state.route === 'Semua' || route === state.route;
+
+          var show = matchesQuery && matchesProvince && matchesRegency && matchesElev && matchesDifficulty && matchesRoute;
+          card.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+
+        var sorted = cards.slice().sort(function (a, b) {
+          if (state.sort === 'elevation') {
+            return parseInt(b.getAttribute('data-elevation'), 10) - parseInt(a.getAttribute('data-elevation'), 10);
+          }
+          if (state.sort === 'az') {
+            return (a.getAttribute('data-name') || '').localeCompare(b.getAttribute('data-name') || '');
+          }
+          return parseInt(a.getAttribute('data-popular'), 10) - parseInt(b.getAttribute('data-popular'), 10);
+        });
+        sorted.forEach(function (card) { grid.appendChild(card); });
+
+        resultsCount.textContent = visibleCount + ' destinasi';
+        emptyState.hidden = visibleCount > 0;
+        grid.hidden = visibleCount === 0;
+      }
+
+      function resetAll() {
+        state.query = '';
+        state.province = 'Semua';
+        state.regency = '';
+        state.minElev = 0;
+        state.maxElev = 9999;
+        state.difficulty = 'Semua';
+        state.route = 'Semua';
+        searchInput.value = '';
+        clearBtn.hidden = true;
+        filterProvinceSelect.value = 'Semua';
+        filterRegencyInput.value = '';
+        filterMinElev.value = '';
+        filterMaxElev.value = '';
+        filterDifficulty.value = 'Semua';
+        filterRoute.value = 'Semua';
+        syncProvinceChips();
+        applyFiltersAndSort();
+      }
+
+      searchInput.addEventListener('input', function () {
+        state.query = searchInput.value.trim().toLowerCase();
+        clearBtn.hidden = state.query.length === 0;
+        applyFiltersAndSort();
+      });
+
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        state.query = '';
+        clearBtn.hidden = true;
+        applyFiltersAndSort();
+        searchInput.focus();
+      });
+
+      provinceChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          state.province = chip.getAttribute('data-province');
+          filterProvinceSelect.value = state.province;
+          syncProvinceChips();
+          applyFiltersAndSort();
+        });
+      });
+
+      sortSelect.addEventListener('change', function () {
+        state.sort = sortSelect.value;
+        applyFiltersAndSort();
+      });
+
+      openSheetBtn.addEventListener('click', function () {
+        sheetBackdrop.hidden = false;
+      });
+      closeSheetBtn.addEventListener('click', function () {
+        sheetBackdrop.hidden = true;
+      });
+      sheetBackdrop.addEventListener('click', function (e) {
+        if (e.target === sheetBackdrop) sheetBackdrop.hidden = true;
+      });
+
+      sheetResetBtn.addEventListener('click', function () {
+        resetAll();
+        sheetBackdrop.hidden = true;
+      });
+
+      sheetApplyBtn.addEventListener('click', function () {
+        state.province = filterProvinceSelect.value;
+        state.regency = filterRegencyInput.value.trim();
+        state.minElev = parseInt(filterMinElev.value || '0', 10) || 0;
+        state.maxElev = parseInt(filterMaxElev.value || '9999', 10) || 9999;
+        state.difficulty = filterDifficulty.value;
+        state.route = filterRoute.value;
+        syncProvinceChips();
+        applyFiltersAndSort();
+        sheetBackdrop.hidden = true;
+      });
+
+      emptyResetBtn.addEventListener('click', resetAll);
+
+      // Favorite toggle & selected card highlight
+      document.querySelectorAll('.fav-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isFav = btn.getAttribute('aria-pressed') === 'true';
+          var nextFav = !isFav;
+          btn.setAttribute('aria-pressed', nextFav ? 'true' : 'false');
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (nextFav) {
+            btn.classList.remove('text-on-surface-muted');
+            btn.classList.add('text-primary');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 1, 'wght' 300";
+          } else {
+            btn.classList.remove('text-primary');
+            btn.classList.add('text-on-surface-muted');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 0, 'wght' 300";
+          }
+        });
+      });
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          cards.forEach(function (c) {
+            c.classList.remove('border-primary', 'ring-1', 'ring-primary');
+            c.classList.add('border-outline-variant');
+          });
+          card.classList.remove('border-outline-variant');
+          card.classList.add('border-primary', 'ring-1', 'ring-primary');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

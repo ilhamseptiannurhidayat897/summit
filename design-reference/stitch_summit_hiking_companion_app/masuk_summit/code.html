@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — SUMMIT</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg-main': '#101713',
+        'bg-secondary': '#151E18',
+        'surface-elevated': '#24342A',
+        'primary-green': '#21B66F',
+        'primary-hover': '#28C97C',
+        'soft-green': '#8BCB9D',
+        'text-primary': '#F0F3EF',
+        'text-secondary': '#A3AEA5',
+        'text-muted': '#78847B',
+        'border-subtle': '#2D3B31',
+        'forest-green': '#21B66F',
+        'sage-green': '#8BCB9D',
+        'warm-cream': '#101713',
+        'soft-white': '#F0F3EF',
+        'earth-orange': '#E6A86B',
+        'charcoal': '#101713',
+        'muted-gray': '#78847B',
+        'primary': '#21B66F',
+        'on-primary': '#071A10',
+        'primary-container': '#183827',
+        'on-primary-container': '#8BCB9D',
+        'secondary': '#8BCB9D',
+        'on-secondary': '#0A1E13',
+        'secondary-container': '#1E3026',
+        'on-secondary-container': '#CFE8D5',
+        'accent': '#E6A86B',
+        'on-accent': '#241404',
+        'accent-container': '#2D2216',
+        'on-accent-container': '#F3C796',
+        'surface': '#101713',
+        'surface-card': '#19231D',
+        'surface-container-low': '#151E18',
+        'surface-container': '#24342A',
+        'on-surface': '#F0F3EF',
+        'on-surface-muted': '#A3AEA5',
+        'outline': '#78847B',
+        'outline-variant': '#2D3B31',
+        'success': '#21B66F',
+        'on-success': '#071A10',
+        'warning': '#E6A86B',
+        'on-warning': '#241404',
+        'error': '#E57373',
+        'on-error': '#260909',
+        'error-container': '#341B1B',
+        'on-error-container': '#F4BABA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '23px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr;
+      vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-2xl mx-auto px-page-margin py-gutter-xl justify-between gap-section" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Back Navigation & Brand -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <a href="../auth-welcome/Welcome.html" class="inline-flex items-center gap-1.5 rounded-full bg-surface-card text-on-surface border border-outline-variant px-3.5 py-2 font-body text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-md">Kembali</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-xs">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">landscape</span>
+        </span>
+        <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">SUMMIT</span>
+      </div>
+    </header>
+
+    <!-- Main Auth Card -->
+    <main class="flex-1 flex flex-col justify-center gap-gutter-xl">
+
+      <!-- Login Card -->
+      <section id="login-panel" aria-labelledby="login-heading" class="bg-surface-card border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="inline-flex items-center gap-1 self-start rounded-full bg-surface-container-low text-primary border border-outline-variant px-2.5 py-0.5 font-body text-label-sm" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+            <span>Akses Anggota</span>
+          </span>
+          <h1 id="login-heading" class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Masuk ke SUMMIT
+          </h1>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+            Gunakan akun anggota terdaftar untuk mengakses rencana, peta GPX, dan jurnal pendakianmu.
+          </p>
+        </div>
+
+        <!-- Status Banners -->
+        <div id="login-error" hidden aria-live="polite" class="rounded-lg bg-error text-on-error p-gutter-md flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">error</span>
+          <span id="login-error-text" class="font-body text-body-sm" data-design-text-token="body-sm">Email/username atau kata sandi tidak sesuai.</span>
+        </div>
+
+        <div id="login-loading" hidden aria-live="polite" class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">sync</span>
+          <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Memverifikasi kredensial akun...</span>
+        </div>
+
+        <div id="login-success" hidden aria-live="polite" class="rounded-lg bg-primary-container text-on-primary-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">check_circle</span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Berhasil masuk. Mengarahkan ke pengalaman SUMMIT...</span>
+          </div>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <a href="../beranda/Beranda.html" class="inline-flex items-center gap-1 rounded-full bg-primary text-on-primary px-4 py-1.5 font-body text-label-md">
+              <span data-design-text-token="label-md">Buka Beranda</span>
+            </a>
+            <a href="../auth-onboarding/Onboarding.html" class="inline-flex items-center gap-1 rounded-full bg-surface-card text-on-surface border border-outline-variant px-4 py-1.5 font-body text-label-md">
+              <span data-design-text-token="label-md">Lihat Pengenalan</span>
+            </a>
+          </div>
+        </div>
+
+        <form id="login-form" class="flex flex-col gap-gutter-md" novalidate>
+          <div class="flex flex-col gap-1.5">
+            <label for="login-identity" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Email atau Username</label>
+            <input id="login-identity" type="text" value="raka.pratama@summit.id" placeholder="nama@email.com atau @username" class="w-full rounded-md border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="login-password" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Password</label>
+            <div class="relative">
+              <input id="login-password" type="password" value="summit2026" placeholder="Masukkan password" class="w-full rounded-md border border-outline-variant bg-surface pl-3.5 pr-11 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+              <button id="toggle-login-pw" type="button" aria-label="Tampilkan atau sembunyikan password" class="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded-full text-on-surface-muted hover:text-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="remember-me" type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Ingat saya</span>
+            </label>
+
+            <button id="open-forgot-btn" type="button" class="font-body text-label-md text-primary hover:underline">
+              <span data-design-text-token="label-md">Lupa Password?</span>
+            </button>
+          </div>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3.5 font-body text-label-lg transition-colors duration-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-lg">Masuk ke SUMMIT</span>
+          </button>
+
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs text-on-surface-muted">
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">Punya kode undangan?</span>
+            <a href="../auth-register/DaftarUndangan.html" class="font-body text-label-md text-primary hover:underline" data-design-text-token="label-md">
+              Daftar dengan Undangan
+            </a>
+          </div>
+        </form>
+      </section>
+
+      <!-- Forgot Password Card -->
+      <section id="forgot-panel" hidden aria-labelledby="forgot-heading" class="bg-surface-card border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="forgot-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+              Pemulihan Password
+            </h2>
+            <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+              Masukkan email terdaftar Anda untuk menerima tautan pemulihan kata sandi.
+            </p>
+          </div>
+          <button id="back-to-login-btn" type="button" aria-label="Kembali ke form masuk" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant text-on-surface-muted hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div id="forgot-error" hidden aria-live="polite" class="rounded-lg bg-error text-on-error p-gutter-md flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">error</span>
+          <span class="font-body text-body-sm" data-design-text-token="body-sm">Masukkan alamat email yang valid.</span>
+        </div>
+
+        <form id="forgot-form" class="flex flex-col gap-gutter-md" novalidate>
+          <div class="flex flex-col gap-1.5">
+            <label for="forgot-email" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Email</label>
+            <input id="forgot-email" type="email" placeholder="nama@email.com" class="w-full rounded-md border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </div>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-6 py-3 font-body text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Kirim Tautan Pemulihan</span>
+          </button>
+        </form>
+
+        <!-- Confirmation Screen -->
+        <div id="forgot-confirm" hidden class="rounded-lg bg-primary-container text-on-primary-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mark_email_read</span>
+            <h3 class="font-headline text-headline-sm" data-design-text-token="headline-sm">Tautan Pemulihan Terkirim</h3>
+          </div>
+          <p id="forgot-confirm-msg" class="font-body text-body-sm text-pretty" data-design-text-token="body-sm">
+            Periksa kotak masuk email Anda untuk mengatur ulang password akun SUMMIT.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="text-center">
+      <p class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">
+        SUMMIT · Your Journey, Better Prepared. (Simulasi Antarmuka)
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var pwInput = document.getElementById('login-password');
+      var pwToggle = document.getElementById('toggle-login-pw');
+      pwToggle.addEventListener('click', function () {
+        var isHidden = pwInput.type === 'password';
+        pwInput.type = isHidden ? 'text' : 'password';
+        pwToggle.querySelector('.material-symbols-outlined').textContent = isHidden ? 'visibility_off' : 'visibility';
+      });
+
+      var loginError = document.getElementById('login-error');
+      var loginErrorText = document.getElementById('login-error-text');
+      var loginLoading = document.getElementById('login-loading');
+      var loginSuccess = document.getElementById('login-success');
+
+      document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        loginError.hidden = true;
+        loginSuccess.hidden = true;
+
+        var id = document.getElementById('login-identity').value.trim();
+        var pw = pwInput.value;
+
+        if (!id || !pw) {
+          loginErrorText.textContent = 'Mohon isi email/username dan password terlebih dahulu.';
+          loginError.hidden = false;
+          return;
+        }
+
+        if (pw.length < 6 || id === 'salah@summit.id') {
+          loginErrorText.textContent = 'Kredensial tidak valid. Periksa kembali email atau password Anda.';
+          loginError.hidden = false;
+          return;
+        }
+
+        loginLoading.hidden = false;
+        setTimeout(function () {
+          loginLoading.hidden = true;
+          loginSuccess.hidden = false;
+        }, 400);
+      });
+
+      var loginPanel = document.getElementById('login-panel');
+      var forgotPanel = document.getElementById('forgot-panel');
+
+      document.getElementById('open-forgot-btn').addEventListener('click', function () {
+        loginPanel.hidden = true;
+        forgotPanel.hidden = false;
+      });
+
+      document.getElementById('back-to-login-btn').addEventListener('click', function () {
+        forgotPanel.hidden = true;
+        loginPanel.hidden = false;
+      });
+
+      document.getElementById('forgot-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('forgot-email').value.trim();
+        var forgotErr = document.getElementById('forgot-error');
+        var forgotConfirm = document.getElementById('forgot-confirm');
+
+        if (!email || email.indexOf('@') === -1 || email.indexOf('.') === -1) {
+          forgotErr.hidden = false;
+          forgotConfirm.hidden = true;
+          return;
+        }
+
+        forgotErr.hidden = true;
+        document.getElementById('forgot-confirm-msg').textContent = 'Tautan pemulihan telah dikirim ke ' + email + '. Silakan periksa kotak masuk Anda.';
+        forgotConfirm.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

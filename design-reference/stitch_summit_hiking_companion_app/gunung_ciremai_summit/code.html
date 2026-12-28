@@ -1,0 +1,657 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gunung Ciremai — SUMMIT</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg-main': '#101713',
+        'bg-secondary': '#151E18',
+        'surface-elevated': '#24342A',
+        'primary-green': '#21B66F',
+        'primary-hover': '#28C97C',
+        'soft-green': '#8BCB9D',
+        'text-primary': '#F0F3EF',
+        'text-secondary': '#A3AEA5',
+        'text-muted': '#78847B',
+        'border-subtle': '#2D3B31',
+        'forest-green': '#21B66F',
+        'sage-green': '#8BCB9D',
+        'warm-cream': '#101713',
+        'soft-white': '#F0F3EF',
+        'earth-orange': '#E6A86B',
+        'charcoal': '#101713',
+        'muted-gray': '#78847B',
+        'primary': '#21B66F',
+        'on-primary': '#071A10',
+        'primary-container': '#183827',
+        'on-primary-container': '#8BCB9D',
+        'secondary': '#8BCB9D',
+        'on-secondary': '#0A1E13',
+        'secondary-container': '#1E3026',
+        'on-secondary-container': '#CFE8D5',
+        'accent': '#E6A86B',
+        'on-accent': '#241404',
+        'accent-container': '#2D2216',
+        'on-accent-container': '#F3C796',
+        'surface': '#101713',
+        'surface-card': '#19231D',
+        'surface-container-low': '#151E18',
+        'surface-container': '#24342A',
+        'on-surface': '#F0F3EF',
+        'on-surface-muted': '#A3AEA5',
+        'outline': '#78847B',
+        'outline-variant': '#2D3B31',
+        'success': '#21B66F',
+        'on-success': '#071A10',
+        'warning': '#E6A86B',
+        'on-warning': '#241404',
+        'error': '#E57373',
+        'on-error': '#260909',
+        'error-container': '#341B1B',
+        'on-error-container': '#F4BABA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '23px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-5xl mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Hero Section -->
+    <header class="relative w-full h-80 md:h-96 bg-surface-card overflow-hidden md:rounded-b-xl">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2lmwMTx7y3Bpsxi_VnHilQVcOXLEXokCNkTGZ9OORGK_L81ACDwSjDFKUgEUND2yQfWzrqmLlIIBsrRO9en2skoQFjcEabJzQ-f0AheOTq-vBH8L-hEx49Cw0EHNrbdgTLbzDD-76FURB_MixuEJkwwm8aTi34VlqDhaqg4AXj9y5q113Bz2IMX7OPoBlbGpBWaQO3FzKaRv1ufcpl0GXhjcEtgd4rzc2RlZlWh-PE9Dvaoelac4l" alt="Pemandangan Gunung Ciremai di Kuningan dan Majalengka, Jawa Barat" class="absolute inset-0 w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-bg-main/95 via-bg-main/55 to-bg-main/25" aria-hidden="true"></div>
+
+      <!-- Top Overlay Controls -->
+      <div class="relative z-10 px-page-margin pt-gutter-lg flex items-center justify-between gap-gutter-md">
+        <a href="../jelajah/Jelajah.html" aria-label="Kembali ke Jelajah Gunung" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card text-on-surface border border-outline-variant transition-colors duration-state-change hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Bagikan informasi Gunung Ciremai" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card text-on-surface border border-outline-variant transition-colors duration-state-change hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+          </button>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="hero-fav-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Simpan Gunung Ciremai ke favorit" aria-pressed="true" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card/90 text-primary border border-outline-variant transition-colors duration-state-change hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 300;">favorite</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Bottom Title & Location -->
+      <div class="absolute bottom-0 left-0 right-0 z-10 px-page-margin pb-gutter-xl flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center rounded-full bg-surface-card/90 text-on-surface border border-outline-variant px-3 py-1 font-body text-label-md tabular-nums" data-design-text-token="label-md">
+            3.078 MDPL
+          </span>
+        </div>
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Gunung Ciremai</h1>
+        <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+          Kuningan &amp; Majalengka, Jawa Barat
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-xl pb-28 grid grid-cols-1 lg:grid-cols-12 gap-section items-start">
+
+      <!-- Left Column (Main Content) -->
+      <div class="lg:col-span-7 flex flex-col gap-section">
+
+        <!-- Mountain Overview -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Tentang Gunung</h2>
+            <span class="inline-flex items-center rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-body text-label-md" data-design-text-token="label-md">
+              Info Dasar
+            </span>
+          </div>
+
+          <div class="bg-surface-card border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+            <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+              Gunung Ciremai adalah gunung berapi kerucut tertinggi di Jawa Barat yang berdiri di perbatasan Kabupaten Kuningan dan Majalengka, di dalam kawasan Taman Nasional Gunung Ciremai.
+            </p>
+            <p id="overview-more" hidden class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              Puncaknya memiliki kawah ganda yang luas dengan lanskap hutan pegunungan lebat menuju sabana terbuka di ketinggian atas. Pendakian dikelola oleh Balai Taman Nasional dengan kuota harian dan registrasi resmi.
+            </p>
+            <div>
+              <button id="toggle-overview-btn" type="button" aria-expanded="false" class="inline-flex items-center gap-1 font-body text-label-lg text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-lg">Baca selengkapnya</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+              </button>
+            </div>
+
+            <!-- 4 Compact Info Items -->
+            <div class="grid grid-cols-2 gap-gutter-md pt-gutter-md border-t border-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Ketinggian (Terverifikasi)</span>
+                <span class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">3.078 MDPL</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Lokasi (Terverifikasi)</span>
+                <span class="font-body text-title-md text-on-surface" data-design-text-token="title-md">Jawa Barat</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Tipe (Terverifikasi)</span>
+                <span class="font-body text-title-md text-on-surface" data-design-text-token="title-md">Stratovolcano</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Status Pendakian</span>
+                <span class="font-body text-title-md text-on-surface" data-design-text-token="title-md">Cek informasi pengelola resmi</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Hiking Routes Section -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Jalur Pendakian</h2>
+              <span class="inline-flex items-center rounded-full bg-accent-container text-on-accent-container px-3 py-1 font-body text-label-md" data-design-text-token="label-md">
+                Data Contoh
+              </span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+              Pilih jalur sesuai pengalaman dan persiapanmu. Jarak dan durasi di bawah adalah estimasi contoh sebelum verifikasi pengelola.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md" role="radiogroup" aria-label="Pilih jalur pendakian">
+
+            <!-- Route 1: Jalur Linggarjati -->
+            <!-- COMPONENT: card-interactive -->
+            <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-route-name="Jalur Linggarjati" role="radio" aria-checked="false" tabindex="0" class="route-card bg-surface-card border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md transition-colors duration-state-change hover:border-primary cursor-pointer">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Jalur Linggarjati</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Basecamp Linggarjati, Kuningan</p>
+                </div>
+                <span class="inline-flex items-center rounded-full bg-accent-container text-on-accent-container px-3 py-1 font-body text-label-md" data-design-text-token="label-md">
+                  Sulit
+                </span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-gutter-md items-center pt-gutter-sm border-t border-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Jarak (Contoh)</span>
+                  <span class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">~10,4 km</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Durasi (Contoh)</span>
+                  <span class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">8–10 jam</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs items-end">
+                  <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Profil Elevasi</span>
+                  <svg viewBox="0 0 88 28" class="w-20 h-7 text-primary" fill="none" aria-hidden="true">
+                    <path d="M2 25 L20 20 L38 14 L56 10 L74 4 L86 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end pt-gutter-xs">
+                <button type="button" class="inline-flex items-center gap-1 font-body text-label-lg text-primary hover:underline">
+                  <span data-design-text-token="label-lg">Info Jalur</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Route 2: Jalur Palutungan (Selected by default) -->
+            <!-- COMPONENT: card-interactive -->
+            <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-route-name="Jalur Palutungan" role="radio" aria-checked="true" tabindex="0" class="route-card bg-surface-card border border-primary ring-1 ring-primary rounded-xl p-gutter-lg flex flex-col gap-gutter-md transition-colors duration-state-change cursor-pointer">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Jalur Palutungan</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Basecamp Palutungan, Kuningan</p>
+                </div>
+                <span class="inline-flex items-center rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-body text-label-md" data-design-text-token="label-md">
+                  Menengah
+                </span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-gutter-md items-center pt-gutter-sm border-t border-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Jarak (Contoh)</span>
+                  <span class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">~9,8 km</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Durasi (Contoh)</span>
+                  <span class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">7–8 jam</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs items-end">
+                  <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Profil Elevasi</span>
+                  <svg viewBox="0 0 88 28" class="w-20 h-7 text-primary" fill="none" aria-hidden="true">
+                    <path d="M2 25 L22 22 L42 17 L64 10 L86 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end pt-gutter-xs">
+                <button type="button" class="inline-flex items-center gap-1 font-body text-label-lg text-primary hover:underline">
+                  <span data-design-text-token="label-lg">Info Jalur</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Route 3: Jalur Apuy -->
+            <!-- COMPONENT: card-interactive -->
+            <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-route-name="Jalur Apuy" role="radio" aria-checked="false" tabindex="0" class="route-card bg-surface-card border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md transition-colors duration-state-change hover:border-primary cursor-pointer">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Jalur Apuy</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Basecamp Apuy, Majalengka</p>
+                </div>
+                <span class="inline-flex items-center rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-body text-label-md" data-design-text-token="label-md">
+                  Menengah
+                </span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-gutter-md items-center pt-gutter-sm border-t border-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Jarak (Contoh)</span>
+                  <span class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">~8,6 km</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Durasi (Contoh)</span>
+                  <span class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">6–7 jam</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs items-end">
+                  <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Profil Elevasi</span>
+                  <svg viewBox="0 0 88 28" class="w-20 h-7 text-primary" fill="none" aria-hidden="true">
+                    <path d="M2 24 L25 19 L48 15 L68 8 L86 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end pt-gutter-xs">
+                <button type="button" class="inline-flex items-center gap-1 font-body text-label-lg text-primary hover:underline">
+                  <span data-design-text-token="label-lg">Info Jalur</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Mountain Map Section -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Peta Gunung</h2>
+            <span class="inline-flex items-center rounded-full bg-surface-container-low text-on-surface-muted border border-outline-variant px-3 py-1 font-body text-label-md" data-design-text-token="label-md">
+              Pratinjau Ilustratif
+            </span>
+          </div>
+
+          <div class="bg-surface-card border border-outline-variant rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+            <div class="relative h-56 w-full bg-surface-container-low">
+              <!-- Illustrative Topographic Preview SVG -->
+              <svg viewBox="0 0 400 220" class="w-full h-full" aria-label="Pratinjau ilustratif lokasi Gunung Ciremai dan titik jalur">
+                <rect width="400" height="220" fill="#151E18"></rect>
+                <ellipse cx="200" cy="110" rx="165" ry="86" stroke="#2D3B31" stroke-width="1.5" fill="none"></ellipse>
+                <ellipse cx="200" cy="110" rx="122" ry="62" stroke="#3A5442" stroke-width="1.2" fill="none" stroke-dasharray="4 4"></ellipse>
+                <ellipse cx="200" cy="110" rx="74" ry="38" stroke="#8BCB9D" stroke-width="1.2" stroke-opacity="0.55" fill="none"></ellipse>
+                <ellipse cx="200" cy="110" rx="34" ry="18" stroke="#21B66F" stroke-width="1.5" fill="#183827"></ellipse>
+                <!-- Route lines -->
+                <path d="M96 168 Q145 140 198 112" stroke="#21B66F" stroke-width="2.2" stroke-dasharray="5 3" fill="none"></path>
+                <path d="M296 172 Q250 142 204 112" stroke="#21B66F" stroke-width="2.2" stroke-dasharray="5 3" fill="none"></path>
+                <path d="M312 62 Q255 86 204 108" stroke="#8BCB9D" stroke-width="2" stroke-dasharray="5 3" fill="none"></path>
+                <!-- Basecamp Markers -->
+                <circle cx="96" cy="168" r="5" fill="#F0F3EF" stroke="#21B66F" stroke-width="2"></circle>
+                <text x="56" y="188" font-family="Inter, sans-serif" font-size="11" fill="#A3AEA5">BC Apuy</text>
+                <circle cx="296" cy="172" r="5" fill="#F0F3EF" stroke="#21B66F" stroke-width="2"></circle>
+                <text x="258" y="192" font-family="Inter, sans-serif" font-size="11" fill="#A3AEA5">BC Palutungan</text>
+                <circle cx="312" cy="62" r="5" fill="#F0F3EF" stroke="#8BCB9D" stroke-width="2"></circle>
+                <text x="272" y="48" font-family="Inter, sans-serif" font-size="11" fill="#A3AEA5">BC Linggarjati</text>
+                <!-- Summit Marker -->
+                <circle cx="200" cy="110" r="6" fill="#E6A86B" stroke="#101713" stroke-width="2"></circle>
+                <text x="150" y="88" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="#F0F3EF">Puncak 3.078 mdpl</text>
+              </svg>
+            </div>
+
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+                Ilustrasi letak Kuningan &amp; Majalengka serta posisi basecamp. Buka peta GPX resmi dari administrator untuk melihat rute detail dan titik pos.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <!-- COMPONENT: button-with-icon -->
+                <a href="../gpx-peta/GpxPeta.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2.5 font-body text-label-lg transition-colors duration-state-change hover:bg-primary-hover">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+                  <span data-design-text-token="label-lg">Buka Peta &amp; GPX Resmi</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Column (Quick Info, Weather Preview & Important Information) -->
+      <div class="lg:col-span-5 flex flex-col gap-section">
+
+        <!-- Quick Information Card -->
+        <section class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Ringkasan Cepat</h2>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline-variant rounded-xl p-gutter-xl grid grid-cols-2 gap-gutter-lg shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-[20px] mt-0.5" aria-hidden="true">landscape</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Ketinggian</span>
+                <span class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">3.078 MDPL</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-[20px] mt-0.5" aria-hidden="true">alt_route</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Jalur Tersedia</span>
+                <span class="font-body text-title-md text-on-surface" data-design-text-token="title-md">3 jalur utama</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-[20px] mt-0.5" aria-hidden="true">schedule</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Estimasi Durasi</span>
+                <span class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">7–10 jam (contoh)</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-[20px] mt-0.5" aria-hidden="true">location_on</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Lokasi</span>
+                <span class="font-body text-title-md text-on-surface" data-design-text-token="title-md">Kuningan &amp; Majalengka</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Weather Preview Section -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Cuaca Gunung</h2>
+            <span class="inline-flex items-center rounded-full bg-accent-container text-on-accent-container px-3 py-1 font-body text-label-md" data-design-text-token="label-md">
+              Data Contoh
+            </span>
+          </div>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Cerah Berawan</h3>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Data Contoh (Demonstrasi) · Diperbarui 06:30 WIB</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-[26px]" aria-hidden="true">partly_cloudy_day</span>
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">14°C</span>
+              </div>
+            </header>
+
+            <div class="grid grid-cols-2 gap-gutter-md py-gutter-md border-y border-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Peluang Hujan</span>
+                <span class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">15%</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Kecepatan Angin</span>
+                <span class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">12 km/j</span>
+              </div>
+            </div>
+
+            <a href="../cuaca-gunung/CuacaGunung.html" class="inline-flex items-center justify-center rounded-full bg-surface-card text-primary border border-outline-variant px-5 py-2.5 font-body text-label-lg transition-colors duration-state-change hover:bg-surface-container-low">
+              <span data-design-text-token="label-lg">Lihat Prakiraan Lengkap</span>
+            </a>
+          </article>
+        </section>
+
+        <!-- Important Information Section -->
+        <section class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Informasi Penting</h2>
+
+          <div class="bg-surface-card border border-outline-variant rounded-xl divide-y divide-outline-variant shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+            <div class="p-gutter-lg flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-primary text-[20px] mt-0.5" aria-hidden="true">app_registration</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-body text-title-md text-on-surface" data-design-text-token="title-md">Persyaratan Registrasi</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Pendaftaran daring wajib dilakukan sebelum kedatangan di basecamp.</p>
+              </div>
+            </div>
+
+            <div class="p-gutter-lg flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-primary text-[20px] mt-0.5" aria-hidden="true">badge</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-body text-title-md text-on-surface" data-design-text-token="title-md">Izin Pendakian Resmi</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">SIMAKSI diterbitkan melalui pengelola Taman Nasional Gunung Ciremai.</p>
+              </div>
+            </div>
+
+            <div class="p-gutter-lg flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-primary text-[20px] mt-0.5" aria-hidden="true">call</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-body text-title-md text-on-surface" data-design-text-token="title-md">Kontak Basecamp</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Posko resmi Linggarjati, Palutungan, dan Apuy (cek nomor aktif pengelola).</p>
+              </div>
+            </div>
+
+            <div class="p-gutter-lg flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-primary text-[20px] mt-0.5" aria-hidden="true">hiking</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-body text-title-md text-on-surface" data-design-text-token="title-md">Kondisi Jalur Terkini</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Pantau pembaruan penutupan sementara atau perbaikan jalur dari pengelola.</p>
+              </div>
+            </div>
+
+            <div class="p-gutter-lg flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-primary text-[20px] mt-0.5" aria-hidden="true">health_and_safety</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-body text-title-md text-on-surface" data-design-text-token="title-md">Pengumuman Keselamatan</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Bawa perlengkapan hangat, senter kepala, dan patuhi batas aman kawah.</p>
+              </div>
+            </div>
+
+            <a href="#pengelola-resmi" class="p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change">
+              <div class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-primary text-[20px] mt-0.5" aria-hidden="true">open_in_new</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-body text-title-md text-on-surface" data-design-text-token="title-md">Tautan Pengelola Resmi</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Balai Taman Nasional Gunung Ciremai (BTNGC)</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- Source & Verification Status Card -->
+          <div class="bg-surface-card border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Sumber &amp; Status Informasi</h3>
+              <span class="font-body text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">Diperbarui 13 Des 2026</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs">
+              <div class="rounded-md bg-primary-container/60 border border-outline-variant px-3 py-2 flex items-center justify-between gap-gutter-xs">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Ketinggian &amp; Tipe Gunung</span>
+                <span class="font-body text-label-sm text-on-primary-container" data-design-text-token="label-sm">Terverifikasi</span>
+              </div>
+              <div class="rounded-md bg-surface-container-low border border-outline-variant px-3 py-2 flex items-center justify-between gap-gutter-xs">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Jarak &amp; Durasi Jalur</span>
+                <span class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Estimasi</span>
+              </div>
+              <div class="rounded-md bg-accent-container/60 border border-outline-variant px-3 py-2 flex items-center justify-between gap-gutter-xs">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Pratinjau Cuaca Gunung</span>
+                <span class="font-body text-label-sm text-on-accent-container" data-design-text-token="label-sm">Data Contoh</span>
+              </div>
+              <div class="rounded-md bg-surface-container-low border border-outline-variant px-3 py-2 flex items-center justify-between gap-gutter-xs">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Status Buka/Tutup Jalur</span>
+                <span class="font-body text-label-sm text-primary" data-design-text-token="label-sm">Perlu Verifikasi BTNGC</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- Fixed Bottom Primary Action Bar -->
+    <div class="fixed bottom-0 left-0 right-0 z-30 bg-surface-card border-t border-outline-variant shadow-[0_-4px_20px_rgba(0,0,0,0.32)]">
+      <div class="max-w-5xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="hidden sm:flex flex-col">
+          <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Jalur terpilih</span>
+          <span id="selected-route-label" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Jalur Palutungan</span>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <a href="../rencana/Rencana.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-8 py-3.5 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98]">
+          <span data-design-text-token="label-lg">Buat Rencana Pendakian</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var favBtn = document.getElementById('hero-fav-btn');
+      if (favBtn) {
+        favBtn.addEventListener('click', function () {
+          var isFav = favBtn.getAttribute('aria-pressed') === 'true';
+          var nextFav = !isFav;
+          favBtn.setAttribute('aria-pressed', nextFav ? 'true' : 'false');
+          var icon = favBtn.querySelector('.material-symbols-outlined');
+          if (nextFav) {
+            favBtn.classList.remove('text-on-surface-muted');
+            favBtn.classList.add('text-primary');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 1, 'wght' 300";
+          } else {
+            favBtn.classList.remove('text-primary');
+            favBtn.classList.add('text-on-surface-muted');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 0, 'wght' 300";
+          }
+        });
+      }
+
+      var toggleBtn = document.getElementById('toggle-overview-btn');
+      var moreText = document.getElementById('overview-more');
+      if (toggleBtn && moreText) {
+        toggleBtn.addEventListener('click', function () {
+          var expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+          var next = !expanded;
+          toggleBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
+          moreText.hidden = !next;
+          var label = toggleBtn.querySelector('[data-design-text-token]');
+          var icon = toggleBtn.querySelector('.material-symbols-outlined');
+          if (label) label.textContent = next ? 'Tutup ringkasan' : 'Baca selengkapnya';
+          if (icon) icon.textContent = next ? 'expand_less' : 'expand_more';
+        });
+      }
+
+      var routeCards = document.querySelectorAll('.route-card');
+      var selectedLabel = document.getElementById('selected-route-label');
+      routeCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          routeCards.forEach(function (c) {
+            c.setAttribute('aria-checked', 'false');
+            c.classList.remove('border-primary', 'ring-1', 'ring-primary');
+            c.classList.add('border-outline-variant');
+          });
+          card.setAttribute('aria-checked', 'true');
+          card.classList.remove('border-outline-variant');
+          card.classList.add('border-primary', 'ring-1', 'ring-primary');
+          if (selectedLabel) {
+            selectedLabel.textContent = card.getAttribute('data-route-name') || '';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

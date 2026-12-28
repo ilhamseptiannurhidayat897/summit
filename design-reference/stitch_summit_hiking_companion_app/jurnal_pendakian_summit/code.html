@@ -1,0 +1,1110 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jurnal Pendakian — SUMMIT</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg-main': '#101713',
+        'bg-secondary': '#151E18',
+        'surface-elevated': '#24342A',
+        'primary-green': '#21B66F',
+        'primary-hover': '#28C97C',
+        'soft-green': '#8BCB9D',
+        'text-primary': '#F0F3EF',
+        'text-secondary': '#A3AEA5',
+        'text-muted': '#78847B',
+        'border-subtle': '#2D3B31',
+        'forest-green': '#21B66F',
+        'sage-green': '#8BCB9D',
+        'warm-cream': '#101713',
+        'soft-white': '#F0F3EF',
+        'earth-orange': '#E6A86B',
+        'charcoal': '#101713',
+        'muted-gray': '#78847B',
+        'primary': '#21B66F',
+        'on-primary': '#071A10',
+        'primary-container': '#183827',
+        'on-primary-container': '#8BCB9D',
+        'secondary': '#8BCB9D',
+        'on-secondary': '#0A1E13',
+        'secondary-container': '#1E3026',
+        'on-secondary-container': '#CFE8D5',
+        'accent': '#E6A86B',
+        'on-accent': '#241404',
+        'accent-container': '#2D2216',
+        'on-accent-container': '#F3C796',
+        'surface': '#101713',
+        'surface-card': '#19231D',
+        'surface-container-low': '#151E18',
+        'surface-container': '#24342A',
+        'on-surface': '#F0F3EF',
+        'on-surface-muted': '#A3AEA5',
+        'outline': '#78847B',
+        'outline-variant': '#2D3B31',
+        'success': '#21B66F',
+        'on-success': '#071A10',
+        'warning': '#E6A86B',
+        'on-warning': '#241404',
+        'error': '#E57373',
+        'on-error': '#260909',
+        'error-container': '#341B1B',
+        'on-error-container': '#F4BABA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '23px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-5xl mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- App Header (Shell Parity) -->
+    <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur-sm border-b border-outline-variant px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">landscape</span>
+        </span>
+        <span class="font-headline text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">SUMMIT</span>
+      </div>
+
+      <nav aria-label="Navigasi desktop" class="hidden md:flex items-center gap-1 bg-surface-container-low border border-outline-variant rounded-full p-1">
+        <a href="../beranda/Beranda.html" class="rounded-full text-on-surface-muted hover:text-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Beranda</a>
+        <a href="../jelajah/Jelajah.html" class="rounded-full text-on-surface-muted hover:text-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Jelajah</a>
+        <a href="../rencana/Rencana.html" class="rounded-full text-on-surface-muted hover:text-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Rencana</a>
+        <a href="#jurnal" aria-current="page" class="rounded-full bg-primary text-on-primary px-4 py-1.5 font-body text-label-md">Jurnal</a>
+        <a href="../profil/Profil.html" class="rounded-full text-on-surface-muted hover:text-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Profil</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi jurnal pendakian" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card text-on-surface border border-outline-variant transition-colors duration-state-change hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+        </button>
+        <a href="../profil/Profil.html" aria-label="Profil Pendaki" class="inline-flex items-center justify-center w-10 h-10 rounded-full overflow-hidden border border-outline-variant bg-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSdxmWgkrdDKtFMGuB1IesbdAUegBbF3H9N2QYG0UMq5i-n0Og50UXN8Aqaep13oljkcMz_YrNUdrQEo8BVtI8f6Lo53e5171fXEI9SdSL_0C9yWpt9KYYy1ipXnxhWHESUoj2cveIKH7wCAv332lpcUKfWMwUtF8__iZ2--J9rvztgduJVMEyvcjfJ5nfkpYPHHByPqzHSlD5JPqqMr2a7Y_nG83OnHw-tuCdmbHfZlk4lAgGdQU" alt="Foto profil pendaki" class="w-full h-full object-cover">
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-xl pb-28 flex flex-col gap-section">
+
+      <!-- Page Header -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Jurnal Pendakian</h1>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+            Simpan setiap cerita dan perjalanan di setiap puncak.
+          </p>
+        </div>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button id="open-create-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full md:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3 font-body text-label-lg transition-colors duration-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98]">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_note</span>
+          <span data-design-text-token="label-lg">Tulis Jurnal</span>
+        </button>
+      </section>
+
+      <!-- Feedback Banners: Loading & Success -->
+      <div id="journal-loading" hidden aria-live="polite" class="rounded-xl bg-surface-card border border-outline-variant p-gutter-lg flex items-center gap-gutter-md">
+        <span class="material-symbols-outlined shrink-0 text-primary text-[20px]" aria-hidden="true">sync</span>
+        <span id="journal-loading-text" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Menyimpan jurnal pendakian...</span>
+      </div>
+
+      <div id="journal-success" hidden aria-live="polite" class="rounded-xl bg-primary-container text-on-primary-container border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined shrink-0 text-[20px]" aria-hidden="true">check_circle</span>
+          <span id="journal-success-text" class="font-body text-body-md" data-design-text-token="body-md">Jurnal pendakian berhasil disimpan.</span>
+        </div>
+        <button id="dismiss-journal-success" type="button" aria-label="Tutup pemberitahuan" class="text-on-primary-container hover:opacity-80">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Journal Statistics -->
+      <section aria-labelledby="stats-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="stats-heading" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Ringkasan Perjalanan</h2>
+          <span class="inline-flex items-center rounded-full bg-surface-container-low text-on-surface-muted border border-outline-variant px-2.5 py-0.5 font-body text-label-sm" data-design-text-token="label-sm">
+            Data Contoh
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="bg-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Total pendakian</span>
+            <span id="stat-total-climbs" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">12</span>
+          </div>
+          <div class="bg-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Gunung dikunjungi</span>
+            <span id="stat-total-mountains" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">7</span>
+          </div>
+          <div class="bg-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Total jurnal</span>
+            <span id="stat-total-journals" class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">4</span>
+          </div>
+          <div class="bg-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Foto dokumentasi</span>
+            <span id="stat-total-photos" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">21</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Journal -->
+      <section aria-labelledby="featured-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="featured-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Jurnal Pilihan</h2>
+          <span class="inline-flex items-center rounded-full bg-accent-container text-on-accent-container px-2.5 py-0.5 font-body text-label-sm" data-design-text-token="label-sm">
+            Data Contoh
+          </span>
+        </div>
+
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline-variant rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.28)] grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-6 relative min-h-60 bg-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2lmwMTx7y3Bpsxi_VnHilQVcOXLEXokCNkTGZ9OORGK_L81ACDwSjDFKUgEUND2yQfWzrqmLlIIBsrRO9en2skoQFjcEabJzQ-f0AheOTq-vBH8L-hEx49Cw0EHNrbdgTLbzDD-76FURB_MixuEJkwwm8aTi34VlqDhaqg4AXj9y5q113Bz2IMX7OPoBlbGpBWaQO3FzKaRv1ufcpl0GXhjcEtgd4rzc2RlZlWh-PE9Dvaoelac4l" alt="Pemandangan pagi dari jalur pendakian Gunung Ciremai" class="w-full h-full object-cover">
+            <span class="absolute top-gutter-md left-gutter-md inline-flex items-center gap-1 rounded-full bg-surface-card text-on-surface border border-outline-variant px-3 py-1 font-body text-label-md" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">auto_stories</span>
+              <span>Sorotan Editorial</span>
+            </span>
+          </div>
+
+          <div class="lg:col-span-6 p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm text-on-surface-muted">
+                <span class="font-body text-label-md tabular-nums" data-design-text-token="label-md">14–15 Okt 2026</span>
+                <span aria-hidden="true">·</span>
+                <span class="inline-flex items-center gap-1 font-body text-label-md tabular-nums" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_library</span>
+                  <span>8 Foto</span>
+                </span>
+              </div>
+
+              <h3 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                Kabut Pagi di Atap Jawa Barat: Gunung Ciremai
+              </h3>
+              <p class="font-body text-body-sm text-primary text-balance" data-design-text-token="body-sm">
+                Gunung Ciremai · Kuningan &amp; Majalengka, Jawa Barat
+              </p>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty max-w-prose" data-design-text-token="body-md">
+                Langkah pelan melewati tanjakan akar di Jalur Palutungan terbayar lunas saat matahari terbit menyibak lautan awan di bibir kawah Ciremai.
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between pt-gutter-md border-t border-outline-variant">
+              <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Jalur Palutungan</span>
+              <button type="button" data-open-detail="jurnal-ciremai" class="inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2.5 font-body text-label-lg transition-colors duration-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-lg">Baca Cerita</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Create / Edit Journal Drawer/Panel (Hidden by default, opens on "Tulis Jurnal" or "Edit Jurnal") -->
+      <section id="journal-form-section" hidden aria-labelledby="journal-form-title" class="bg-surface-card border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-xl shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+        <div class="flex items-start justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h2 id="journal-form-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Tulis Jurnal Baru</h2>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Catat rute, cerita perjalanan, dan dokumentasi pendakianmu.</p>
+          </div>
+          <button id="close-form-btn" type="button" aria-label="Tutup formulir jurnal" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant text-on-surface-muted hover:text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="journal-form" class="flex flex-col gap-gutter-lg">
+          <input type="hidden" id="form-journal-id" value>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="md:col-span-2 flex flex-col gap-1.5">
+              <label for="input-judul" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Judul jurnal</label>
+              <input id="input-judul" type="text" required placeholder="Contoh: Menyambut Fajar di Puncak Ciremai" class="w-full rounded-md border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="input-gunung" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Pilih gunung</label>
+              <select id="input-gunung" class="w-full rounded-md border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                <option value="Gunung Ciremai">Gunung Ciremai</option>
+                <option value="Gunung Prau">Gunung Prau</option>
+                <option value="Gunung Papandayan">Gunung Papandayan</option>
+                <option value="Gunung Gede">Gunung Gede</option>
+                <option value="Gunung Lawu">Gunung Lawu</option>
+                <option value="Gunung Sindoro">Gunung Sindoro</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="input-lokasi" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Lokasi pendakian</label>
+              <input id="input-lokasi" type="text" required value="Kuningan, Jawa Barat" placeholder="Kabupaten, Provinsi" class="w-full rounded-md border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="input-tanggal" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Tanggal pendakian</label>
+              <input id="input-tanggal" type="date" required value="2026-12-12" class="w-full rounded-md border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="input-jalur" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Pilih jalur pendakian</label>
+              <select id="input-jalur" class="w-full rounded-md border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                <option value="Jalur Palutungan">Jalur Palutungan</option>
+                <option value="Jalur Linggarjati">Jalur Linggarjati</option>
+                <option value="Jalur Apuy">Jalur Apuy</option>
+                <option value="Jalur Patak Banteng">Jalur Patak Banteng</option>
+                <option value="Jalur Camp David">Jalur Camp David</option>
+                <option value="Jalur Gunung Putri">Jalur Gunung Putri</option>
+                <option value="Jalur Cemoro Sewu">Jalur Cemoro Sewu</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="input-cerita" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Cerita perjalanan</label>
+            <textarea id="input-cerita" rows="4" required placeholder="Ceritakan suasana jalur, kondisi cuaca, dan momen terbaik selama pendakian..." class="w-full rounded-md border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-1.5">
+              <label for="input-pengalaman" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Pengalaman menarik</label>
+              <input id="input-pengalaman" type="text" placeholder="Contoh: Bertemu elang jawa di sekitar Pos 5" class="w-full rounded-md border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="input-catatan" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Catatan penting</label>
+              <input id="input-catatan" type="text" placeholder="Contoh: Sumber air terbatas setelah Pos 3" class="w-full rounded-md border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+            </div>
+          </div>
+
+          <!-- Upload Foto Dokumentasi -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Upload foto dokumentasi</span>
+              <label for="input-fotos" class="cursor-pointer inline-flex items-center gap-1.5 rounded-full bg-surface-container-low text-on-surface border border-outline-variant px-3.5 py-1.5 font-body text-label-md hover:bg-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_photo_alternate</span>
+                <span data-design-text-token="label-md">Pilih Foto</span>
+              </label>
+              <input id="input-fotos" type="file" accept="image/*" multiple class="sr-only">
+            </div>
+
+            <div id="form-photo-preview" class="grid grid-cols-3 sm:grid-cols-5 gap-gutter-sm"></div>
+          </div>
+
+          <!-- Tambahkan Tag -->
+          <div class="flex flex-col gap-gutter-sm">
+            <label for="input-tag" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Tambahkan tag</label>
+            <div class="flex gap-gutter-sm">
+              <input id="input-tag" type="text" placeholder="Ketik tag lalu tekan Tambah (mis. Sunrise, Teknis)" class="flex-1 rounded-md border border-outline-variant bg-surface px-3.5 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+              <button id="add-tag-btn" type="button" class="rounded-full bg-surface-container-low text-on-surface border border-outline-variant px-4 py-2 font-body text-label-md hover:bg-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Tambah</span>
+              </button>
+            </div>
+            <div id="form-tags-list" class="flex flex-wrap gap-gutter-xs"></div>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+            <button id="save-draft-btn" type="button" class="inline-flex items-center justify-center rounded-full bg-surface-card text-on-surface border border-outline-variant px-5 py-2.5 font-body text-label-lg transition-colors duration-state-change hover:bg-surface-container-low">
+              <span data-design-text-token="label-lg">Simpan sebagai Draft</span>
+            </button>
+            <button id="save-journal-btn" type="submit" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-6 py-2.5 font-body text-label-lg transition-colors duration-state-change hover:bg-primary-hover">
+              <span data-design-text-token="label-lg">Simpan Jurnal</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Search, Filters & Journal Collection -->
+      <section aria-labelledby="collection-heading" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <h2 id="collection-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Koleksi Jurnal</h2>
+          <span id="collection-count" class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">4 jurnal ditampilkan</span>
+        </div>
+
+        <!-- Search and Filters Bar -->
+        <div class="bg-surface-card border border-outline-variant rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="relative">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="search-journal" type="search" placeholder="Cari nama gunung atau judul jurnal..." aria-label="Cari jurnal berdasarkan nama gunung atau judul" class="w-full rounded-full border border-outline-variant bg-surface pl-10 pr-4 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+            <select id="filter-year" aria-label="Filter berdasarkan tahun" class="rounded-full border border-outline-variant bg-surface px-3.5 py-2 font-body text-label-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="all">Semua Tahun</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+            </select>
+
+            <select id="filter-mountain" aria-label="Filter berdasarkan gunung" class="rounded-full border border-outline-variant bg-surface px-3.5 py-2 font-body text-label-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="all">Semua Gunung</option>
+              <option value="Gunung Ciremai">Gunung Ciremai</option>
+              <option value="Gunung Prau">Gunung Prau</option>
+              <option value="Gunung Papandayan">Gunung Papandayan</option>
+              <option value="Gunung Gede">Gunung Gede</option>
+              <option value="Gunung Lawu">Gunung Lawu</option>
+            </select>
+
+            <select id="sort-journals" aria-label="Urutkan jurnal" class="rounded-full border border-outline-variant bg-surface px-3.5 py-2 font-body text-label-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="newest">Terbaru</option>
+              <option value="oldest">Terlama</option>
+            </select>
+
+            <!-- COMPONENT: chip-action -->
+            <button id="filter-favorite-btn" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" aria-pressed="false" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-outline-variant bg-surface-card px-3.5 py-2 font-body text-label-md text-on-surface transition-colors duration-state-change hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">favorite</span>
+              <span data-design-text-token="label-md">Favorit</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Journal Cards Grid -->
+        <div id="journal-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch"></div>
+
+        <!-- Empty State -->
+        <div id="journal-empty-state" hidden class="bg-surface-card border border-outline-variant rounded-xl p-gutter-xl py-12 flex flex-col items-center text-center gap-gutter-md">
+          <!-- Minimalist Mountain Illustration -->
+          <svg width="96" height="64" viewBox="0 0 96 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="8" width="88" height="48" rx="12" fill="#151E18" stroke="#2D3B31"></rect>
+            <path d="M18 48L38 22L52 38L62 28L78 48H18Z" fill="#8BCB9D" fill-opacity="0.25"></path>
+            <path d="M18 48L38 22L52 38L62 28L78 48" stroke="#21B66F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="69" cy="20" r="4" fill="#E6A86B"></circle>
+          </svg>
+          <div class="flex flex-col gap-gutter-xs max-w-sm">
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Belum ada cerita pendakian.</h3>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              Mulai abadikan pengalaman pendakian pertamamu.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+            <button id="empty-create-btn" type="button" class="inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2.5 font-body text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Buat Jurnal Pertama</span>
+            </button>
+            <button id="reset-filters-btn" hidden type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-low text-on-surface border border-outline-variant px-4 py-2.5 font-body text-label-md hover:bg-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Reset Filter</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Journal Detail Reader Section (Opens when user clicks "Baca Cerita" or a card) -->
+      <article id="journal-detail-section" hidden aria-labelledby="detail-title" class="bg-surface-card border border-outline-variant rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.28)] flex flex-col">
+        <div class="relative h-64 sm:h-80 bg-surface-container-low">
+          <img id="detail-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrB2lmwMTx7y3Bpsxi_VnHilQVcOXLEXokCNkTGZ9OORGK_L81ACDwSjDFKUgEUND2yQfWzrqmLlIIBsrRO9en2skoQFjcEabJzQ-f0AheOTq-vBH8L-hEx49Cw0EHNrbdgTLbzDD-76FURB_MixuEJkwwm8aTi34VlqDhaqg4AXj9y5q113Bz2IMX7OPoBlbGpBWaQO3FzKaRv1ufcpl0GXhjcEtgd4rzc2RlZlWh-PE9Dvaoelac4l" alt="Foto sampul jurnal pendakian" class="w-full h-full object-cover">
+          <div class="absolute top-gutter-md left-gutter-md right-gutter-md flex items-center justify-between">
+            <button id="close-detail-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-card text-on-surface border border-outline-variant px-3.5 py-1.5 font-body text-label-md hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-md">Kembali</span>
+            </button>
+            <button id="detail-fav-btn" type="button" aria-label="Tandai jurnal favorit" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-card text-on-surface border border-outline-variant hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="p-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm border-b border-outline-variant pb-gutter-lg">
+            <div class="flex flex-wrap items-center gap-gutter-sm text-on-surface-muted">
+              <span id="detail-mountain-loc" class="font-body text-label-lg text-primary" data-design-text-token="label-lg">Gunung Ciremai · Kuningan &amp; Majalengka</span>
+              <span aria-hidden="true">·</span>
+              <span id="detail-date" class="font-body text-label-md tabular-nums" data-design-text-token="label-md">14–15 Okt 2026</span>
+              <span aria-hidden="true">·</span>
+              <span id="detail-route" class="font-body text-label-md" data-design-text-token="label-md">Jalur Palutungan</span>
+            </div>
+            <h2 id="detail-title" class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Kabut Pagi di Atap Jawa Barat: Gunung Ciremai
+            </h2>
+            <div id="detail-tags" class="flex flex-wrap gap-gutter-xs pt-1"></div>
+          </div>
+
+          <!-- Full Story -->
+          <div class="flex flex-col gap-gutter-md max-w-prose">
+            <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Cerita Perjalanan</h3>
+            <p id="detail-story" class="font-body text-body-lg text-on-surface text-pretty"></p>
+          </div>
+
+          <!-- Highlights & Important Notes -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs text-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">star</span>
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Pengalaman &amp; Kesan</span>
+              </div>
+              <p id="detail-experience" class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md"></p>
+            </div>
+
+            <div class="rounded-lg bg-accent-container/60 border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs text-on-accent-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Catatan Penting</span>
+              </div>
+              <p id="detail-notes" class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md"></p>
+            </div>
+          </div>
+
+          <!-- Photo Gallery -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Galeri Dokumentasi</h3>
+            <div id="detail-gallery" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm"></div>
+          </div>
+
+          <!-- Edit & Delete Actions -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-lg border-t border-outline-variant">
+            <button id="detail-edit-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-card text-on-surface border border-outline-variant px-5 py-2.5 font-body text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              <span data-design-text-token="label-lg">Edit Jurnal</span>
+            </button>
+            <button id="detail-delete-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-card text-error border border-outline-variant px-5 py-2.5 font-body text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+              <span data-design-text-token="label-lg">Hapus Jurnal</span>
+            </button>
+          </div>
+
+          <!-- Delete Confirmation Box -->
+          <div id="delete-confirm-box" hidden class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+              Yakin ingin menghapus jurnal ini secara permanen?
+            </p>
+            <div class="flex items-center gap-gutter-sm">
+              <button id="cancel-delete-btn" type="button" class="rounded-full bg-surface-card text-on-surface border border-outline-variant px-4 py-2 font-body text-label-md hover:bg-surface-container">
+                <span data-design-text-token="label-md">Batal</span>
+              </button>
+              <button id="confirm-delete-btn" type="button" class="rounded-full bg-error text-on-error px-4 py-2 font-body text-label-md hover:opacity-90">
+                <span data-design-text-token="label-md">Ya, Hapus</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Shell Parity) -->
+    <nav aria-label="Navigasi utama" class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-surface-card border-t border-outline-variant shadow-[0_-4px_20px_rgba(0,0,0,0.32)]">
+      <div class="max-w-5xl mx-auto px-gutter-sm py-gutter-sm grid grid-cols-5 items-center">
+        <a href="../beranda/Beranda.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Beranda</span>
+        </a>
+        <a href="../jelajah/Jelajah.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Jelajah</span>
+        </a>
+        <a href="../rencana/Rencana.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">event_note</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Rencana</span>
+        </a>
+        <a href="#jurnal" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1 text-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 400;">book_2</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Jurnal</span>
+        </a>
+        <a href="../profil/Profil.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Profil</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script data-stitch-original-script="60fa437ceb9d4e57===../../images/gunung_ciremai.jpg|||c765c8edfc777ec9===../../images/journal_hiking.jpg|||56c0f61f462459fc===../../images/hero_merbabu.jpg|||93dad2216916ddd3===../../images/gunung_prau.jpg|||97ea21efd9c70631===../../images/gunung_sindoro.jpg|||edf25ea1aa19a473===../../images/gunung_papandayan.jpg|||2f4da1844de32578===../../images/gunung_gede.jpg|||60fa437ceb9d4e57===../../images/gunung_ciremai.jpg|||93dad2216916ddd3===../../images/gunung_prau.jpg|||edf25ea1aa19a473===../../images/gunung_papandayan.jpg|||2f4da1844de32578===../../images/gunung_gede.jpg|||155ecb2186343ec1===../../images/gunung_lawu.jpg|||97ea21efd9c70631===../../images/gunung_sindoro.jpg|||c765c8edfc777ec9===../../images/journal_hiking.jpg|||c765c8edfc777ec9===../../images/journal_hiking.jpg|||c765c8edfc777ec9===../../images/journal_hiking.jpg|||c765c8edfc777ec9===../../images/journal_hiking.jpg|||c765c8edfc777ec9===../../images/journal_hiking.jpg">
+    (function () {
+      var journals = [
+        {
+          id: 'jurnal-ciremai',
+          title: 'Kabut Pagi di Atap Jawa Barat: Gunung Ciremai',
+          mountain: 'Gunung Ciremai',
+          location: 'Kuningan & Majalengka, Jawa Barat',
+          date: '2026-10-14',
+          dateLabel: '14–15 Okt 2026',
+          route: 'Jalur Palutungan',
+          excerpt: 'Langkah pelan melewati tanjakan akar di Jalur Palutungan terbayar lunas saat matahari terbit menyibak lautan awan.',
+          story: 'Perjalanan dimulai dari Basecamp Palutungan pukul 07.30 WIB dengan cuaca cerah berawan. Jalur hutan tropis yang teduh menemani hingga Pos Cigowong, sebelum tanjakan mulai terasa menantang selepas Pos Sanghiang Ropoh. Kami mendirikan tenda di Pasanggrahan untuk beristirahat sebelum summit attack pukul 03.00 WIB. Saat tiba di bibir kawah puncak, angin pagi terasa sejuk dan pemandangan hamparan awan ke arah Cirebon terlihat begitu tenang.',
+          experience: 'Rating Pribadi: 5/5 — Momen matahari terbit di bibir kawah dan suasana tenang di camp Pasanggrahan.',
+          notes: 'Bawa persediaan air yang cukup dari bawah karena sumber air terakhir berada di sekitar Pos Cigowong (Data Contoh).',
+          photos: ['https://lh3.googleusercontent.com/aida/ALJJyrB2lmwMTx7y3Bpsxi_VnHilQVcOXLEXokCNkTGZ9OORGK_L81ACDwSjDFKUgEUND2yQfWzrqmLlIIBsrRO9en2skoQFjcEabJzQ-f0AheOTq-vBH8L-hEx49Cw0EHNrbdgTLbzDD-76FURB_MixuEJkwwm8aTi34VlqDhaqg4AXj9y5q113Bz2IMX7OPoBlbGpBWaQO3FzKaRv1ufcpl0GXhjcEtgd4rzc2RlZlWh-PE9Dvaoelac4l', 'https://lh3.googleusercontent.com/aida/ALJJyrDEcpx8SmXtfyVXCRefVbp_5dnWem9ZWFesp0zngDFk-1NXbg2a3YsioObiGUcsbx6o326HQs4M4Mv92omOuPE0L9TJV8Ww-zWenJgQm3Erjp-FDVEg6uci40nrVhETcPtqAI6EGw3ktoB3lsIZpjicAY48QX868OCdRgwtlUOUxINWTOzy6Rn71b09lblnvqR5ygICn_SAw_iA_XhBuQtj3dOtI2c0qaeIggyrPFXgP8LhwSzLUVw_', 'https://lh3.googleusercontent.com/aida/ALJJyrDnPhTZsAMMi9njnsPZdSQK06buiGQ21Y8Pf7kiPB84LVu-58nJKDbqL8G8AzxyXI7kyv171Rs_YMFXGRiJEqVk-sN1Kqj8307ae_G_4EIVOg6AERy0P9IjbNDx2XYc8B08Uun2VR8Wvy6DMvh5_5CoJXg2KO45fA7GJwhqTZSbwqiHqkAZj-WeOU9OWyiA1DPdfrxsglkNos78YPjmwvcLEmk7cO-LfCIYcdLF0T6ukLWfdH8'],
+          photoCount: 8,
+          tags: ['Atap Jabar', 'Sunrise', 'Palutungan'],
+          favorite: true,
+          draft: false
+        },
+        {
+          id: 'jurnal-prau',
+          title: 'Golden Sunrise di Padang Sabana Gunung Prau',
+          mountain: 'Gunung Prau',
+          location: 'Wonosobo, Jawa Tengah',
+          date: '2026-07-19',
+          dateLabel: '19–20 Jul 2026',
+          route: 'Jalur Patak Banteng',
+          excerpt: 'Pendakian santai akhir pekan menikmati hamparan bukit teletubbies dan siluet Sindoro-Sumbing di ufuk timur.',
+          story: 'Berangkat sore hari dari Patak Banteng, jalur tangga batu dan tanah cukup ramai namun tertata rapi. Malam di area camp terasa dingin menggigit, sehingga lapisan jaket bulu sangat membantu. Pagi harinya, langit cerah menampilkan siluet Gunung Sindoro dan Sumbing yang berjajar gagah.',
+          experience: 'Rating Pribadi: 4.8/5 — Panorama gunung kembar Sindoro-Sumbing yang jernih tanpa tertutup kabut.',
+          notes: 'Gunakan pelindung telinga dan sarung tangan karena suhu malam di sabana dapat turun drastis (Data Contoh).',
+          photos: ['https://lh3.googleusercontent.com/aida/ALJJyrDo8Nnp61L8Jp_0B6AjTe-_nKTf2Z1d8l9oXcom4frTmE5MFpHHhwnZQzITPfZFtcuOLo_aD3GIrllvcS7Nfh4Ndi0rPQwzsoiUVD26ekhH-F-Gx5DOLwUQwyxacrG_zXrSmjfLMMDlX_Pv_YH29T-bLt4WhillmdhKXyV8K1rOXHgiyOca3gHUZGSNbWNT9rcM0RrXdfhuL-bhhbloEh74GeZrrK8Nu4f_wi_p13WrgDd5yxA', 'https://lh3.googleusercontent.com/aida/ALJJyrAo9P3C1XKhDt6fLDyqHNBCl2SPRyJIm-8VO5JIxHZS-X7S_YbO1np7R77-lhCkk5N8CHrqe5fmIqUGIaO45PHuj1nhcaoUIEIH3AhgQDjMIq196Wx5vYcHQULlWRSuUqoLUB8XYQtFmZ7HsZU-qoP1osmvooSiuk83zIYa5h1LwmPxE-8DtV5FeViMjSd6YvJacM-eFzCdX87ZOMGDNkuPMHZv8quGoBC8us2tQZVIcZKq1a0u5X5R'],
+          photoCount: 6,
+          tags: ['Ramah Pemula', 'Sabana', 'Dieng'],
+          favorite: true,
+          draft: false
+        },
+        {
+          id: 'jurnal-papandayan',
+          title: 'Menyusuri Kawah Belerang & Hutan Mati Papandayan',
+          mountain: 'Gunung Papandayan',
+          location: 'Garut, Jawa Barat',
+          date: '2025-11-08',
+          dateLabel: '8–9 Nov 2025',
+          route: 'Jalur Camp David',
+          excerpt: 'Lanskap vulkanik yang unik dengan kepulan uap kawah, pohon cantigi kering di Hutan Mati, dan padang edelweiss Tegal Alun.',
+          story: 'Rute dari Camp David relatif landai dan ramah untuk pendakian santai. Kami sempat berhenti cukup lama di sekitar kawah untuk mengambil foto sebelum melanjutkan ke Pondok Saladah. Pagi berikutnya, berjalan menuju Tegal Alun terasa seperti berada di taman alam yang hening.',
+          experience: 'Rating Pribadi: 4.5/5 — Kontras warna pohon Hutan Mati dan kabut pagi di Pondok Saladah.',
+          notes: 'Siapkan masker kain atau buff saat melintasi area kawah agar bau belerang tidak mengganggu pernapasan (Data Contoh).',
+          photos: ['https://lh3.googleusercontent.com/aida/ALJJyrDatw7-rrXNrnWWYYBSCKnUKjZgKsxVsbkF4jx-lJuV400jyJbG1VU8UynNhK4DAl2yIBjzC8vYoomuEUJ8sgWDJChwq_QPkzmNp6kKl66JPvaGaUK03NL5S74x6ZP-M2o6283UlTnHRjQG8Rss31eHgnIkHUORzgTUkpQ9THptEJwoLBud9qBW_IdUMMpT0KkrtMkxfOqrUNFlKdhPiXXb4XkSJYz4_BcbcU0XP3Wr1I1tUsCjOd5putE'],
+          photoCount: 4,
+          tags: ['Kawah', 'Hutan Mati', 'Edelweiss'],
+          favorite: false,
+          draft: false
+        },
+        {
+          id: 'jurnal-gede',
+          title: 'Langkah Malam Menuju Alun-Alun Surya Kencana',
+          mountain: 'Gunung Gede',
+          location: 'Cianjur, Jawa Barat',
+          date: '2024-09-22',
+          dateLabel: '22–23 Sep 2024',
+          route: 'Jalur Gunung Putri',
+          excerpt: 'Tanjakan tanah merah yang curam menuju Surya Kencana terbayar oleh hamparan luas padang edelweiss di bawah bintang.',
+          story: 'Jalur Gunung Putri langsung menyuguhkan tanjakan konsisten sejak awal perjalanan. Setelah sekitar lima jam berjalan santai, hutan terbuka lebar memperlihatkan lembah Surya Kencana yang luas. Malam hari langit sangat bersih, ideal untuk beristirahat sebelum naik ke puncak keesokan paginya.',
+          experience: 'Rating Pribadi: 4.7/5 — Tidur di bawah langit cerah Surya Kencana.',
+          notes: 'Pastikan registrasi SIMAKSI sudah disiapkan jauh hari sebelum keberangkatan (Data Contoh).',
+          photos: ['https://lh3.googleusercontent.com/aida/ALJJyrA3uxUraAJX8l3NZXkAjnrcN6N3K-pEcmoGoH7D8dEY24m1srt_GEezSCGi2S9rxh6WU5iRExa8RG5kIVemd_FhISRNhW-D2CT3sMHtAHrTFdUuMlKmSH4GbzBUUWdSKVooyV712nte-wAzvO_nqmdWqjyr65zAou_KaT7nXK2BuT-y4TSk1pzEv16ZiqyqCddMzGhEFUXb46POZRQjEzEqKGgkpxN6_cOYuAR2Z8V3ZyvBqRM'],
+          photoCount: 3,
+          tags: ['Surya Kencana', 'Taman Nasional'],
+          favorite: false,
+          draft: false
+        }
+      ];
+
+      var mountainImages = {
+        'Gunung Ciremai': 'https://lh3.googleusercontent.com/aida/ALJJyrB2lmwMTx7y3Bpsxi_VnHilQVcOXLEXokCNkTGZ9OORGK_L81ACDwSjDFKUgEUND2yQfWzrqmLlIIBsrRO9en2skoQFjcEabJzQ-f0AheOTq-vBH8L-hEx49Cw0EHNrbdgTLbzDD-76FURB_MixuEJkwwm8aTi34VlqDhaqg4AXj9y5q113Bz2IMX7OPoBlbGpBWaQO3FzKaRv1ufcpl0GXhjcEtgd4rzc2RlZlWh-PE9Dvaoelac4l',
+        'Gunung Prau': 'https://lh3.googleusercontent.com/aida/ALJJyrDo8Nnp61L8Jp_0B6AjTe-_nKTf2Z1d8l9oXcom4frTmE5MFpHHhwnZQzITPfZFtcuOLo_aD3GIrllvcS7Nfh4Ndi0rPQwzsoiUVD26ekhH-F-Gx5DOLwUQwyxacrG_zXrSmjfLMMDlX_Pv_YH29T-bLt4WhillmdhKXyV8K1rOXHgiyOca3gHUZGSNbWNT9rcM0RrXdfhuL-bhhbloEh74GeZrrK8Nu4f_wi_p13WrgDd5yxA',
+        'Gunung Papandayan': 'https://lh3.googleusercontent.com/aida/ALJJyrDatw7-rrXNrnWWYYBSCKnUKjZgKsxVsbkF4jx-lJuV400jyJbG1VU8UynNhK4DAl2yIBjzC8vYoomuEUJ8sgWDJChwq_QPkzmNp6kKl66JPvaGaUK03NL5S74x6ZP-M2o6283UlTnHRjQG8Rss31eHgnIkHUORzgTUkpQ9THptEJwoLBud9qBW_IdUMMpT0KkrtMkxfOqrUNFlKdhPiXXb4XkSJYz4_BcbcU0XP3Wr1I1tUsCjOd5putE',
+        'Gunung Gede': 'https://lh3.googleusercontent.com/aida/ALJJyrA3uxUraAJX8l3NZXkAjnrcN6N3K-pEcmoGoH7D8dEY24m1srt_GEezSCGi2S9rxh6WU5iRExa8RG5kIVemd_FhISRNhW-D2CT3sMHtAHrTFdUuMlKmSH4GbzBUUWdSKVooyV712nte-wAzvO_nqmdWqjyr65zAou_KaT7nXK2BuT-y4TSk1pzEv16ZiqyqCddMzGhEFUXb46POZRQjEzEqKGgkpxN6_cOYuAR2Z8V3ZyvBqRM',
+        'Gunung Lawu': 'https://lh3.googleusercontent.com/aida/ALJJyrBDdmhbooepMrl2TsAy033OieaJl1p-uclOKlYkiN2BMeoCPtk7hx-kgkiV_6-Wf7uCTvw9YXTq3lpdHwQZWyV7i64pRN5SV8TlTc2eKwpWPj9rRgdvMoSBLpm8HV0RquenJNGzfjCsMiYpz0DKprxtIUoWNYCFZKwjgbvn2EW-OoGpgV04wQo7jNMG2aU1ZSnwS5JDtsK3GXRuBsGOMacxB0dsOeORfCPc5Lt9rwhcJeVS_Q',
+        'Gunung Sindoro': 'https://lh3.googleusercontent.com/aida/ALJJyrAo9P3C1XKhDt6fLDyqHNBCl2SPRyJIm-8VO5JIxHZS-X7S_YbO1np7R77-lhCkk5N8CHrqe5fmIqUGIaO45PHuj1nhcaoUIEIH3AhgQDjMIq196Wx5vYcHQULlWRSuUqoLUB8XYQtFmZ7HsZU-qoP1osmvooSiuk83zIYa5h1LwmPxE-8DtV5FeViMjSd6YvJacM-eFzCdX87ZOMGDNkuPMHZv8quGoBC8us2tQZVIcZKq1a0u5X5R'
+      };
+
+      var activeDetailId = null;
+      var onlyFavorites = false;
+      var formPhotos = ['https://lh3.googleusercontent.com/aida/ALJJyrDEcpx8SmXtfyVXCRefVbp_5dnWem9ZWFesp0zngDFk-1NXbg2a3YsioObiGUcsbx6o326HQs4M4Mv92omOuPE0L9TJV8Ww-zWenJgQm3Erjp-FDVEg6uci40nrVhETcPtqAI6EGw3ktoB3lsIZpjicAY48QX868OCdRgwtlUOUxINWTOzy6Rn71b09lblnvqR5ygICn_SAw_iA_XhBuQtj3dOtI2c0qaeIggyrPFXgP8LhwSzLUVw_'];
+      var formTags = ['Pendakian', 'SUMMIT'];
+
+      var gridEl = document.getElementById('journal-grid');
+      var emptyEl = document.getElementById('journal-empty-state');
+      var countEl = document.getElementById('collection-count');
+      var resetBtn = document.getElementById('reset-filters-btn');
+
+      var searchEl = document.getElementById('search-journal');
+      var yearEl = document.getElementById('filter-year');
+      var mountainEl = document.getElementById('filter-mountain');
+      var sortEl = document.getElementById('sort-journals');
+      var favFilterBtn = document.getElementById('filter-favorite-btn');
+
+      var formSection = document.getElementById('journal-form-section');
+      var detailSection = document.getElementById('journal-detail-section');
+      var loadingBanner = document.getElementById('journal-loading');
+      var successBanner = document.getElementById('journal-success');
+      var successText = document.getElementById('journal-success-text');
+
+      function showSuccess(msg) {
+        successText.textContent = msg;
+        successBanner.hidden = false;
+      }
+
+      document.getElementById('dismiss-journal-success').addEventListener('click', function () {
+        successBanner.hidden = true;
+      });
+
+      function updateStats() {
+        var totalPhotos = journals.reduce(function (sum, j) { return sum + (j.photoCount || j.photos.length); }, 0);
+        var uniqueMountains = {};
+        journals.forEach(function (j) { uniqueMountains[j.mountain] = true; });
+        document.getElementById('stat-total-journals').textContent = journals.length;
+        document.getElementById('stat-total-photos').textContent = totalPhotos;
+        document.getElementById('stat-total-mountains').textContent = Object.keys(uniqueMountains).length;
+      }
+
+      function renderCollection() {
+        var query = searchEl.value.trim().toLowerCase();
+        var year = yearEl.value;
+        var mountain = mountainEl.value;
+        var sort = sortEl.value;
+
+        var filtered = journals.filter(function (j) {
+          var matchesQuery = !query || j.title.toLowerCase().indexOf(query) !== -1 || j.mountain.toLowerCase().indexOf(query) !== -1;
+          var matchesYear = year === 'all' || j.date.indexOf(year) === 0;
+          var matchesMountain = mountain === 'all' || j.mountain === mountain;
+          var matchesFav = !onlyFavorites || j.favorite;
+          return matchesQuery && matchesYear && matchesMountain && matchesFav;
+        });
+
+        filtered.sort(function (a, b) {
+          return sort === 'newest' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date);
+        });
+
+        gridEl.innerHTML = '';
+        countEl.textContent = filtered.length + ' jurnal ditampilkan';
+
+        if (filtered.length === 0) {
+          gridEl.hidden = true;
+          emptyEl.hidden = false;
+          resetBtn.hidden = journals.length === 0;
+          return;
+        }
+
+        gridEl.hidden = false;
+        emptyEl.hidden = true;
+
+        filtered.forEach(function (item) {
+          var card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-interactive');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'interactive');
+          card.className = 'bg-surface-card border border-outline-variant rounded-xl overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-primary';
+
+          var coverSrc = item.photos[0] || mountainImages[item.mountain] || 'https://lh3.googleusercontent.com/aida/ALJJyrDEcpx8SmXtfyVXCRefVbp_5dnWem9ZWFesp0zngDFk-1NXbg2a3YsioObiGUcsbx6o326HQs4M4Mv92omOuPE0L9TJV8Ww-zWenJgQm3Erjp-FDVEg6uci40nrVhETcPtqAI6EGw3ktoB3lsIZpjicAY48QX868OCdRgwtlUOUxINWTOzy6Rn71b09lblnvqR5ygICn_SAw_iA_XhBuQtj3dOtI2c0qaeIggyrPFXgP8LhwSzLUVw_';
+          var photoTotal = item.photoCount || item.photos.length;
+
+          card.innerHTML =
+            '<div class="relative aspect-[16/10] bg-surface-container-low overflow-hidden">' +
+              '<img src="' + coverSrc + '" alt="' + item.mountain + '" class="w-full h-full object-cover" />' +
+              '<div class="absolute top-gutter-md left-gutter-md flex items-center gap-gutter-xs">' +
+                (item.draft
+                  ? '<span class="inline-flex items-center rounded-full bg-accent-container text-on-accent-container px-2.5 py-0.5 font-body text-label-sm">Draft</span>'
+                  : '<span class="inline-flex items-center rounded-full bg-surface-card text-on-surface border border-outline-variant px-2.5 py-0.5 font-body text-label-sm tabular-nums">' + item.dateLabel + '</span>'
+                ) +
+              '</div>' +
+              '<button type="button" data-toggle-fav="' + item.id + '" aria-label="Tandai favorit ' + item.mountain + '" class="absolute top-gutter-md right-gutter-md inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-card text-on-surface border border-outline-variant hover:bg-surface-container-low">' +
+                '<span class="material-symbols-outlined text-[18px] ' + (item.favorite ? 'text-error' : 'text-on-surface-muted') + '" style="' + (item.favorite ? "font-variation-settings: 'FILL' 1, 'wght' 400;" : '') + '" aria-hidden="true">favorite</span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">' +
+              '<div class="flex flex-col gap-gutter-xs">' +
+                '<span class="font-body text-label-md text-primary" data-design-text-token="label-md">' + item.mountain + ' · ' + item.location + '</span>' +
+                '<h3 class="font-headline text-headline-sm text-on-surface text-balance" data-design-text-token="headline-sm">' + item.title + '</h3>' +
+                '<p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">' + item.excerpt + '</p>' +
+              '</div>' +
+              '<div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">' +
+                '<span class="inline-flex items-center gap-1 font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_camera</span>' +
+                  '<span>' + photoTotal + ' Foto</span>' +
+                '</span>' +
+                '<button type="button" data-open-detail="' + item.id + '" class="inline-flex items-center gap-1 font-body text-label-lg text-primary hover:underline">' +
+                  '<span data-design-text-token="label-lg">Baca Cerita</span>' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>' +
+                '</button>' +
+              '</div>' +
+            '</div>';
+
+          gridEl.appendChild(card);
+        });
+      }
+
+      function openDetail(id) {
+        var item = journals.find(function (j) { return j.id === id; });
+        if (!item) return;
+        activeDetailId = id;
+        document.getElementById('detail-cover').src = item.photos[0] || mountainImages[item.mountain] || 'https://lh3.googleusercontent.com/aida/ALJJyrDEcpx8SmXtfyVXCRefVbp_5dnWem9ZWFesp0zngDFk-1NXbg2a3YsioObiGUcsbx6o326HQs4M4Mv92omOuPE0L9TJV8Ww-zWenJgQm3Erjp-FDVEg6uci40nrVhETcPtqAI6EGw3ktoB3lsIZpjicAY48QX868OCdRgwtlUOUxINWTOzy6Rn71b09lblnvqR5ygICn_SAw_iA_XhBuQtj3dOtI2c0qaeIggyrPFXgP8LhwSzLUVw_';
+        document.getElementById('detail-mountain-loc').textContent = item.mountain + ' · ' + item.location;
+        document.getElementById('detail-date').textContent = item.dateLabel;
+        document.getElementById('detail-route').textContent = item.route;
+        document.getElementById('detail-title').textContent = item.title;
+        document.getElementById('detail-story').textContent = item.story;
+        document.getElementById('detail-experience').textContent = item.experience;
+        document.getElementById('detail-notes').textContent = item.notes;
+
+        var favIcon = document.querySelector('#detail-fav-btn .material-symbols-outlined');
+        favIcon.className = 'material-symbols-outlined text-[18px] ' + (item.favorite ? 'text-error' : 'text-on-surface-muted');
+        favIcon.style.fontVariationSettings = item.favorite ? "'FILL' 1, 'wght' 400" : "'FILL' 0, 'wght' 300";
+
+        var tagsEl = document.getElementById('detail-tags');
+        tagsEl.innerHTML = '';
+        item.tags.forEach(function (t) {
+          var span = document.createElement('span');
+          span.className = 'inline-flex items-center rounded-full bg-surface-container-low text-on-surface border border-outline-variant px-3 py-0.5 font-body text-label-sm';
+          span.textContent = '#' + t;
+          tagsEl.appendChild(span);
+        });
+
+        var galleryEl = document.getElementById('detail-gallery');
+        galleryEl.innerHTML = '';
+        item.photos.forEach(function (src, idx) {
+          var img = document.createElement('img');
+          img.src = src;
+          img.alt = item.mountain + ' foto ' + (idx + 1);
+          img.className = 'w-full h-28 object-cover rounded-md border border-outline-variant bg-surface-container-low';
+          galleryEl.appendChild(img);
+        });
+
+        document.getElementById('delete-confirm-box').hidden = true;
+        detailSection.hidden = false;
+        detailSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function renderFormPhotos() {
+        var wrap = document.getElementById('form-photo-preview');
+        wrap.innerHTML = '';
+        formPhotos.forEach(function (src, idx) {
+          var box = document.createElement('div');
+          box.className = 'relative h-20 rounded-md overflow-hidden border border-outline-variant bg-surface-container-low';
+          box.innerHTML =
+            '<img src="' + src + '" alt="Pratinjau foto ' + (idx + 1) + '" class="w-full h-full object-cover" />' +
+            '<button type="button" data-remove-photo="' + idx + '" aria-label="Hapus foto" class="absolute top-1 right-1 inline-flex items-center justify-center w-6 h-6 rounded-full bg-surface-card text-on-surface border border-outline-variant">' +
+              '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>' +
+            '</button>';
+          wrap.appendChild(box);
+        });
+      }
+
+      function renderFormTags() {
+        var wrap = document.getElementById('form-tags-list');
+        wrap.innerHTML = '';
+        formTags.forEach(function (tag, idx) {
+          var chip = document.createElement('span');
+          chip.className = 'inline-flex items-center gap-1 rounded-full bg-surface-container-low text-on-surface border border-outline-variant px-3 py-1 font-body text-label-md';
+          chip.innerHTML =
+            '<span>#' + tag + '</span>' +
+            '<button type="button" data-remove-tag="' + idx + '" aria-label="Hapus tag ' + tag + '" class="text-on-surface-muted hover:text-error">' +
+              '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>' +
+            '</button>';
+          wrap.appendChild(chip);
+        });
+      }
+
+      function openFormForCreate() {
+        document.getElementById('journal-form-title').textContent = 'Tulis Jurnal Baru';
+        document.getElementById('form-journal-id').value = '';
+        document.getElementById('journal-form').reset();
+        document.getElementById('input-lokasi').value = 'Kuningan, Jawa Barat';
+        document.getElementById('input-tanggal').value = '2026-12-12';
+        formPhotos = ['https://lh3.googleusercontent.com/aida/ALJJyrDEcpx8SmXtfyVXCRefVbp_5dnWem9ZWFesp0zngDFk-1NXbg2a3YsioObiGUcsbx6o326HQs4M4Mv92omOuPE0L9TJV8Ww-zWenJgQm3Erjp-FDVEg6uci40nrVhETcPtqAI6EGw3ktoB3lsIZpjicAY48QX868OCdRgwtlUOUxINWTOzy6Rn71b09lblnvqR5ygICn_SAw_iA_XhBuQtj3dOtI2c0qaeIggyrPFXgP8LhwSzLUVw_'];
+        formTags = ['Pendakian', 'SUMMIT'];
+        renderFormPhotos();
+        renderFormTags();
+        formSection.hidden = false;
+        formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function openFormForEdit(id) {
+        var item = journals.find(function (j) { return j.id === id; });
+        if (!item) return;
+        document.getElementById('journal-form-title').textContent = 'Edit Jurnal Pendakian';
+        document.getElementById('form-journal-id').value = item.id;
+        document.getElementById('input-judul').value = item.title;
+        document.getElementById('input-gunung').value = item.mountain;
+        document.getElementById('input-lokasi').value = item.location;
+        document.getElementById('input-tanggal').value = item.date;
+        document.getElementById('input-jalur').value = item.route;
+        document.getElementById('input-cerita').value = item.story;
+        document.getElementById('input-pengalaman').value = item.experience;
+        document.getElementById('input-catatan').value = item.notes;
+        formPhotos = item.photos.slice();
+        formTags = item.tags.slice();
+        renderFormPhotos();
+        renderFormTags();
+        formSection.hidden = false;
+        formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function saveJournal(isDraft) {
+        var title = document.getElementById('input-judul').value.trim();
+        if (!title) {
+          document.getElementById('input-judul').focus();
+          return;
+        }
+        loadingBanner.hidden = false;
+        successBanner.hidden = true;
+
+        setTimeout(function () {
+          loadingBanner.hidden = true;
+          var editId = document.getElementById('form-journal-id').value;
+          var mountain = document.getElementById('input-gunung').value;
+          var location = document.getElementById('input-lokasi').value.trim() || 'Indonesia';
+          var dateVal = document.getElementById('input-tanggal').value || '2026-12-12';
+          var route = document.getElementById('input-jalur').value;
+          var story = document.getElementById('input-cerita').value.trim() || 'Catatan perjalanan di ' + mountain + '.';
+          var exp = document.getElementById('input-pengalaman').value.trim() || 'Perjalanan berjalan lancar.';
+          var notes = document.getElementById('input-catatan').value.trim() || 'Jaga kebersihan jalur (Data Contoh).';
+          var photosToSave = formPhotos.length ? formPhotos.slice() : [mountainImages[mountain] || 'https://lh3.googleusercontent.com/aida/ALJJyrDEcpx8SmXtfyVXCRefVbp_5dnWem9ZWFesp0zngDFk-1NXbg2a3YsioObiGUcsbx6o326HQs4M4Mv92omOuPE0L9TJV8Ww-zWenJgQm3Erjp-FDVEg6uci40nrVhETcPtqAI6EGw3ktoB3lsIZpjicAY48QX868OCdRgwtlUOUxINWTOzy6Rn71b09lblnvqR5ygICn_SAw_iA_XhBuQtj3dOtI2c0qaeIggyrPFXgP8LhwSzLUVw_'];
+
+          if (editId) {
+            var target = journals.find(function (j) { return j.id === editId; });
+            if (target) {
+              target.title = title;
+              target.mountain = mountain;
+              target.location = location;
+              target.date = dateVal;
+              target.dateLabel = dateVal;
+              target.route = route;
+              target.story = story;
+              target.excerpt = story.slice(0, 110) + (story.length > 110 ? '...' : '');
+              target.experience = exp;
+              target.notes = notes;
+              target.photos = photosToSave;
+              target.photoCount = photosToSave.length;
+              target.tags = formTags.slice();
+              target.draft = isDraft;
+            }
+            showSuccess(isDraft ? 'Perubahan disimpan sebagai draft.' : 'Jurnal pendakian berhasil diperbarui.');
+          } else {
+            var newId = 'jurnal-' + Date.now();
+            journals.unshift({
+              id: newId,
+              title: title,
+              mountain: mountain,
+              location: location,
+              date: dateVal,
+              dateLabel: dateVal,
+              route: route,
+              excerpt: story.slice(0, 110) + (story.length > 110 ? '...' : ''),
+              story: story,
+              experience: exp,
+              notes: notes,
+              photos: photosToSave,
+              photoCount: photosToSave.length,
+              tags: formTags.slice(),
+              favorite: false,
+              draft: isDraft
+            });
+            showSuccess(isDraft ? 'Jurnal disimpan sebagai draft.' : 'Jurnal pendakian baru berhasil disimpan.');
+          }
+
+          formSection.hidden = true;
+          updateStats();
+          renderCollection();
+        }, 300);
+      }
+
+      // Event Listeners
+      document.getElementById('open-create-btn').addEventListener('click', openFormForCreate);
+      document.getElementById('empty-create-btn').addEventListener('click', openFormForCreate);
+      document.getElementById('close-form-btn').addEventListener('click', function () {
+        formSection.hidden = true;
+      });
+      document.getElementById('close-detail-btn').addEventListener('click', function () {
+        detailSection.hidden = true;
+      });
+
+      document.getElementById('journal-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        saveJournal(false);
+      });
+
+      document.getElementById('save-draft-btn').addEventListener('click', function () {
+        saveJournal(true);
+      });
+
+      document.getElementById('input-fotos').addEventListener('change', function (e) {
+        var files = Array.prototype.slice.call(e.target.files || []);
+        files.forEach(function (file) {
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            formPhotos.push(ev.target.result);
+            renderFormPhotos();
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      document.getElementById('form-photo-preview').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-remove-photo]');
+        if (!btn) return;
+        var idx = parseInt(btn.getAttribute('data-remove-photo'), 10);
+        formPhotos.splice(idx, 1);
+        renderFormPhotos();
+      });
+
+      document.getElementById('add-tag-btn').addEventListener('click', function () {
+        var input = document.getElementById('input-tag');
+        var val = input.value.trim();
+        if (val && formTags.indexOf(val) === -1) {
+          formTags.push(val);
+          renderFormTags();
+        }
+        input.value = '';
+      });
+
+      document.getElementById('form-tags-list').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-remove-tag]');
+        if (!btn) return;
+        var idx = parseInt(btn.getAttribute('data-remove-tag'), 10);
+        formTags.splice(idx, 1);
+        renderFormTags();
+      });
+
+      // Delegated clicks for Featured + Collection cards
+      document.addEventListener('click', function (e) {
+        var detailBtn = e.target.closest('[data-open-detail]');
+        if (detailBtn) {
+          openDetail(detailBtn.getAttribute('data-open-detail'));
+          return;
+        }
+        var favBtn = e.target.closest('[data-toggle-fav]');
+        if (favBtn) {
+          var id = favBtn.getAttribute('data-toggle-fav');
+          var item = journals.find(function (j) { return j.id === id; });
+          if (item) {
+            item.favorite = !item.favorite;
+            renderCollection();
+            if (activeDetailId === id && !detailSection.hidden) {
+              openDetail(id);
+            }
+          }
+        }
+      });
+
+      document.getElementById('detail-fav-btn').addEventListener('click', function () {
+        if (!activeDetailId) return;
+        var item = journals.find(function (j) { return j.id === activeDetailId; });
+        if (item) {
+          item.favorite = !item.favorite;
+          openDetail(activeDetailId);
+          renderCollection();
+        }
+      });
+
+      document.getElementById('detail-edit-btn').addEventListener('click', function () {
+        if (activeDetailId) openFormForEdit(activeDetailId);
+      });
+
+      document.getElementById('detail-delete-btn').addEventListener('click', function () {
+        document.getElementById('delete-confirm-box').hidden = false;
+      });
+
+      document.getElementById('cancel-delete-btn').addEventListener('click', function () {
+        document.getElementById('delete-confirm-box').hidden = true;
+      });
+
+      document.getElementById('confirm-delete-btn').addEventListener('click', function () {
+        if (!activeDetailId) return;
+        journals = journals.filter(function (j) { return j.id !== activeDetailId; });
+        detailSection.hidden = true;
+        activeDetailId = null;
+        updateStats();
+        renderCollection();
+        showSuccess('Jurnal pendakian berhasil dihapus.');
+      });
+
+      // Search & Filters
+      searchEl.addEventListener('input', renderCollection);
+      yearEl.addEventListener('change', renderCollection);
+      mountainEl.addEventListener('change', renderCollection);
+      sortEl.addEventListener('change', renderCollection);
+      favFilterBtn.addEventListener('click', function () {
+        onlyFavorites = !onlyFavorites;
+        favFilterBtn.setAttribute('aria-pressed', onlyFavorites ? 'true' : 'false');
+        favFilterBtn.classList.toggle('bg-primary-container', onlyFavorites);
+        favFilterBtn.classList.toggle('text-on-primary-container', onlyFavorites);
+        favFilterBtn.classList.toggle('bg-surface', !onlyFavorites);
+        renderCollection();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        searchEl.value = '';
+        yearEl.value = 'all';
+        mountainEl.value = 'all';
+        sortEl.value = 'newest';
+        onlyFavorites = false;
+        favFilterBtn.setAttribute('aria-pressed', 'false');
+        favFilterBtn.classList.remove('bg-primary-container', 'text-on-primary-container');
+        favFilterBtn.classList.add('bg-surface');
+        renderCollection();
+      });
+
+      updateStats();
+      renderCollection();
+      renderFormPhotos();
+      renderFormTags();
+    })();
+  </script>
+
+
+</body></html>

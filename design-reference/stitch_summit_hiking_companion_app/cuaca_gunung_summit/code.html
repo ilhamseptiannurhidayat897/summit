@@ -1,0 +1,637 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuaca Gunung — SUMMIT</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg-main': '#101713',
+        'bg-secondary': '#151E18',
+        'surface-elevated': '#24342A',
+        'primary-green': '#21B66F',
+        'primary-hover': '#28C97C',
+        'soft-green': '#8BCB9D',
+        'text-primary': '#F0F3EF',
+        'text-secondary': '#A3AEA5',
+        'text-muted': '#78847B',
+        'border-subtle': '#2D3B31',
+        'forest-green': '#21B66F',
+        'sage-green': '#8BCB9D',
+        'warm-cream': '#101713',
+        'soft-white': '#F0F3EF',
+        'earth-orange': '#E6A86B',
+        'charcoal': '#101713',
+        'muted-gray': '#78847B',
+        'primary': '#21B66F',
+        'on-primary': '#071A10',
+        'primary-container': '#183827',
+        'on-primary-container': '#8BCB9D',
+        'secondary': '#8BCB9D',
+        'on-secondary': '#0A1E13',
+        'secondary-container': '#1E3026',
+        'on-secondary-container': '#CFE8D5',
+        'accent': '#E6A86B',
+        'on-accent': '#241404',
+        'accent-container': '#2D2216',
+        'on-accent-container': '#F3C796',
+        'surface': '#101713',
+        'surface-card': '#19231D',
+        'surface-container-low': '#151E18',
+        'surface-container': '#24342A',
+        'on-surface': '#F0F3EF',
+        'on-surface-muted': '#A3AEA5',
+        'outline': '#78847B',
+        'outline-variant': '#2D3B31',
+        'success': '#21B66F',
+        'on-success': '#071A10',
+        'warning': '#E6A86B',
+        'on-warning': '#241404',
+        'error': '#E57373',
+        'on-error': '#260909',
+        'error-container': '#341B1B',
+        'on-error-container': '#F4BABA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '23px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-5xl mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- App Header -->
+    <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur-sm border-b border-outline-variant px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">landscape</span>
+        </span>
+        <span class="font-headline text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">SUMMIT</span>
+      </div>
+
+      <nav aria-label="Navigasi desktop" class="hidden md:flex items-center gap-1 bg-surface-container-low border border-outline-variant rounded-full p-1">
+        <a href="../beranda/Beranda.html" class="rounded-full text-on-surface-muted hover:text-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Beranda</a>
+        <a href="../jelajah/Jelajah.html" aria-current="page" class="rounded-full bg-primary text-on-primary px-4 py-1.5 font-body text-label-md">Jelajah</a>
+        <a href="../rencana/Rencana.html" class="rounded-full text-on-surface-muted hover:text-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Rencana</a>
+        <a href="../jurnal/Jurnal.html" class="rounded-full text-on-surface-muted hover:text-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Jurnal</a>
+        <a href="../profil/Profil.html" class="rounded-full text-on-surface-muted hover:text-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Profil</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi cuaca gunung" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card text-on-surface border border-outline-variant transition-colors duration-state-change hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+        </button>
+        <a href="../profil/Profil.html" aria-label="Profil Pendaki" class="inline-flex items-center justify-center w-10 h-10 rounded-full overflow-hidden border border-outline-variant bg-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSdxmWgkrdDKtFMGuB1IesbdAUegBbF3H9N2QYG0UMq5i-n0Og50UXN8Aqaep13oljkcMz_YrNUdrQEo8BVtI8f6Lo53e5171fXEI9SdSL_0C9yWpt9KYYy1ipXnxhWHESUoj2cveIKH7wCAv332lpcUKfWMwUtF8__iZ2--J9rvztgduJVMEyvcjfJ5nfkpYPHHByPqzHSlD5JPqqMr2a7Y_nG83OnHw-tuCdmbHfZlk4lAgGdQU" alt="Foto profil pendaki" class="w-full h-full object-cover">
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-xl pb-28 flex flex-col gap-section">
+
+      <!-- Page Header & Mountain Search / Selector -->
+      <section class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Cuaca Gunung</h1>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+            Pantau kondisi cuaca sebelum dan selama pendakian.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-center">
+          <!-- Search Input -->
+          <div class="relative md:col-span-7">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="weather-search" type="search" placeholder="Cari nama gunung..." aria-label="Cari nama gunung untuk prakiraan cuaca" class="w-full rounded-xl bg-surface-card border border-outline-variant pl-11 pr-10 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <button id="weather-clear-btn" type="button" aria-label="Hapus pencarian" hidden class="absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-7 h-7 rounded-full text-on-surface-muted hover:bg-surface-container-low hover:text-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <!-- Location / Mountain Selector -->
+          <div class="md:col-span-5 flex items-center gap-gutter-sm">
+            <label for="mountain-selector" class="sr-only">Pilih gunung</label>
+            <select id="mountain-selector" class="flex-1 rounded-xl bg-surface-card border border-outline-variant px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="ciremai">Gunung Ciremai · Jawa Barat</option>
+              <option value="gede">Gunung Gede · Jawa Barat</option>
+              <option value="prau">Gunung Prau · Jawa Tengah</option>
+              <option value="merbabu">Gunung Merbabu · Jawa Tengah</option>
+            </select>
+
+            <button id="refresh-weather-btn" type="button" aria-label="Perbarui informasi cuaca" class="shrink-0 inline-flex items-center justify-center w-12 h-12 rounded-xl bg-surface-card text-primary border border-outline-variant transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">refresh</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Loading State (Hidden by default, shown briefly on Refresh) -->
+      <section id="weather-loading" hidden aria-live="polite" class="bg-surface-card border border-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm text-on-surface-muted">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sync</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">Memuat prakiraan cuaca contoh...</span>
+        </div>
+        <div class="h-24 rounded-lg bg-surface-container-low"></div>
+      </section>
+
+      <!-- Error State (Hidden by default) -->
+      <section id="weather-error" hidden aria-live="assertive" class="bg-surface-card border border-outline-variant rounded-xl p-gutter-xl flex flex-col items-start gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm text-error">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">cloud_off</span>
+          <h2 class="font-headline text-headline-sm" data-design-text-token="headline-sm">Gagal memuat prakiraan cuaca</h2>
+        </div>
+        <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+          Periksa koneksi internet Anda lalu coba perbarui kembali.
+        </p>
+        <button id="retry-weather-btn" type="button" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2.5 font-body text-label-lg hover:bg-primary-hover">
+          <span data-design-text-token="label-lg">Coba Lagi</span>
+        </button>
+      </section>
+
+      <!-- Empty Search State (Hidden by default) -->
+      <section id="weather-empty" hidden class="bg-surface-card border border-outline-variant rounded-xl p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-container-low text-on-surface-muted">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">landscape</span>
+        </span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Gunung tidak ditemukan</h2>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Coba cari nama gunung lain seperti Ciremai, Gede, Prau, atau Merbabu.</p>
+        </div>
+        <button id="reset-weather-search" type="button" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2.5 font-body text-label-lg hover:bg-primary-hover">
+          <span data-design-text-token="label-lg">Tampilkan Gunung Ciremai</span>
+        </button>
+      </section>
+
+      <!-- Active Weather Content -->
+      <div id="weather-content" class="flex flex-col gap-section">
+
+        <!-- Current Mountain Weather & Conditions Grid -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+          <!-- Current Mountain Weather Card -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 bg-surface-card border border-outline-variant rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+            <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="inline-flex items-center rounded-full bg-accent-container text-on-accent-container px-3 py-1 font-body text-label-md" data-design-text-token="label-md">
+                    Data Contoh · Bukan Prakiraan Resmi
+                  </span>
+                </div>
+                <h2 id="current-mountain-name" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Gunung Ciremai</h2>
+                <p id="current-mountain-loc" class="font-body text-body-md text-on-surface-muted text-balance" data-design-text-token="body-md">Kuningan &amp; Majalengka, Jawa Barat · 3.078 mdpl</p>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm">
+                <span id="current-weather-icon" class="material-symbols-outlined text-primary text-[36px]" aria-hidden="true">partly_cloudy_day</span>
+                <div class="flex flex-col items-end">
+                  <span id="current-temp" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">14°C</span>
+                  <span id="current-cond" class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Cerah Berawan</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Weather Metrics -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md py-gutter-lg border-y border-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Terasa Seperti</span>
+                <span id="metric-feels" class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">11°C</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Kelembapan</span>
+                <span id="metric-humidity" class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">74%</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Kecepatan Angin</span>
+                <span id="metric-wind" class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">12 km/j</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Jarak Pandang</span>
+                <span id="metric-visibility" class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">10 km</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span id="last-updated-label" class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">
+                Diperbarui: 13 Des 2026, 06:30 WIB
+              </span>
+              <a id="detail-link" href="../detail-gunung/DetailGunung.html" class="inline-flex items-center gap-1 font-body text-label-lg text-primary hover:underline">
+                <span data-design-text-token="label-lg">Lihat Detail Gunung</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Mountain Conditions & Safety Card -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 bg-surface-card border border-outline-variant rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-md shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Kondisi Gunung</h2>
+              <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Simulasi Contoh</span>
+            </div>
+
+            <div class="divide-y divide-outline-variant">
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col">
+                  <span class="font-body text-title-md text-on-surface" data-design-text-token="title-md">Risiko Hujan</span>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Peluang ringan di sore hari</span>
+                </div>
+                <span class="inline-flex items-center rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-body text-label-md" data-design-text-token="label-md">Aman</span>
+              </div>
+
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col">
+                  <span class="font-body text-title-md text-on-surface" data-design-text-token="title-md">Kondisi Angin</span>
+                  <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">12 km/j di area puncak</span>
+                </div>
+                <span class="inline-flex items-center rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-body text-label-md" data-design-text-token="label-md">Aman</span>
+              </div>
+
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col">
+                  <span class="font-body text-title-md text-on-surface" data-design-text-token="title-md">Risiko Suhu</span>
+                  <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Dingin dini hari (~10°C)</span>
+                </div>
+                <span class="inline-flex items-center rounded-full bg-accent-container text-on-accent-container px-3 py-1 font-body text-label-md" data-design-text-token="label-md">Waspada</span>
+              </div>
+
+              <div class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col">
+                  <span class="font-body text-title-md text-on-surface" data-design-text-token="title-md">Jarak Pandang</span>
+                  <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">10 km · Kabut tipis pagi</span>
+                </div>
+                <span class="inline-flex items-center rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-body text-label-md" data-design-text-token="label-md">Aman</span>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-surface-container-low p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined shrink-0 text-primary text-[18px] mt-0.5" aria-hidden="true">info</span>
+              <p class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">
+                Rekomendasi contoh: gunakan lapisan hangat saat subuh dan pantau perubahan awan sebelum siang.
+              </p>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- 5-Day Forecast -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Prakiraan 5 Hari</h2>
+            <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Pilih hari untuk detail jam</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-gutter-sm" role="tablist" aria-label="Pilih hari prakiraan">
+            <button type="button" role="tab" aria-selected="true" data-day="0" class="day-tab bg-surface-card border border-primary ring-1 ring-primary rounded-lg p-gutter-md flex flex-col items-start gap-gutter-sm text-left transition-colors duration-state-change">
+              <div class="w-full flex items-center justify-between">
+                <span class="font-body text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">Min, 13 Des</span>
+                <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">partly_cloudy_day</span>
+              </div>
+              <div class="w-full flex items-baseline justify-between">
+                <span class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">11° / 18°</span>
+                <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">15%</span>
+              </div>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-day="1" class="day-tab bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex flex-col items-start gap-gutter-sm text-left transition-colors duration-state-change hover:border-primary">
+              <div class="w-full flex items-center justify-between">
+                <span class="font-body text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">Sen, 14 Des</span>
+                <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">wb_sunny</span>
+              </div>
+              <div class="w-full flex items-baseline justify-between">
+                <span class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">12° / 19°</span>
+                <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">10%</span>
+              </div>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-day="2" class="day-tab bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex flex-col items-start gap-gutter-sm text-left transition-colors duration-state-change hover:border-primary">
+              <div class="w-full flex items-center justify-between">
+                <span class="font-body text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">Sel, 15 Des</span>
+                <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">cloud</span>
+              </div>
+              <div class="w-full flex items-baseline justify-between">
+                <span class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">10° / 16°</span>
+                <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">35%</span>
+              </div>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-day="3" class="day-tab bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex flex-col items-start gap-gutter-sm text-left transition-colors duration-state-change hover:border-primary">
+              <div class="w-full flex items-center justify-between">
+                <span class="font-body text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">Rab, 16 Des</span>
+                <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">rainy</span>
+              </div>
+              <div class="w-full flex items-baseline justify-between">
+                <span class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">9° / 15°</span>
+                <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">65%</span>
+              </div>
+            </button>
+
+            <button type="button" role="tab" aria-selected="false" data-day="4" class="day-tab bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex flex-col items-start gap-gutter-sm text-left transition-colors duration-state-change hover:border-primary">
+              <div class="w-full flex items-center justify-between">
+                <span class="font-body text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">Kam, 17 Des</span>
+                <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">partly_cloudy_day</span>
+              </div>
+              <div class="w-full flex items-baseline justify-between">
+                <span class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">11° / 17°</span>
+                <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">20%</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- Hourly Forecast (Horizontally Scrollable) -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Prakiraan Per Jam</h2>
+            <span id="hourly-day-label" class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">Min, 13 Des</span>
+          </div>
+
+          <div class="no-scrollbar overflow-x-auto flex items-stretch gap-gutter-sm pb-1">
+            <div class="shrink-0 w-28 bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex flex-col items-center gap-gutter-xs">
+              <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">03:00</span>
+              <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">nights_stay</span>
+              <span class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">10°C</span>
+              <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">10% · 10 km/j</span>
+            </div>
+
+            <div class="shrink-0 w-28 bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex flex-col items-center gap-gutter-xs">
+              <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">06:00</span>
+              <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">wb_twilight</span>
+              <span class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">12°C</span>
+              <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">15% · 12 km/j</span>
+            </div>
+
+            <div class="shrink-0 w-28 bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex flex-col items-center gap-gutter-xs">
+              <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">09:00</span>
+              <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">wb_sunny</span>
+              <span class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">16°C</span>
+              <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">10% · 11 km/j</span>
+            </div>
+
+            <div class="shrink-0 w-28 bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex flex-col items-center gap-gutter-xs">
+              <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">12:00</span>
+              <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">partly_cloudy_day</span>
+              <span class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">18°C</span>
+              <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">15% · 14 km/j</span>
+            </div>
+
+            <div class="shrink-0 w-28 bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex flex-col items-center gap-gutter-xs">
+              <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">15:00</span>
+              <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">cloud</span>
+              <span class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">14°C</span>
+              <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">25% · 15 km/j</span>
+            </div>
+
+            <div class="shrink-0 w-28 bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex flex-col items-center gap-gutter-xs">
+              <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">18:00</span>
+              <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">nights_stay</span>
+              <span class="font-headline text-headline-sm text-on-surface tabular-nums" data-design-text-token="headline-sm">12°C</span>
+              <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">20% · 12 km/j</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Weather Information Notice -->
+        <section aria-label="Pemberitahuan informasi cuaca" class="rounded-xl bg-surface-container-low border border-outline-variant p-gutter-lg flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined shrink-0 text-on-surface-muted text-[18px] mt-0.5" aria-hidden="true">warning</span>
+          <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+            Informasi cuaca dapat berubah sewaktu-waktu. Selalu periksa sumber cuaca resmi dan kondisi aktual sebelum melakukan pendakian.
+          </p>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Navigasi utama" class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-surface-card border-t border-outline-variant shadow-[0_-4px_20px_rgba(0,0,0,0.32)]">
+      <div class="max-w-5xl mx-auto px-gutter-sm py-gutter-sm grid grid-cols-5 items-center">
+        <a href="../beranda/Beranda.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Beranda</span>
+        </a>
+        <a href="../jelajah/Jelajah.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1 text-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 400;">explore</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Jelajah</span>
+        </a>
+        <a href="../rencana/Rencana.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">event_note</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Rencana</span>
+        </a>
+        <a href="../jurnal/Jurnal.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">book_2</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Jurnal</span>
+        </a>
+        <a href="../profil/Profil.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Profil</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var mountains = {
+        ciremai: { name: 'Gunung Ciremai', loc: 'Kuningan & Majalengka, Jawa Barat · 3.078 mdpl', temp: '14°C', cond: 'Cerah Berawan', feels: '11°C', humidity: '74%', wind: '12 km/j', vis: '10 km' },
+        gede: { name: 'Gunung Gede', loc: 'Cianjur, Jawa Barat · 2.958 mdpl', temp: '13°C', cond: 'Berawan Tipis', feels: '10°C', humidity: '78%', wind: '14 km/j', vis: '8 km' },
+        prau: { name: 'Gunung Prau', loc: 'Dieng, Jawa Tengah · 2.590 mdpl', temp: '12°C', cond: 'Cerah Pagi', feels: '9°C', humidity: '70%', wind: '10 km/j', vis: '12 km' },
+        merbabu: { name: 'Gunung Merbabu', loc: 'Boyolali, Jawa Tengah · 3.145 mdpl', temp: '11°C', cond: 'Cerah Berawan', feels: '8°C', humidity: '72%', wind: '15 km/j', vis: '10 km' }
+      };
+
+      var searchInput = document.getElementById('weather-search');
+      var clearBtn = document.getElementById('weather-clear-btn');
+      var selector = document.getElementById('mountain-selector');
+      var refreshBtn = document.getElementById('refresh-weather-btn');
+      var contentBox = document.getElementById('weather-content');
+      var loadingBox = document.getElementById('weather-loading');
+      var errorBox = document.getElementById('weather-error');
+      var emptyBox = document.getElementById('weather-empty');
+      var resetSearchBtn = document.getElementById('reset-weather-search');
+      var retryBtn = document.getElementById('retry-weather-btn');
+
+      var nameEl = document.getElementById('current-mountain-name');
+      var locEl = document.getElementById('current-mountain-loc');
+      var tempEl = document.getElementById('current-temp');
+      var condEl = document.getElementById('current-cond');
+      var feelsEl = document.getElementById('metric-feels');
+      var humEl = document.getElementById('metric-humidity');
+      var windEl = document.getElementById('metric-wind');
+      var visEl = document.getElementById('metric-visibility');
+
+      function selectMountain(key) {
+        var m = mountains[key];
+        if (!m) return;
+        nameEl.textContent = m.name;
+        locEl.textContent = m.loc;
+        tempEl.textContent = m.temp;
+        condEl.textContent = m.cond;
+        feelsEl.textContent = m.feels;
+        humEl.textContent = m.humidity;
+        windEl.textContent = m.wind;
+        visEl.textContent = m.vis;
+        selector.value = key;
+        emptyBox.hidden = true;
+        errorBox.hidden = true;
+        contentBox.hidden = false;
+      }
+
+      selector.addEventListener('change', function () {
+        selectMountain(selector.value);
+      });
+
+      searchInput.addEventListener('input', function () {
+        var q = searchInput.value.trim().toLowerCase();
+        clearBtn.hidden = q.length === 0;
+        if (!q) {
+          selectMountain(selector.value);
+          return;
+        }
+        var found = Object.keys(mountains).find(function (k) {
+          return mountains[k].name.toLowerCase().indexOf(q) !== -1 || mountains[k].loc.toLowerCase().indexOf(q) !== -1;
+        });
+        if (found) {
+          selectMountain(found);
+        } else {
+          contentBox.hidden = true;
+          emptyBox.hidden = false;
+        }
+      });
+
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        clearBtn.hidden = true;
+        selectMountain(selector.value);
+      });
+
+      resetSearchBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        clearBtn.hidden = true;
+        selectMountain('ciremai');
+      });
+
+      refreshBtn.addEventListener('click', function () {
+        contentBox.hidden = true;
+        emptyBox.hidden = true;
+        errorBox.hidden = true;
+        loadingBox.hidden = false;
+        setTimeout(function () {
+          loadingBox.hidden = true;
+          contentBox.hidden = false;
+        }, 450);
+      });
+
+      retryBtn.addEventListener('click', function () {
+        errorBox.hidden = true;
+        contentBox.hidden = false;
+      });
+
+      // 5-day tab switching
+      var dayTabs = document.querySelectorAll('.day-tab');
+      var hourlyDayLabel = document.getElementById('hourly-day-label');
+      var dayLabels = ['Min, 13 Des', 'Sen, 14 Des', 'Sel, 15 Des', 'Rab, 16 Des', 'Kam, 17 Des'];
+      dayTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          dayTabs.forEach(function (t) {
+            var isCurrent = t === tab;
+            t.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+            if (isCurrent) {
+              t.classList.remove('border-outline-variant');
+              t.classList.add('border-primary', 'ring-1', 'ring-primary');
+            } else {
+              t.classList.remove('border-primary', 'ring-1', 'ring-primary');
+              t.classList.add('border-outline-variant');
+            }
+          });
+          var idx = parseInt(tab.getAttribute('data-day') || '0', 10);
+          if (hourlyDayLabel && dayLabels[idx]) {
+            hourlyDayLabel.textContent = dayLabels[idx];
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

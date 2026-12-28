@@ -1,0 +1,464 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — SUMMIT</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg-main': '#101713',
+        'bg-secondary': '#151E18',
+        'surface-elevated': '#24342A',
+        'primary-green': '#21B66F',
+        'primary-hover': '#28C97C',
+        'soft-green': '#8BCB9D',
+        'text-primary': '#F0F3EF',
+        'text-secondary': '#A3AEA5',
+        'text-muted': '#78847B',
+        'border-subtle': '#2D3B31',
+        'forest-green': '#21B66F',
+        'sage-green': '#8BCB9D',
+        'warm-cream': '#101713',
+        'soft-white': '#F0F3EF',
+        'earth-orange': '#E6A86B',
+        'charcoal': '#101713',
+        'muted-gray': '#78847B',
+        'primary': '#21B66F',
+        'on-primary': '#071A10',
+        'primary-container': '#183827',
+        'on-primary-container': '#8BCB9D',
+        'secondary': '#8BCB9D',
+        'on-secondary': '#0A1E13',
+        'secondary-container': '#1E3026',
+        'on-secondary-container': '#CFE8D5',
+        'accent': '#E6A86B',
+        'on-accent': '#241404',
+        'accent-container': '#2D2216',
+        'on-accent-container': '#F3C796',
+        'surface': '#101713',
+        'surface-card': '#19231D',
+        'surface-container-low': '#151E18',
+        'surface-container': '#24342A',
+        'on-surface': '#F0F3EF',
+        'on-surface-muted': '#A3AEA5',
+        'outline': '#78847B',
+        'outline-variant': '#2D3B31',
+        'success': '#21B66F',
+        'on-success': '#071A10',
+        'warning': '#E6A86B',
+        'on-warning': '#241404',
+        'error': '#E57373',
+        'on-error': '#260909',
+        'error-container': '#341B1B',
+        'on-error-container': '#F4BABA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '23px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-5xl mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- App Header -->
+    <header class="sticky top-0 z-20 bg-surface/95 backdrop-blur-sm border-b border-outline-variant px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">landscape</span>
+        </span>
+        <span class="font-headline text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">SUMMIT</span>
+      </div>
+
+      <nav aria-label="Navigasi desktop" class="hidden md:flex items-center gap-1 bg-surface-container-low border border-outline-variant rounded-full p-1">
+        <a href="#home" aria-current="page" class="rounded-full bg-primary text-on-primary px-4 py-1.5 font-body text-label-md">Beranda</a>
+        <a href="../jelajah/Jelajah.html" class="rounded-full text-on-surface-muted hover:text-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Jelajah</a>
+        <a href="../rencana/Rencana.html" class="rounded-full text-on-surface-muted hover:text-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Rencana</a>
+        <a href="../jurnal/Jurnal.html" class="rounded-full text-on-surface-muted hover:text-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Jurnal</a>
+        <a href="../profil/Profil.html" class="rounded-full text-on-surface-muted hover:text-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Profil</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi cuaca dan jalur" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-card text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+        </button>
+        <a href="../profil/Profil.html" aria-label="Profil Pendaki" class="inline-flex items-center justify-center w-10 h-10 rounded-full overflow-hidden border border-outline-variant bg-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSdxmWgkrdDKtFMGuB1IesbdAUegBbF3H9N2QYG0UMq5i-n0Og50UXN8Aqaep13oljkcMz_YrNUdrQEo8BVtI8f6Lo53e5171fXEI9SdSL_0C9yWpt9KYYy1ipXnxhWHESUoj2cveIKH7wCAv332lpcUKfWMwUtF8__iZ2--J9rvztgduJVMEyvcjfJ5nfkpYPHHByPqzHSlD5JPqqMr2a7Y_nG83OnHw-tuCdmbHfZlk4lAgGdQU" alt="Foto profil pendaki" class="w-full h-full object-cover">
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-xl pb-28 flex flex-col gap-section">
+
+      <!-- Editorial Greeting -->
+      <section class="flex flex-col gap-gutter-xs">
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Selamat pagi, Pendaki!</h1>
+        <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Sudah siap untuk petualangan berikutnya?</p>
+      </section>
+
+      <!-- Upcoming Hiking & Weather Grid -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+        <!-- Upcoming Hiking Section -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Pendakian Berikutnya</h2>
+
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative flex-1 min-h-80 bg-surface-card border border-outline-variant rounded-xl overflow-hidden flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2lmwMTx7y3Bpsxi_VnHilQVcOXLEXokCNkTGZ9OORGK_L81ACDwSjDFKUgEUND2yQfWzrqmLlIIBsrRO9en2skoQFjcEabJzQ-f0AheOTq-vBH8L-hEx49Cw0EHNrbdgTLbzDD-76FURB_MixuEJkwwm8aTi34VlqDhaqg4AXj9y5q113Bz2IMX7OPoBlbGpBWaQO3FzKaRv1ufcpl0GXhjcEtgd4rzc2RlZlWh-PE9Dvaoelac4l" alt="Pemandangan Gunung Ciremai di Kuningan, Jawa Barat" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-bg-main/95 via-bg-main/55 to-bg-main/25" aria-hidden="true"></div>
+
+            <div class="relative z-10 p-gutter-xl flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-container text-on-accent-container px-3 py-1 font-body text-label-md" data-design-text-token="label-md">
+                Persiapan Pendakian
+              </span>
+              <span class="inline-flex items-center rounded-full bg-surface-card/90 text-on-surface border border-outline-variant px-3 py-1 font-body text-label-md tabular-nums" data-design-text-token="label-md">
+                3.078 MDPL
+              </span>
+            </div>
+
+            <div class="relative z-10 p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Gunung Ciremai</h3>
+                <p class="font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">
+                  Kuningan, Jawa Barat · 20 Desember 2026
+                </p>
+              </div>
+
+              <footer class="flex items-center">
+                <!-- COMPONENT: button-primary -->
+                <a href="../rencana/Rencana.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-6 py-3 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-surface active:scale-[0.98]">
+                  <span data-design-text-token="label-lg">Lihat Rencana</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+        </div>
+
+        <!-- Mountain Weather Section -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Cuaca Gunung</h2>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex-1 bg-surface-card border border-outline-variant rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="inline-flex items-center self-start rounded-full bg-accent-container text-on-accent-container px-2.5 py-0.5 font-body text-label-sm mb-1" data-design-text-token="label-sm">Data Contoh</span>
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Gunung Ciremai</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Kuningan · Cerah Berawan</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-[28px]" aria-hidden="true">partly_cloudy_day</span>
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">14°C</span>
+              </div>
+            </header>
+
+            <div class="grid grid-cols-3 gap-gutter-md py-gutter-md border-y border-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Peluang Hujan</span>
+                <span class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">15%</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Angin</span>
+                <span class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">12 km/j</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Kelembapan</span>
+                <span class="font-body text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">74%</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-gutter-sm text-center">
+              <div class="rounded-md bg-surface-container-low p-gutter-sm flex flex-col items-center gap-1">
+                <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">06:00</span>
+                <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">wb_twilight</span>
+                <span class="font-body text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">12°C</span>
+              </div>
+              <div class="rounded-md bg-surface-container-low p-gutter-sm flex flex-col items-center gap-1">
+                <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">09:00</span>
+                <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">wb_sunny</span>
+                <span class="font-body text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">16°C</span>
+              </div>
+              <div class="rounded-md bg-surface-container-low p-gutter-sm flex flex-col items-center gap-1">
+                <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">12:00</span>
+                <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">partly_cloudy_day</span>
+                <span class="font-body text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">18°C</span>
+              </div>
+              <div class="rounded-md bg-surface-container-low p-gutter-sm flex flex-col items-center gap-1">
+                <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">15:00</span>
+                <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">cloud</span>
+                <span class="font-body text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">14°C</span>
+              </div>
+            </div>
+
+            <p class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">
+              Data Contoh (Demonstrasi) · Diperbarui 06:30 WIB · Bukan prakiraan resmi
+            </p>
+          </article>
+        </div>
+
+      </section>
+
+      <!-- Quick Actions -->
+      <section aria-label="Aksi cepat" class="grid grid-cols-4 gap-gutter-md">
+        <a href="../jelajah/Jelajah.html" class="bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex flex-col items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-secondary-container text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </span>
+          <span class="font-body text-label-md text-on-surface text-center" data-design-text-token="label-md">Cari Gunung</span>
+        </a>
+
+        <a href="../rencana/Rencana.html" class="bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex flex-col items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-secondary-container text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_location_alt</span>
+          </span>
+          <span class="font-body text-label-md text-on-surface text-center" data-design-text-token="label-md">Buat Rencana</span>
+        </a>
+
+        <a href="../gpx-peta/GpxPeta.html" class="bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex flex-col items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-secondary-container text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+          </span>
+          <span class="font-body text-label-md text-on-surface text-center" data-design-text-token="label-md">Upload GPX</span>
+        </a>
+
+        <a href="../jurnal/Jurnal.html" class="bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex flex-col items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-secondary-container text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">book_2</span>
+          </span>
+          <span class="font-body text-label-md text-on-surface text-center" data-design-text-token="label-md">Jurnal Saya</span>
+        </a>
+      </section>
+
+      <!-- Explore Section -->
+      <section class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Jelajahi Gunung</h2>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Temukan destinasi pendakian berikutnya.</p>
+        </div>
+
+        <!-- Mountain Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Mountain 1: Gunung Ciremai -->
+          <!-- COMPONENT: card-interactive -->
+          <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-outline-variant rounded-xl overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:border-primary">
+            <div class="relative h-44 w-full bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2lmwMTx7y3Bpsxi_VnHilQVcOXLEXokCNkTGZ9OORGK_L81ACDwSjDFKUgEUND2yQfWzrqmLlIIBsrRO9en2skoQFjcEabJzQ-f0AheOTq-vBH8L-hEx49Cw0EHNrbdgTLbzDD-76FURB_MixuEJkwwm8aTi34VlqDhaqg4AXj9y5q113Bz2IMX7OPoBlbGpBWaQO3FzKaRv1ufcpl0GXhjcEtgd4rzc2RlZlWh-PE9Dvaoelac4l" alt="Gunung Ciremai di Jawa Barat saat matahari terbit" class="w-full h-full object-cover">
+              <button type="button" aria-label="Simpan Gunung Ciremai ke favorit" aria-pressed="true" class="fav-btn absolute top-gutter-md right-gutter-md inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-card text-primary border border-outline-variant transition-colors duration-state-change hover:bg-surface-container-low">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 300;">favorite</span>
+              </button>
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Gunung Ciremai</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Jawa Barat</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Ketinggian</span>
+                <span class="font-body text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">3.078 MDPL</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Mountain 2: Gunung Papandayan -->
+          <!-- COMPONENT: card-interactive -->
+          <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-outline-variant rounded-xl overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:border-primary">
+            <div class="relative h-44 w-full bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDatw7-rrXNrnWWYYBSCKnUKjZgKsxVsbkF4jx-lJuV400jyJbG1VU8UynNhK4DAl2yIBjzC8vYoomuEUJ8sgWDJChwq_QPkzmNp6kKl66JPvaGaUK03NL5S74x6ZP-M2o6283UlTnHRjQG8Rss31eHgnIkHUORzgTUkpQ9THptEJwoLBud9qBW_IdUMMpT0KkrtMkxfOqrUNFlKdhPiXXb4XkSJYz4_BcbcU0XP3Wr1I1tUsCjOd5putE" alt="Padang edelweiss di Gunung Papandayan, Jawa Barat" class="w-full h-full object-cover">
+              <button type="button" aria-label="Simpan Gunung Papandayan ke favorit" aria-pressed="false" class="fav-btn absolute top-gutter-md right-gutter-md inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-card text-on-surface-muted border border-outline-variant transition-colors duration-state-change hover:bg-surface-container-low">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+              </button>
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Gunung Papandayan</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Jawa Barat</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Ketinggian</span>
+                <span class="font-body text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">2.665 MDPL</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Mountain 3: Gunung Gede -->
+          <!-- COMPONENT: card-interactive -->
+          <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-card border border-outline-variant rounded-xl overflow-hidden flex flex-col h-full transition-colors duration-state-change ease-state-change hover:border-primary">
+            <div class="relative h-44 w-full bg-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3uxUraAJX8l3NZXkAjnrcN6N3K-pEcmoGoH7D8dEY24m1srt_GEezSCGi2S9rxh6WU5iRExa8RG5kIVemd_FhISRNhW-D2CT3sMHtAHrTFdUuMlKmSH4GbzBUUWdSKVooyV712nte-wAzvO_nqmdWqjyr65zAou_KaT7nXK2BuT-y4TSk1pzEv16ZiqyqCddMzGhEFUXb46POZRQjEzEqKGgkpxN6_cOYuAR2Z8V3ZyvBqRM" alt="Hutan pegunungan berkabut di Gunung Gede, Jawa Barat" class="w-full h-full object-cover">
+              <button type="button" aria-label="Simpan Gunung Gede ke favorit" aria-pressed="false" class="fav-btn absolute top-gutter-md right-gutter-md inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-card text-on-surface-muted border border-outline-variant transition-colors duration-state-change hover:bg-surface-container-low">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+              </button>
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Gunung Gede</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Jawa Barat</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+                <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Ketinggian</span>
+                <span class="font-body text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">2.958 MDPL</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Recent Hiking Journal -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Cerita Pendakianmu</h2>
+          <a href="../jurnal/Jurnal.html" class="font-body text-label-lg text-primary hover:underline" data-design-text-token="label-lg">Lihat Semua</a>
+        </div>
+
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline-variant rounded-xl overflow-hidden grid grid-cols-1 sm:grid-cols-12 shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+          <div class="sm:col-span-4 h-44 sm:h-auto bg-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDEcpx8SmXtfyVXCRefVbp_5dnWem9ZWFesp0zngDFk-1NXbg2a3YsioObiGUcsbx6o326HQs4M4Mv92omOuPE0L9TJV8Ww-zWenJgQm3Erjp-FDVEg6uci40nrVhETcPtqAI6EGw3ktoB3lsIZpjicAY48QX868OCdRgwtlUOUxINWTOzy6Rn71b09lblnvqR5ygICn_SAw_iA_XhBuQtj3dOtI2c0qaeIggyrPFXgP8LhwSzLUVw_" alt="Pendaki berjalan di punggungan gunung berkabut saat fajar" class="w-full h-full object-cover">
+          </div>
+          <div class="sm:col-span-8 p-gutter-xl flex flex-col justify-center gap-gutter-sm">
+            <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Gunung Prau</h3>
+              <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">18 November 2026</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              Kabut tipis menyelimuti sabana sejak pukul empat pagi sebelum matahari terbit perlahan di balik puncak Sindoro.
+            </p>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Mobile) -->
+    <nav aria-label="Navigasi utama" class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-surface-card border-t border-outline-variant shadow-[0_-4px_20px_rgba(0,0,0,0.32)]">
+      <div class="max-w-5xl mx-auto px-gutter-sm py-gutter-sm grid grid-cols-5 items-center">
+        <a href="#home" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1 text-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1, &#39;wght&#39; 400;">home</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Beranda</span>
+        </a>
+        <a href="../jelajah/Jelajah.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Jelajah</span>
+        </a>
+        <a href="../rencana/Rencana.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">event_note</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Rencana</span>
+        </a>
+        <a href="../jurnal/Jurnal.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">book_2</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Jurnal</span>
+        </a>
+        <a href="../profil/Profil.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          <span class="font-body text-label-md" data-design-text-token="label-md">Profil</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var favButtons = document.querySelectorAll('.fav-btn');
+      favButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isFav = btn.getAttribute('aria-pressed') === 'true';
+          var nextFav = !isFav;
+          btn.setAttribute('aria-pressed', nextFav ? 'true' : 'false');
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (nextFav) {
+            btn.classList.remove('text-on-surface-muted');
+            btn.classList.add('text-primary');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 1, 'wght' 300";
+          } else {
+            btn.classList.remove('text-primary');
+            btn.classList.add('text-on-surface-muted');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 0, 'wght' 300";
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

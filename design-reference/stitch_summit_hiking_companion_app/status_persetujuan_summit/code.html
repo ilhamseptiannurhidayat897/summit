@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Status Persetujuan — SUMMIT</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg-main': '#101713',
+        'bg-secondary': '#151E18',
+        'surface-elevated': '#24342A',
+        'primary-green': '#21B66F',
+        'primary-hover': '#28C97C',
+        'soft-green': '#8BCB9D',
+        'text-primary': '#F0F3EF',
+        'text-secondary': '#A3AEA5',
+        'text-muted': '#78847B',
+        'border-subtle': '#2D3B31',
+        'forest-green': '#21B66F',
+        'sage-green': '#8BCB9D',
+        'warm-cream': '#101713',
+        'soft-white': '#F0F3EF',
+        'earth-orange': '#E6A86B',
+        'charcoal': '#101713',
+        'muted-gray': '#78847B',
+        'primary': '#21B66F',
+        'on-primary': '#071A10',
+        'primary-container': '#183827',
+        'on-primary-container': '#8BCB9D',
+        'secondary': '#8BCB9D',
+        'on-secondary': '#0A1E13',
+        'secondary-container': '#1E3026',
+        'on-secondary-container': '#CFE8D5',
+        'accent': '#E6A86B',
+        'on-accent': '#241404',
+        'accent-container': '#2D2216',
+        'on-accent-container': '#F3C796',
+        'surface': '#101713',
+        'surface-card': '#19231D',
+        'surface-container-low': '#151E18',
+        'surface-container': '#24342A',
+        'on-surface': '#F0F3EF',
+        'on-surface-muted': '#A3AEA5',
+        'outline': '#78847B',
+        'outline-variant': '#2D3B31',
+        'success': '#21B66F',
+        'on-success': '#071A10',
+        'warning': '#E6A86B',
+        'on-warning': '#241404',
+        'error': '#E57373',
+        'on-error': '#260909',
+        'error-container': '#341B1B',
+        'on-error-container': '#F4BABA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '23px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr;
+      vertical-align: middle; font-variation-settings: 'FILL' 0, 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-2xl mx-auto px-page-margin py-gutter-xl justify-between gap-section" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <a href="../auth-welcome/Welcome.html" class="inline-flex items-center gap-1.5 rounded-full bg-surface-card text-on-surface border border-outline-variant px-3.5 py-2 font-body text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-md">Awal</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-xs">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">landscape</span>
+        </span>
+        <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">SUMMIT</span>
+      </div>
+    </header>
+
+    <!-- Approval Card -->
+    <main class="flex-1 flex flex-col justify-center">
+      <section class="bg-surface-card border border-outline-variant rounded-xl p-gutter-xl flex flex-col items-center text-center gap-gutter-lg shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+
+        <!-- Success / Status Illustration -->
+        <svg width="112" height="80" viewBox="0 0 112 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="6" y="10" width="100" height="60" rx="14" fill="#151E18" stroke="#2D3B31"></rect>
+          <path d="M22 58L44 30L58 46L70 34L88 58H22Z" fill="#8BCB9D" fill-opacity="0.25"></path>
+          <path d="M22 58L44 30L58 46L70 34L88 58" stroke="#21B66F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="82" cy="24" r="10" fill="#21B66F"></circle>
+          <path d="M77.5 24L80.5 27L86.5 21" stroke="#071A10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <span id="approval-badge" class="inline-flex items-center gap-1.5 rounded-full bg-accent-container text-on-accent-container px-3.5 py-1 font-body text-label-md" data-design-text-token="label-md">
+            <span id="approval-badge-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">hourglass_top</span>
+            <span id="approval-badge-text">Menunggu Persetujuan</span>
+          </span>
+
+          <h1 id="approval-heading" class="font-headline text-headline-lg text-on-surface pt-1 text-balance" data-design-text-token="headline-lg">
+            Pendaftaran Berhasil
+          </h1>
+          <p id="approval-message" class="font-body text-body-md text-on-surface-muted max-w-md text-pretty" data-design-text-token="body-md">
+            Akunmu sedang menunggu persetujuan administrator. Kami akan mengirimkan pemberitahuan melalui email setelah akun diaktifkan.
+          </p>
+        </div>
+
+        <!-- Demo Approval State Switcher -->
+        <div class="w-full rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Pratinjau Status Persetujuan (Contoh)</span>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-xs">
+            <button type="button" data-state="pending" class="state-btn rounded-full border border-primary bg-primary-container text-on-primary-container px-3 py-1 font-body text-label-sm">Menunggu Persetujuan</button>
+            <button type="button" data-state="approved" class="state-btn rounded-full border border-outline-variant bg-surface-card text-on-surface px-3 py-1 font-body text-label-sm">Disetujui</button>
+            <button type="button" data-state="rejected" class="state-btn rounded-full border border-outline-variant bg-surface-card text-on-surface px-3 py-1 font-body text-label-sm">Ditolak</button>
+          </div>
+        </div>
+
+        <div class="w-full flex flex-col gap-gutter-sm pt-gutter-xs">
+          <a id="approval-primary-cta" href="../auth-welcome/Welcome.html" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3.5 font-body text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+            <span id="approval-cta-label" data-design-text-token="label-lg">Kembali ke Beranda</span>
+          </a>
+        </div>
+
+      </section>
+    </main>
+
+    <footer class="text-center">
+      <p class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">
+        SUMMIT · Akses Privat Terverifikasi
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var badge = document.getElementById('approval-badge');
+      var badgeIcon = document.getElementById('approval-badge-icon');
+      var badgeText = document.getElementById('approval-badge-text');
+      var heading = document.getElementById('approval-heading');
+      var message = document.getElementById('approval-message');
+      var cta = document.getElementById('approval-primary-cta');
+      var ctaLabel = document.getElementById('approval-cta-label');
+      var btns = document.querySelectorAll('.state-btn');
+
+      var states = {
+        pending: {
+          badgeClass: 'inline-flex items-center gap-1.5 rounded-full bg-accent-container text-on-accent-container px-3.5 py-1 font-body text-label-md',
+          icon: 'hourglass_top',
+          badgeLabel: 'Menunggu Persetujuan',
+          title: 'Pendaftaran Berhasil',
+          body: 'Akunmu sedang menunggu persetujuan administrator. Kami akan mengirimkan pemberitahuan melalui email setelah akun diaktifkan.',
+          ctaHref: '../auth-welcome/Welcome.html',
+          ctaText: 'Kembali ke Beranda'
+        },
+        approved: {
+          badgeClass: 'inline-flex items-center gap-1.5 rounded-full bg-primary-container text-on-primary-container px-3.5 py-1 font-body text-label-md',
+          icon: 'check_circle',
+          badgeLabel: 'Disetujui',
+          title: 'Akun Anda Disetujui',
+          body: 'Selamat bergabung di SUMMIT! Akun anggota privat Anda kini aktif dan siap digunakan.',
+          ctaHref: '../auth-onboarding/Onboarding.html',
+          ctaText: 'Lanjut ke Pengenalan'
+        },
+        rejected: {
+          badgeClass: 'inline-flex items-center gap-1.5 rounded-full bg-error text-on-error px-3.5 py-1 font-body text-label-md',
+          icon: 'cancel',
+          badgeLabel: 'Ditolak',
+          title: 'Permohonan Belum Disetujui',
+          body: 'Maaf, pendaftaran Anda belum dapat disetujui karena kode undangan tidak sesuai dengan daftar anggota aktif.',
+          ctaHref: '../auth-register/DaftarUndangan.html',
+          ctaText: 'Ajukan Ulang dengan Undangan'
+        }
+      };
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-state');
+          var s = states[key];
+          if (!s) return;
+
+          btns.forEach(function (b) {
+            b.className = 'state-btn rounded-full border border-outline-variant bg-surface-card text-on-surface px-3 py-1 font-body text-label-sm';
+          });
+          btn.className = 'state-btn rounded-full border border-primary bg-primary-container text-on-primary-container px-3 py-1 font-body text-label-sm';
+
+          badge.className = s.badgeClass;
+          badgeIcon.textContent = s.icon;
+          badgeText.textContent = s.badgeLabel;
+          heading.textContent = s.title;
+          message.textContent = s.body;
+          cta.href = s.ctaHref;
+          ctaLabel.textContent = s.ctaText;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
